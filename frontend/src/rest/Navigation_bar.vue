@@ -1,6 +1,6 @@
 <template>
   <div id="header">
-    <div class="logo"><span>PBOJ</span></div>
+    <div class="logo"><span>{{ theNameOfTheProject }}</span></div>
     <!-- 导航栏 -->
     <el-menu :default-active="$route.path" mode="horizontal" v-bind:router="true" :ellipsis="false" style="width: 100%; flex-wrap: wrap;">
       <el-menu-item index="/">
@@ -102,7 +102,7 @@ export default {
   },
   data() {
     return {
-      theNameOfTheProject: "Home",
+      theNameOfTheProject: import.meta.env.VITE_NAME,
       listOfQuestions: "Problems",
       user: {
         username: "",

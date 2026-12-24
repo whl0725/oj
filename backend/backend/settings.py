@@ -5,6 +5,15 @@ from datetime import timedelta
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
+
+REDIS_HOST = os.environ['REDIS_HOST']
+REDIS_PORT = int(os.environ['REDIS_PORT'])
+REDIS_PASSWORD = os.getenv('REDIS_PASSWORD') or None
+REDIS_DB = int(os.environ['REDIS_DB'])
+REDIS_PROBLEM_DB = int(os.environ['REDIS_PROBLEM_DB'])
+REDIS_SUBMIT_DB = int(os.environ['REDIS_SUBMIT_DB'])
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
@@ -15,7 +24,7 @@ SECRET_KEY = 'django-insecure-i+k2*1kxrzh%c=*@gvm^ttt&hc@zq0q-8h4nclqc@0hw#l9_1t
 DEBUG = True
 
 ALLOWED_HOSTS = ['*']
-
+#env = os.getenv('env', 'development')
 
 # Application definition
 VENDOR_APPS = [
@@ -72,10 +81,10 @@ HUEY = {
         'health_check_interval': 1,  # 健康检查间隔
     },
     'connection': {
-        'host': 'localhost',
-        'port': '6379',
-        'password': None,  # 如果本地Redis没有设置密码
-        'db': 0,
+        'host': REDIS_HOST,
+        'port': REDIS_PORT,
+        'password': REDIS_PASSWORD,
+        'db': REDIS_DB,
     },
 }
 
@@ -83,7 +92,7 @@ HUEY = {
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
-    "http://43.138.0.117"
+    "http://62.234.119.13"
 ]
 
 # 添加允许的请求头
@@ -180,15 +189,16 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
+
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'oj',
-        'USER':'root',
-        'PASSWORD':'mysql_TmSs2T',
-        #'HOST':'localhost',
-        'HOST':'43.138.0.117',
-        'PORT':'3306',
+        'NAME': os.environ['MYSQL_DATABASE'],
+        'USER': os.environ['MYSQL_USER'],
+        'PASSWORD': os.environ['MYSQL_PASSWORD'],
+        'HOST': os.environ['MYSQL_HOST'],
+        'PORT': os.environ['MYSQL_PORT'],
     }
 }
 
@@ -234,6 +244,7 @@ STATICFILES_DIRS = [
 ]
 STATIC_ROOT = os.path.join(BASE_DIR, 'statics')
 STATIC_CAPTCHA = os.path.join(BASE_DIR, 'utils/static/')
+
 # 用户设置
 AUTH_USER_MODEL = 'user.User'
 
@@ -424,21 +435,20 @@ CKEDITOR_5_UPLOAD_PATH = "uploads/"  # 上传路径将在 MEDIA_ROOT 下
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
+REDIS_HOST = os.environ['REDIS_HOST']
+REDIS_PORT = int(os.environ['REDIS_PORT'])
+REDIS_PASSWORD = os.getenv('REDIS_PASSWORD') or None
+REDIS_DB = int(os.environ['REDIS_DB'])
+REDIS_PROBLEM_DB = int(os.environ['REDIS_PROBLEM_DB'])
+REDIS_SUBMIT_DB = int(os.environ['REDIS_SUBMIT_DB'])
 
-
-# redis的配置
-REDIS_HOST = '43.138.0.117'
-REDIS_PORT = 6379
-REDIS_PASSWORD = 'redis_y3RAjE'
-REDIS_DB = 0
-REDIS_PROBLEM_DB =1
-REDIS_SUBMIT_DB = 2
 # 配置 Django 缓存使用 Redis
 CACHES = {
     "default": {
         "BACKEND": "django_redis.cache.RedisCache",
-        "LOCATION": f"redis://:{REDIS_PASSWORD}@{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}",
+        "LOCATION": f"redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}",
         "OPTIONS": {
+            "PASSWORD": REDIS_PASSWORD,
             "CLIENT_CLASS": "django_redis.client.DefaultClient",
             "SERIALIZER": "django_redis.serializers.json.JSONSerializer",  # 使用JSON序列化器
         }

@@ -1,3 +1,4 @@
 {
-    "cmake.sourceDirectory": "E:/oj/judge"
+    "cmake.sourceDirectory": "E:/oj/judge",
+    "cmake.ignoreCMakeListsMissing": true
 }
