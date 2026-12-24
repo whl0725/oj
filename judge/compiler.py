@@ -9,6 +9,7 @@ class Compiler():
         command = compile["compile_command"]
         # 获取当前工作目录作为基准
         cwd = os.getcwd()
+        output_dir = os.path.abspath(output_dir)
         # 转换为相对路径（相对于output_dir）
         src_path = os.path.relpath(src_path, output_dir)
         exe_path = compile["exe_name"]  # 直接使用文件名，因为我们会切换到output_dir       
@@ -33,7 +34,7 @@ class Compiler():
         # 使用shlex.split将编译命令分割成可执行的命令和参数列表
         _command = shlex.split(command)
         # 获取编译环境变量配置
-        env = compile.get("env", [])
+        env = compile.get("env", []).copy()
         env.append("PATH=" + os.getenv("PATH"))
         try:
             result = _judge.run(max_cpu_time=compile["max_cpu_time"],
@@ -83,7 +84,7 @@ class Compiler():
                     except:
                         pass
                         
-                return os.path.relpath(exe_full_path)
+                return exe_full_path
 
         except Exception as e:
             # 确保返回的错误信息是字符串
@@ -94,5 +95,3 @@ class Compiler():
             }
         finally:
             os.chdir(cwd)
-    
-    

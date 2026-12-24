@@ -151,9 +151,22 @@ const frontendRoutes = [
 ]
 const adminRoutes = [
   {
-    path: '',  // 默认路由
-    name: 'admin',
-    component: () => import('@/main/admin.vue')
+    path: '/admin',
+    component: () => import('@/admin/layout.vue'),
+    children: [
+      {
+        path: '',
+        name: 'admin',
+        component: () => import('@/admin/index.vue'),
+        meta: { title: '仪表盘' }
+      },
+      {
+        path: 'home/announcements',
+        name: 'admin-announcements',
+        component: () => import('@/admin/home/announcements.vue'),
+        meta: { title: '公告管理' }
+      }
+    ]
   },
 ]
 
@@ -163,11 +176,7 @@ const routes = [
     component: () => import('@/rest/frontend.vue'),
     children: frontendRoutes
   },
-  {
-    path: '/admin',
-    component: () => import('@/rest/adminroutes.vue'),
-    children: adminRoutes
-  },
+  ...adminRoutes,
   {
     path: '/problem/:id',
     name: 'ProblemDetails',

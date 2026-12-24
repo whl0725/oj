@@ -1,0 +1,13 @@
+# Only send runtime files to the builder. Keep .env on the host.
+**
+!requirements.txt
+!judger.so
+!app.py
+!Client.py
+!compiler.py
+!service.py
+!until.py
+!_judge/
+!_judge/*.py
+**/__pycache__/
+**/*.pyc
