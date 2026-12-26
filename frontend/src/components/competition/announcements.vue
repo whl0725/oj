@@ -65,9 +65,9 @@ export default {
 		async fetchAnnouncements() {
 			try {
 				const response = await announcementsApi.GetAnnouncements(this.$route.params.id)
-				if (response.data.code === 0) {
-					console.log(response.data)
-					this.announcements = response.data.data.announcements
+				if (response.code === 0) {
+					console.log(response)
+					this.announcements = response.data.announcements
 				}
 			} catch (error) {
 				console.error('Error fetching announcements:', error)

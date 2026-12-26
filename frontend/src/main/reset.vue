@@ -150,11 +150,11 @@ export default {
       }, 1000)
 
       reset_api.sendCode(this.form.email).then(res => {
-        if (res.data) {
+        if (res) {
           ElMessage.success('验证码已发送，请查收邮箱')
         }
       }).catch(err => {
-        ElMessage.error(err.response?.data?.message || '验证码发送失败')
+        ElMessage.error(err.response?.data?.msg || '验证码发送失败')
       })
     },
     submitForm() {
@@ -170,13 +170,13 @@ export default {
           code: this.form.code,
           password: this.form.password
         }).then(res => {
-          if (res.data) {
+          if (res) {
             ElMessage.success('密码重置成功')
             this.dialogVisible = false
             this.$emit('reset-success')
           }
         }).catch(err => {
-          ElMessage.error(err.response?.data?.message || '密码重置失败')
+          ElMessage.error(err.response?.data?.msg || '密码重置失败')
         }).finally(() => {
           this.loading = false
         })

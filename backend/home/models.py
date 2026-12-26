@@ -16,8 +16,8 @@ class Announcement(models.Model):
     content = CKEditor5Field('内容',config_name='extends')
     # 定义创建时间字段，使用DateTimeField类型，auto_now_add=True表示在创建对象时自动设置当前时间
     create_time = models.DateTimeField(auto_now_add=True)
-    # 定义创建者字段，使用ForeignKey类型，关联到User模型，on_delete=models.CASCADE表示当关联的User对象被删除时，该公告也会被删除
-    created_by = models.ForeignKey(User, on_delete=models.CASCADE)
+    # 防止删除创建者时连带删除公告
+    created_by = models.ForeignKey(User, on_delete=models.PROTECT)
     # 定义最后更新时间字段，使用DateTimeField类型，auto_now=True表示在每次保存对象时自动设置当前时间
     last_update_time = models.DateTimeField(auto_now=True)
     # 定义可见性字段，使用BooleanField类型，默认值为True，表示公告是否可见

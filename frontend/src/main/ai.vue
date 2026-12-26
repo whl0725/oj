@@ -66,9 +66,9 @@ export default {
   methods: {
     openChat(id){
       dialogueApi.getDetails(id).then(res => {
-        this.aiStore.setCurrentDialogueId(res.chat_id)
+        this.aiStore.setCurrentDialogueId(res.data.chat_id)
         // 将消息数据传递给 Dialogue 组件
-        this.$refs.dialogue.setMessages(res.messages)
+        this.$refs.dialogue.setMessages(res.data.messages)
       })
     },
     createNewChat() {
@@ -80,7 +80,7 @@ export default {
       try {
         const res = await dialogueApi.getHistory()
         // 假设后端返回 [{id, title}] 或 [{chat_id, title}]
-        if (res && res.data) {
+        if (res.data && res.data.history) {
           this.chatList = res.data.history
         }
       } catch (e) {

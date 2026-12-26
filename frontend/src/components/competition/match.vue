@@ -200,7 +200,7 @@ export default {
     verifyPassword() {
       match.Password(this.$route.params.id, this.passwordDialog.form.password).then(response => {
         
-        //data = response.data
+        //data = response
         if(response.data == 'ok'){
           ElMessage.success('Password is Correct')
           

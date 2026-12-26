@@ -319,10 +319,10 @@ export default {
       problem_api.ProblemSubmit(this.problemId, this.code, this.language, this.store.user.username)
         .then(res => {
           console.log('提交结果:', res);
-          if(res.data.code == 200 && res.data.msg == '提交成功') {
+          if(res.code == 200 && res.msg == '提交成功') {
             this.startPolling(res.data.submit_id);
           } else {
-            this.submitResult = res.data;
+            this.submitResult = res;
             this.isSubmitting = false;
             this.showResult = true;
           }
@@ -341,7 +341,7 @@ export default {
           .then(res => {
             console.log('轮询判题结果:', res);
             
-            if (!res || !res.data) {
+            if (!res) {
               console.error('轮询响应无效');
               this.clearPollingTask();
               this.isSubmitting = false;
@@ -349,31 +349,31 @@ export default {
               return;
             }
             
-            console.log('响应状态码:', res.data.code);
-            console.log('响应数据:', res.data);
+            console.log('响应状态码:', res.code);
+            console.log('响应数据:', res);
             
-            if (res.data.code === 200) {
-              this.submitResult = res.data;
+            if (res.code === 200) {
+              this.submitResult = res;
               this.isSubmitting = false;
               this.showResult = true;
               ElMessage.success(`答案正确`);
               this.clearPollingTask();
-            } else if (res.data.code === 201) {
+            } else if (res.code === 201) {
               console.log('判题中，请稍候...');
             } else {
-              this.submitResult = res.data;
+              this.submitResult = res;
               console.log('submitResult:', this.submitResult);
               this.isSubmitting = false;
               this.showResult = true;
               
-              if (res.data.code === 202) {
+              if (res.code === 202) {
                 ElMessage.error(`答案错误`);
-              } else if (res.data.code === 203) {
+              } else if (res.code === 203) {
                 ElMessage.error(`编译错误`);
-              } else if (res.data.code === 204) {
+              } else if (res.code === 204) {
                 ElMessage.error(`运行时错误`);
               } else {
-                ElMessage.error(`判题结果: ${res.data.msg || '未知状态'}`);
+                ElMessage.error(`判题结果: ${res.msg || '未知状态'}`);
               }
               this.clearPollingTask();
             }
@@ -417,11 +417,11 @@ export default {
       problem_api.runCode(this.problemId, this.code, this.language, this.store.user.username, this.customInput)
         .then(res => {
           console.log('运行代码结果:', res);
-          if(res.data.code == 200 && res.data.msg == '提交成功') {
+          if(res.code == 200 && res.msg == '提交成功') {
             // 开始轮询获取结果
             this.startRunPolling(res.data.run_id);
           } else {
-            this.runResult = res.data;
+            this.runResult = res;
             this.isRunning = false;
             // 通知子组件切换到结果标签页
             this.$refs.optionsComponent.showResult();
@@ -442,7 +442,7 @@ export default {
           .then(res => {
             console.log('轮询运行结果:', res);
             
-            if (!res || !res.data) {
+            if (!res) {
               console.error('轮询响应无效');
               this.clearRunPollingTask();
               this.isRunning = false;
@@ -450,35 +450,23 @@ export default {
               return;
             }
             
-            if (res.data.code == 200) {
+            if (res.code == 200) {
               this.isRunning = false;
               ElMessage.success('代码运行成功');
-              this.runResult = {
-                msg: res.data.msg,
-                result: res.data.result || {},
-                code: res.data.code
-              };
+              this.runResult = res;
               this.$refs.optionsComponent.showResult();
               this.clearRunPollingTask();
-            } else if (res.data.code === 201) {
+            } else if (res.code === 201) {
               console.log('运行中，请稍候...');
             } else {
               this.isRunning = false;
-              if (res.data.code == 400) {
-                  this.runResult = {
-                    msg: res.data.msg,
-                    result: res.data.details || {},
-                    code: res.data.code
-                };
-              console.log('runResult:', this.runResult);
+              if (res.code == 400) {
+                this.runResult = res;
+                console.log('runResult:', this.runResult);
                 ElMessage.error('编译错误');
               }
-              if(res.data.code == 401){
-                this.runResult = {
-                  msg: res.data.msg,
-                  result: res.data.msg || {},
-                  code: 401
-                };
+              if(res.code == 401){
+                this.runResult = res;
                 console.log('runResult:', this.runResult);
                 ElMessage.error('运行超时');
               }

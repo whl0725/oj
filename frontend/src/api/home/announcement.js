@@ -14,11 +14,6 @@ export default {
             url: '/home/announcement/',
             method: 'get',
             params: { id: id }  // 添加 id 参数
-        }).then(response => {
-            console.log(response)
-            return response.data
-        }).catch(error => {
-            throw error
         })
     }
 } 

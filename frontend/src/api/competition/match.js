@@ -8,21 +8,12 @@ export default {
             data: {
                 password: password
             }
-        }).then(response => {
-            return response;
-        }).catch(error => {
-            console.log(error)
         });
     },
     Description(id) {
         return request({
             url: `/competition/description/${id}/`,
             method: 'get'
-        }).then(response => {
-            return response;
-        }).catch(error => {
-            console.error('获取比赛描述失败:', error);
-            return Promise.reject(error);
         });
     },
     Password(id, password){
@@ -33,10 +24,6 @@ export default {
                 id: id,
                 password: password
             }
-        }).then(response => {
-            return response;
-        }).catch(error => {
-            console.error('获取比赛密码失败:', error);
         });
     }
 } 

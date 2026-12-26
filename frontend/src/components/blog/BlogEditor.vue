@@ -18,7 +18,7 @@ export default {
 	},
 	created() {
 		home_api.getAnnouncements().then((res) => {
-			const content = res.data.data.announcements[1].content;
+			const content = res.data.announcements[1].content;
 			// 替换图片路径
 			this.announcement = content.replace(
 				/src="\/media\//g,

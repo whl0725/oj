@@ -71,8 +71,8 @@ export default {
   methods: {
     fetchContests() {
       competitionApi.GetContests(this.currentPage, this.pageSize).then(response => {
-        if (response.data.code === 0) {
-          this.contests = response.data.data.map(contest => {
+        if (response.code === 0) {
+          this.contests = response.data.contests.map(contest => {
             // 时间计算
             const now = new Date()
             const beijingNow = new Date(now.getTime() + 8 * 60 * 60 * 1000 - now.getTimezoneOffset() * 60 * 1000)

@@ -171,7 +171,7 @@ export default {
                 old_password: this.passwordForm.oldPassword,
                 new_password: this.passwordForm.newPassword
             }).then(res => {
-                if(res.data.code == 200){
+                if(res.code == 200){
                     ElMessage.success('密码修改成功')
                     this.store.set_access_token(res.data.access_token)
                     let user = JSON.parse(localStorage.getItem('user'))
@@ -180,7 +180,7 @@ export default {
                     localStorage.setItem('user', JSON.stringify(user))
                     this.$refs.passwordFormRef.resetFields()
                 } else {
-                    ElMessage.error(res.data.message || '密码修改失败')
+                    ElMessage.error(res.msg || '密码修改失败')
                     this.$refs.passwordFormRef.resetFields()
                 }
             })
@@ -192,17 +192,14 @@ export default {
                 old_password: this.emailForm.currentPassword,
                 new_email: this.emailForm.newEmail
             }).then(res => {
-                if(res.data.code == 200){
+                if(res.code == 200){
                     ElMessage.success('邮箱修改成功')
-                    this.store.set_access_token(res.data.access_token)
                     let user = JSON.parse(localStorage.getItem('user'))
-                    user.access_token = res.data.access_token
-                    user.refresh_token=res.data.refresh_token
                     user.email = this.emailForm.newEmail
                     localStorage.setItem('user', JSON.stringify(user))
                     this.$refs.emailFormRef.resetFields()
                 } else {
-                    ElMessage.error(res.data.message || '邮箱修改失败')
+                    ElMessage.error(res.msg || '邮箱修改失败')
                     this.$refs.emailFormRef.resetFields()
                 }
             })

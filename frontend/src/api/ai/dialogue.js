@@ -1,5 +1,4 @@
 import request from '@/utils/request'
-import axios from 'axios'
 
 export default {
     getDialogue(data) {
@@ -7,10 +6,6 @@ export default {
             url: '/ai/',
             method: 'post',
             data: data
-        }).then(res => {
-            return res.data
-        }).catch(err => {
-            return err
         })
     },
     //获取最近十条记录
@@ -18,10 +13,6 @@ export default {
         return request({
             url: '/ai/history/',
             method: 'get'
-        }).then(res => {
-            return res
-        }).catch(err => {
-            return err
         })
     },
     getDetails(chatId){
@@ -31,11 +22,6 @@ export default {
             data: {
                 chat_id: chatId
             }
-        }).then(res => {
-            //console.log(res)
-            return res.data
-        }).catch(err => {
-            return err
         })
     },
     // 获取聊天历史
@@ -43,10 +29,6 @@ export default {
         return request({
             url: `/ai/chat/${chatId}/history/`,
             method: 'get'
-        }).then(res => {
-            return res
-        }).catch(err => {
-            return err
         })
     },
 

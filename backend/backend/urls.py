@@ -22,6 +22,7 @@ from django.views.static import serve
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('manage/', include('management.urls')),
     #r_path(),
     path('user/', include('user.urls')),
     path('utils/', include('utils.urls')),

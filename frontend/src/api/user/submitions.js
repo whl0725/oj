@@ -9,10 +9,6 @@ export default {
                 page: params.page,
                 page_size: params.page_size
             }
-        }).then(response => {
-            return response.data;
-        }).catch(error => {
-            return error;
         });
     }
 } 

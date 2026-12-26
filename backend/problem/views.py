@@ -59,11 +59,13 @@ class ProblemSubminAPI(APIView):
                     return Response({
                         "code": 200,
                         "msg": "答案正确",
+                        "data": None,
                     })
                 else:
                     return Response({
                         "code":200,
                         "msg" :"答案不对",
+                        "data": None,
                     })
             else:
                 # 尝试解析错误信息
@@ -75,31 +77,31 @@ class ProblemSubminAPI(APIView):
                 return Response({
                     "code": response.status_code,
                     "msg": "判题失败",
-                    "error": error_data.get("message", "未知错误"),
-                    "data": error_data
-                }, status=400)
+                    "data": {
+                        **error_data,
+                        "error": error_data.get("message", "未知错误")
+                    }
+                }, status=502)
 
         except requests.Timeout:
             return Response({
                 "code": 408,
                 "msg": "判题服务器响应超时",
                 "data": None
-            }, status=408)
+            }, status=502)
 
         except requests.RequestException as e:
             return Response({
                 "code": 500,
                 "msg": "网络请求错误",
-                "error": str(e),
-                "data": None
-            }, status=500)
+                "data": {"error": str(e)}
+            }, status=502)
 
         except Exception as e:
             return Response({
                 "code": 500,
                 "msg": "服务器内部错误",
-                "error": str(e),
-                "data": None
+                "data": {"error": str(e)}
             }, status=500)
 
 
@@ -154,7 +156,7 @@ class ProblemDetails(APIView):
                 "code": 404,
                 "msg": "题目不存在",
                 "data": None
-            }, status=200)
+            }, status=404)
         except Exception as e:
             import traceback
             traceback_str = traceback.format_exc()
@@ -162,8 +164,7 @@ class ProblemDetails(APIView):
             return Response({
                 "code": 500,
                 "msg": "获取题目详情失败",
-                "error": str(e),
-                "data": None
+                "data": {"error": str(e)}
             }, status=500)
 
 
@@ -175,7 +176,11 @@ class Problem_Tag(APIView):
     def get(self, request):
         tags = ProblemTag.objects.all()
         tag_data = ProblemTagSerializer(tags, many=True)
-        return Response(tag_data.data)
+        return Response({
+            "code": 200,
+            "msg": "success",
+            "data": tag_data.data
+        })
 
 
 class ProblemList(APIView):
@@ -219,7 +224,7 @@ class ProblemList(APIView):
                 "code": 400,
                 "msg": "页码参数错误",
                 "data": None
-            })
+            }, status=400)
             
         # 序列化数据
         problem_data = ProblemListSerializer(current_page.object_list, many=True)

@@ -64,9 +64,13 @@ class CaptchaAPIView(APIView):
         # with open(image_path, 'wb') as f:
         #     f.write(data.read())
         return Response({
-            'hashkey': hashkey,
-            # 'image_url': image_url,
-            'image_base64': image_base64
+            'code': 200,
+            'msg': 'success',
+            'data': {
+                'hashkey': hashkey,
+                # 'image_url': image_url,
+                'image_base64': image_base64
+            }
         })
 
 
@@ -81,8 +85,12 @@ class TokenRefreshAPI(APIView):
 
         # 返回新的token
         return Response({
-            'access_token': new_access_token,
-            'refresh_token': new_refresh_token
+            'code': 200,
+            'msg': 'success',
+            'data': {
+                'access_token': new_access_token,
+                'refresh_token': new_refresh_token
+            }
         })
     
 class SendResetCodeAPI(APIView):
@@ -91,16 +99,18 @@ class SendResetCodeAPI(APIView):
         email = request.data.get('email')
         if not email:
             return Response({
-                "code":401,
-                'message': '邮箱不能为空'
+                'code': 401,
+                'msg': '邮箱不能为空',
+                'data': None
             }, status=status.HTTP_400_BAD_REQUEST)
         try:
             user = User.objects.get(email=email)
         except User.DoesNotExist:
             return Response({
-                "code":404,
-                'message': '该邮箱未注册'
-            })
+                'code': 404,
+                'msg': '该邮箱未注册',
+                'data': None
+            }, status=status.HTTP_404_NOT_FOUND)
         # 生成6位数字验证码
         code = ''.join(random.choices(string.digits, k=6))
         # 将验证码存储在缓存中，设置1分钟过期
@@ -114,11 +124,15 @@ class SendResetCodeAPI(APIView):
         try:
             send_mail(subject, message, from_email, recipient_list)
             return Response({
-                'message': '验证码已发送'
+                'code': 200,
+                'msg': '验证码已发送',
+                'data': None
             })
         except Exception as e:
             return Response({
-                'message': '验证码发送失败'
+                'code': 500,
+                'msg': '验证码发送失败',
+                'data': None
             }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 class ResetPasswordAPI(APIView):
@@ -129,14 +143,18 @@ class ResetPasswordAPI(APIView):
         
         if not all([email, code, new_password]):
             return Response({
-                'message': '参数不完整'
+                'code': 400,
+                'msg': '参数不完整',
+                'data': None
             }, status=status.HTTP_400_BAD_REQUEST)
             
         # 验证验证码
         cached_code = cache.get(f'reset_code_{email}')
         if not cached_code or cached_code != code:
             return Response({
-                'message': '验证码错误或已过期'
+                'code': 400,
+                'msg': '验证码错误或已过期',
+                'data': None
             }, status=status.HTTP_400_BAD_REQUEST)
             
         try:
@@ -146,9 +164,13 @@ class ResetPasswordAPI(APIView):
             # 删除验证码缓存
             cache.delete(f'reset_code_{email}')
             return Response({
-                'message': '密码重置成功'
+                'code': 200,
+                'msg': '密码重置成功',
+                'data': None
             })
         except User.DoesNotExist:
             return Response({
-                'message': '用户不存在'
+                'code': 404,
+                'msg': '用户不存在',
+                'data': None
             }, status=status.HTTP_404_NOT_FOUND)

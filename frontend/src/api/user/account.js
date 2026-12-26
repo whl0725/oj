@@ -20,10 +20,6 @@ export default {
                 old_password: data.old_password,
                 new_email: data.new_email
             }
-        }).then(response => {
-            return response;
-        }).catch(error => {
-            return error;
         });
     },
 } 

@@ -97,8 +97,8 @@ export default {
         return
       }
       api.submitloginform(this.form).then(res => {
-        console.log(res.data)
-        if (res.data.code == '200') {  // 登录成功
+        console.log(res)
+        if (res.code == '200') {  // 登录成功
           // 使用pinia存储用户信息
           const store = useStore()
           store.setUsername(res.data.username)
@@ -120,14 +120,14 @@ export default {
           })
         } else {  // 登录失败
           ElMessage({
-            message: res.data.message,
+            message: res.msg,
             type: 'error',
             duration: 2000
           })
         }
       }).catch(err => {
         ElMessage({
-          message: '登录失败，请重试',
+          message: err.response?.data?.msg || '登录失败，请重试',
           type: 'error',
           duration: 2000
         })

@@ -122,7 +122,7 @@ export default {
     async loadChatHistory() {
 
       dialogueApi.getDetails(this.detailsStore.details_id).then(response => {
-        this.setMessages(response.messages)
+        this.setMessages(response.data.messages)
       }).catch(error => {
         
       })

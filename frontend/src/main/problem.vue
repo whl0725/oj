@@ -128,7 +128,7 @@ export default {
     onBeforeMount(() => {
       api.getProblemtag()
         .then(res => {
-          tags.value = res
+          tags.value = res.data
         })
         .catch(err => {
           ElMessage.error('获取题目标签失败')
@@ -139,7 +139,7 @@ export default {
     onBeforeMount(() => {
       api.getProblemList()
         .then(response => {
-          problemlist.value = response
+          problemlist.value = response.data.problems
         })
         .catch(err => {
           console.log(err)

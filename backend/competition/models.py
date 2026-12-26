@@ -39,7 +39,7 @@ class Competition(models.Model):
 
     last_update_time = models.DateTimeField(auto_now=True)
 
-    created_by = models.ForeignKey(User, on_delete=models.CASCADE)
+    created_by = models.ForeignKey(User, on_delete=models.PROTECT)
 
     # 是否可见 false的话相当于删除
     visible = models.BooleanField(default=True)
@@ -52,8 +52,8 @@ class Competition(models.Model):
 
 
 class Submit(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE, db_index=True)  # 提交者的外键，级联删除
-    problem = models.ForeignKey(Problem, on_delete=models.CASCADE)  # 关联到Problem模型的外键，级联删除
+    user = models.ForeignKey(User, on_delete=models.PROTECT, db_index=True)  # 提交者，保留提交历史
+    problem = models.ForeignKey(Problem, on_delete=models.PROTECT)  # 关联题目，保留提交历史
     code = models.TextField()  # 提交的代码
     language = models.CharField(max_length=50)  # 提交使用的编程语言
     submit_time = models.DateTimeField(auto_now_add=True)  # 提交时间，自动设置为当前时间
@@ -61,7 +61,7 @@ class Submit(models.Model):
 
     result = models.JSONField(null=True, blank=True)  # 提交结果
 
-    competition = models.ForeignKey(Competition, null=True, blank=True, on_delete=models.SET_NULL)
+    competition = models.ForeignKey(Competition, null=True, blank=True, on_delete=models.PROTECT)
 
     class Meta:
         db_table = "submission"  # 数据库表名为"submission"

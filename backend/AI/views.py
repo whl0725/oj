@@ -43,7 +43,11 @@ def ai_chat(request):
         try:
             user = User.objects.get(id=user_id)
         except User.DoesNotExist:
-            return Response({'error': '用户不存在'}, status=404)
+            return Response({
+                'code': 404,
+                'msg': '用户不存在',
+                'data': None,
+            }, status=404)
         message = data.get('message')
         chat_id = data.get('chat_id')
         kb_id = data.get('kb_id')
@@ -146,8 +150,9 @@ def ai_chat(request):
     except Exception as e:
         logger.exception(f"处理AI聊天请求时发生错误: {str(e)}")
         return Response({
-            'error': f'处理请求时发生错误: {str(e)}',
-            'success': False
+            'code': 500,
+            'msg': f'处理请求时发生错误: {str(e)}',
+            'data': {'success': False},
         }, status=500)
 
 
@@ -167,8 +172,12 @@ class ChatHistoryAPI(APIView):
                 })
             
             return Response({
-                'history': history,
-                'success': True
+                'code': 200,
+                'msg': 'success',
+                'data': {
+                    'history': history,
+                    'success': True,
+                },
             }, status=200)
 
 
@@ -181,8 +190,12 @@ class ChatDetailsAPI(APIView):
         messages = AIChatSessionSerializer(chat_session)
         #print(messages.data['content']['messages'])
         return Response({
-            "chat_id": chat_id,
-            'messages': messages.data['content']['messages'],
+            'code': 200,
+            'msg': 'success',
+            'data': {
+                'chat_id': chat_id,
+                'messages': messages.data['content']['messages'],
+            },
         })
 
 
@@ -194,6 +207,10 @@ class ChatDetailsProcessAPI(APIView):
         messages = AIChatSessionSerializer(chat_session)
         print(messages.data['content']['messages'])
         return Response({
-            "chat_id": chat_id,
-            'messages': messages.data['content']['messages'],
+            'code': 200,
+            'msg': 'success',
+            'data': {
+                'chat_id': chat_id,
+                'messages': messages.data['content']['messages'],
+            },
         })

@@ -169,10 +169,10 @@ export default {
                 if (this.userInfo.avatar) {
                     personal_api.uploadAvatar(this.userInfo.avatar, this.store.user.id).then(res => {
                         // 假设后端返回头像URL
-                        const newAvatarUrl = 'http://localhost:8000' + res.url
+                        const newAvatarUrl = 'http://localhost:8000' + res.data.url
                         this.userInfo.avatarUrl = newAvatarUrl
                         // 更新pinia全局头像
-                        this.store.setAvatar(res.url)
+                        this.store.setAvatar(res.data.url)
                         // 更新localStorage
                         let user = JSON.parse(localStorage.getItem('user'))
                         user.avatar = newAvatarUrl
@@ -183,7 +183,7 @@ export default {
                     if (res.code == "0") {
                         this.$message.success('保存成功')
                     } else {
-                        this.$message.error(res.message || '保存失败')
+                        this.$message.error(res.msg || '保存失败')
                     }
                 })
             } catch (error) {

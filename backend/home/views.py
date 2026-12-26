@@ -40,13 +40,14 @@ class HomePageAPI(APIView):
                     "total_pages": paginator.num_pages,
                     "current_page": int(page)
                 },
-                "message": "success"
+                "msg": "success"
             })
             
         except Exception as e:
             return Response({
                 "code": 1,
-                "message": str(e)
+                "msg": str(e),
+                "data": None
             }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 class Announcement_Content(APIView):
@@ -65,10 +66,11 @@ class Announcement_Content(APIView):
                 "data": {
                     "announcement": serializer.data
                 },
-                "message": "success"
+                "msg": "success"
             })
         except Exception as e:
             return Response({
                 "code": 1,
-                "message": str(e)
+                "msg": str(e),
+                "data": None
             }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)

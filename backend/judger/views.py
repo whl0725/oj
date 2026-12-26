@@ -80,6 +80,7 @@ class HomePageAPI(APIView):
         data = {
             'code': 200,
             'msg': 'ok',
+            'data': None,
         }
 
         return Response(data)
@@ -89,7 +90,7 @@ class Judger_HeartAPI(APIView):
         pass
     def post(self, request):
         print(request.data)
-        return Response({'msg': 'ok'})
+        return Response({'code': 200, 'msg': 'ok', 'data': None})
 
 
 class RunResultAPI(APIView):
@@ -101,8 +102,9 @@ class RunResultAPI(APIView):
         if not run_id:
             return Response({
                 'code': 400,
-                'msg': '参数不完整，请提供run_id'
-            })
+                'msg': '参数不完整，请提供run_id',
+                'data': None,
+            }, status=status.HTTP_400_BAD_REQUEST)
 
         # 从Redis缓存中获取提交结果
         cache_key = cache_key = f"{RESULT_CACHE_PREFIX}{run_id}"+"-run"
@@ -113,7 +115,8 @@ class RunResultAPI(APIView):
             if cached_result["status"] == "队列中" or cached_result["status"] == "处理中":
                 return Response({
                     'code': 201,
-                    'msg': 'await'
+                    'msg': 'await',
+                    'data': None,
                 })
             if cached_result["status"] == "已完成":
                 data = cached_result["result"]
@@ -122,22 +125,26 @@ class RunResultAPI(APIView):
                 print(cached_result["result"])
                 if code == 400:
                     return Response({
-                    'code': 400,
-                    'msg':cached_result["result"]
-                })
+                        'code': 400,
+                        'msg': '运行失败',
+                        'data': data,
+                    })
                 if data["test_cases"][0]["error"] == -1:
                     print(1)
                     return Response({
                         'code': 401,
-                        'msg':cached_result["result"]["test_cases"]
+                        'msg': '运行错误',
+                        'data': data["test_cases"],
                     })
                 return Response({
                     'code': 200,
-                    'msg':cached_result["result"]["test_cases"]
+                    'msg': 'success',
+                    'data': data["test_cases"],
                 })
             return Response({
                 'code': 201,
-                'data': cached_result
+                'msg': 'await',
+                'data': cached_result,
             })
 
 
@@ -155,8 +162,9 @@ class SubmitResultAPI(APIView):
         if not submit_id:
             return Response({
                 'code': 400,
-                'msg': '参数不完整，请提供submit_id'
-            })
+                'msg': '参数不完整，请提供submit_id',
+                'data': None,
+            }, status=status.HTTP_400_BAD_REQUEST)
 
         # 从Redis缓存中获取提交结果
         cache_key = f"{RESULT_CACHE_PREFIX}{submit_id}"
@@ -166,72 +174,80 @@ class SubmitResultAPI(APIView):
             if cached_result["status"] == "队列中" or cached_result["status"] == "处理中":
                 return Response({
                     'code': 201,
-                    'msg': 'await'
+                    'msg': 'await',
+                    'data': None,
                 })
             if cached_result["status"] == "Wrong Answer":
                 return Response({
                     'code': 202,
                     'msg': 'Wrong Answer',
-                    'src': cached_result["code"]
+                    'data': {'src': cached_result["code"]},
                 })
             if cached_result["status"] == "Time Limit Exceeded":
                 return Response({
                     'code': 203,
                     'msg': 'Time Limit Exceeded',
-                    'src': cached_result["code"]
+                    'data': {'src': cached_result["code"]},
                 })
             if cached_result["status"] == "CompileError":
                 return Response({
                     'code': 204,
                     'msg': 'CompileError',
-                    'data': cached_result["result"],
-                    'src': cached_result["code"]
+                    'data': {
+                        'result': cached_result["result"],
+                        'src': cached_result["code"],
+                    },
                 })
             if cached_result["status"] == "Accepted":
                 return Response({
                     'code': 200,
                     'msg': 'Accepted',
-                    'src':cached_result["code"]
+                    'data': {'src': cached_result["code"]},
                 })
             return Response({
                 'code': 201,
-                'data':cached_result
+                'msg': 'await',
+                'data': cached_result,
             })
         # 缓存不存在或已过期，从数据库获取
         submit = Submit.objects.get(id=submit_id)
         if submit.status == "队列中" or submit.status == "队列中":
             return Response({
                 'code': 201,
-                'msg': 'await'
+                'msg': 'await',
+                'data': None,
             })
         elif submit.status == "Wrong Answer":
             return Response({
                 'code': 202,
                 'msg': 'Wrong Answer',
-                'src': submit.code
+                'data': {'src': submit.code},
             })
         elif submit.status == "Time Limit Exceeded":
             return Response({
                 'code': 203,
                 'msg': 'Time Limit Exceeded',
-                'src': submit.code
+                'data': {'src': submit.code},
             })
         elif submit.status == "CompileError":
             return Response({
                 'code': 204,
                 'msg': 'CompileError',
-                'data': submit.result,
-                'src': submit.code
+                'data': {
+                    'result': submit.result,
+                    'src': submit.code,
+                },
             })
         if submit.status == "Accepted":
             return Response({
                 'code': 200,
                 'msg': 'Accepted',
-                'src': submit.code
+                'data': {'src': submit.code},
             })
         return Response({
             'code': 201,
-            'msg': 'await'
+            'msg': 'await',
+            'data': None,
         })
 
 
@@ -265,7 +281,8 @@ class SubmitAPI(APIView):
             return Response({
                 'code': 600,
                 'msg': '参数不完整',
-            })
+                'data': None,
+            }, status=status.HTTP_400_BAD_REQUEST)
         try :
             user_obj = User.objects.get(username=user)
             problem_obj = Problem.objects.get(_id=problem_id)
@@ -287,12 +304,14 @@ class SubmitAPI(APIView):
             return Response({
                 'code': 601,
                 'msg': '用户不存在',
-            })
+                'data': None,
+            }, status=status.HTTP_404_NOT_FOUND)
         except Problem.DoesNotExist:
             return Response({
                 'code': 602,
                 'msg': '题目不存在',
-            })
+                'data': None,
+            }, status=status.HTTP_404_NOT_FOUND)
         #try:
         judge_servers,available_server = Choise_Judger()
         cache_key = cache_initial_result(submit)
@@ -305,7 +324,7 @@ class SubmitAPI(APIView):
         return Response({
             'code': 200,
             'msg': '提交成功',
-            'submit_id': submit.id
+            'data': {'submit_id': submit.id},
         })
         # except Exception as e:
         #     self._add_to_queue(problem_obj=problem_obj, code=code, language=language, submit=submit)
@@ -322,7 +341,7 @@ class SubmitAPI(APIView):
             'max_memory': problem_obj.memory_limit[language] * 1024 * 1024,
             "src": code,
             'language': language,
-            'test': judge_test(problem_obj.test_id),
+            'test': judge_test(problem_obj),
             'test_display': 1,
         }
         try:
@@ -368,7 +387,8 @@ class TestAPI(APIView):
                 return Response({
                     'code': 200,
                     'msg': '参数不完整',
-                })
+                    'data': None,
+                }, status=status.HTTP_400_BAD_REQUEST)
 
             try:
                 user_obj = User.objects.get(username=user)  # 使用新的User模型
@@ -384,12 +404,14 @@ class TestAPI(APIView):
                 return Response({
                     'code': 404,
                     'msg': '用户不存在',
-                })
+                    'data': None,
+                }, status=status.HTTP_404_NOT_FOUND)
             except Problem.DoesNotExist:
                 return Response({
                     'code': 404,
                     'msg': '题目不存在',
-                })
+                    'data': None,
+                }, status=status.HTTP_404_NOT_FOUND)
 
             # 从缓存中寻找判题机和题目信息
             judge_servers = cache.get(JUDGE_SERVER_CACHE_KEY)
@@ -424,7 +446,7 @@ class TestAPI(APIView):
                 'src': code,
                 'language': language,
                 'test_display': 1,
-                'test': judge_test(problem_id),
+                'test': judge_test(problem_obj),
             }
 
             if problem.Stack_memory_limit:
@@ -446,12 +468,14 @@ class TestAPI(APIView):
                     return Response({
                         'code': 200,
                         'msg': '提交成功，已加入判题队列',
+                        'data': None,
                     })
                 else:
                     return Response({
                         'code': 500,
                         'msg': '提交失败，无法加入判题队列',
-                    })
+                        'data': None,
+                    }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
             # 有可用判题机，尝试直接判题
             try:
@@ -514,7 +538,7 @@ class TestAPI(APIView):
                 return Response({
                     'code': 200,
                     'msg': 'Accepted',
-                    'src':submit.code
+                    'data': {'src': submit.code},
                 })
 
             except Exception as e:
@@ -531,18 +555,20 @@ class TestAPI(APIView):
                     return Response({
                         'code': 200,
                         'msg': '提交成功，已加入判题队列',
+                        'data': None,
                     })
                 else:
                     return Response({
                         'code': 500,
                         'msg': '提交失败，无法加入判题队列',
-                    })
+                        'data': None,
+                    }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
         except Exception as e:
             return Response({
                 'code': 500,
                 'msg': '提交处理失败',
-                'error': str(e)
+                'data': {'error': str(e)},
             }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
     def _add_to_queue(self, judge_data, submit=None):
@@ -606,7 +632,8 @@ class RunAPI(APIView):
             return Response({
                 'code': 600,
                 'msg': '参数不完整',
-            })
+                'data': None,
+            }, status=status.HTTP_400_BAD_REQUEST)
         try :
             user_obj = User.objects.get(username=user)
             problem_obj = Problem.objects.get(_id=problem_id)
@@ -621,12 +648,14 @@ class RunAPI(APIView):
             return Response({
                 'code': 601,
                 'msg': '用户不存在',
-            })
+                'data': None,
+            }, status=status.HTTP_404_NOT_FOUND)
         except Problem.DoesNotExist:
             return Response({
                 'code': 602,
                 'msg': '题目不存在',
-            })
+                'data': None,
+            }, status=status.HTTP_404_NOT_FOUND)
         judge_servers, available_server = Choise_Judger()
         if available_server:
             process_judge_run_async(code, problem_id, language, problem_obj, user, Run_obj, judge_servers,
@@ -637,7 +666,7 @@ class RunAPI(APIView):
         return Response({
             'code': 200,
             'msg': '提交成功',
-            'run_id': Run_obj.id
+            'data': {'run_id': Run_obj.id},
         })
 
     def _add_to_run_queue(self, problem_obj,code,language, Run_obj=None,test=None):

@@ -2,10 +2,7 @@
   <div class="announcement-admin">
     <div class="page-head">
       <div>
-        <h2 class="page-title">
-          公告管理
-          <span v-if="usingMock" class="mock-tag">本地测试数据</span>
-        </h2>
+        <h2 class="page-title">公告管理</h2>
         <p class="page-desc">管理首页公告，支持新建、编辑、删除，以及控制公告在前台是否可见。</p>
       </div>
       <div class="head-actions">
@@ -96,8 +93,7 @@
 
 <script>
 import { ElMessage, ElMessageBox } from 'element-plus'
-import announcementApi from '@/api/admin/announcement'
-import { createMockAnnouncements } from '@/admin/mock/announcements'
+import announcementApi from '@/admin/api/announcement'
 import RichEditor from '@/admin/components/RichEditor.vue'
 import { formatDate } from '@/utils/format.js'
 
@@ -111,9 +107,6 @@ export default {
       page: 1,
       pageSize: 10,
       loading: false,
-      // 后端接口未就绪时回退到本地测试数据
-      usingMock: false,
-      mockStore: [],
       dialogVisible: false,
       saving: false,
       editingId: null,
@@ -147,40 +140,19 @@ export default {
   methods: {
     formatDate,
 
-    // 用本地测试数据渲染当前页
-    renderMockPage() {
-      this.usingMock = true
-      this.total = this.mockStore.length
-      const start = (this.page - 1) * this.pageSize
-      this.list = this.mockStore
-        .slice(start, start + this.pageSize)
-        .map((item) => ({ ...item, toggling: false }))
-    },
-
-    loadMock(notify = false) {
-      if (!this.mockStore.length) this.mockStore = createMockAnnouncements()
-      this.renderMockPage()
-      if (notify) ElMessage.info('后端接口未就绪，当前展示的是本地测试数据')
-    },
-
     async fetchList() {
       this.loading = true
       try {
-        const res = await announcementApi.getAnnouncements({
-          page: this.page,
-          page_size: this.pageSize
-        })
-        const payload = res.data || {}
-        if (payload.code !== 0) {
-          this.loadMock(true)
+        const res = await announcementApi.getAnnouncements(this.page, this.pageSize)
+        if (res.code !== 200) {
+          ElMessage.error(res.msg || '公告列表加载失败')
           return
         }
-        this.usingMock = false
-        const data = payload.data || {}
+        const data = res.data || {}
         this.list = (data.announcements || []).map((item) => ({ ...item, toggling: false }))
         this.total = data.total || 0
       } catch (error) {
-        this.loadMock(true)
+        ElMessage.error('公告列表加载失败，请检查后端接口是否已实现')
       } finally {
         this.loading = false
       }
@@ -212,49 +184,11 @@ export default {
       this.dialogVisible = true
     },
 
-    // 本地测试数据的保存逻辑（不请求后端）
-    saveMock() {
-      this.saving = true
-      const now = new Date().toISOString()
-      if (this.editingId) {
-        const index = this.mockStore.findIndex((item) => item.id === this.editingId)
-        if (index !== -1) {
-          this.mockStore[index] = {
-            ...this.mockStore[index],
-            title: this.form.title,
-            content: this.form.content,
-            visible: this.form.visible,
-            last_update_time: now
-          }
-        }
-      } else {
-        const nextId = this.mockStore.reduce((max, item) => Math.max(max, item.id), 0) + 1
-        this.mockStore.unshift({
-          id: nextId,
-          title: this.form.title,
-          content: this.form.content,
-          visible: this.form.visible,
-          create_time: now,
-          last_update_time: now,
-          created_by: { username: 'admin' }
-        })
-        this.page = 1
-      }
-      ElMessage.success(this.editingId ? '公告已更新（本地测试数据）' : '公告已创建（本地测试数据）')
-      this.dialogVisible = false
-      this.saving = false
-      this.renderMockPage()
-    },
-
     async submit() {
       const formRef = this.$refs.formRef
       if (!formRef) return
       await formRef.validate(async (valid) => {
         if (!valid) return
-        if (this.usingMock) {
-          this.saveMock()
-          return
-        }
         this.saving = true
         try {
           const payload = {
@@ -265,7 +199,7 @@ export default {
           const res = this.editingId
             ? await announcementApi.updateAnnouncement({ id: this.editingId, ...payload })
             : await announcementApi.createAnnouncement(payload)
-          const result = res.data || {}
+          const result = res || {}
           if (result.code !== 0) {
             ElMessage.error(result.message || '保存失败')
             return
@@ -284,16 +218,10 @@ export default {
     async toggleVisible(row, value) {
       const previous = row.visible
       row.visible = value
-      if (this.usingMock) {
-        const target = this.mockStore.find((item) => item.id === row.id)
-        if (target) target.visible = value
-        ElMessage.success(value ? '已设为可见（本地测试数据）' : '已设为不可见（本地测试数据）')
-        return
-      }
       row.toggling = true
       try {
         const res = await announcementApi.updateVisible(row.id, value)
-        const result = res.data || {}
+        const result = res || {}
         if (result.code !== 0) {
           row.visible = previous
           ElMessage.error(result.message || '状态更新失败')
@@ -319,17 +247,9 @@ export default {
         return
       }
 
-      if (this.usingMock) {
-        this.mockStore = this.mockStore.filter((item) => item.id !== row.id)
-        ElMessage.success('公告已删除（本地测试数据）')
-        if (this.list.length === 1 && this.page > 1) this.page -= 1
-        this.renderMockPage()
-        return
-      }
-
       try {
         const res = await announcementApi.deleteAnnouncement(row.id)
-        const result = res.data || {}
+        const result = res || {}
         if (result.code !== 0) {
           ElMessage.error(result.message || '删除失败')
           return
@@ -369,17 +289,6 @@ export default {
   margin: 0;
   font-size: 13px;
   color: #8a919e;
-}
-
-.mock-tag {
-  margin-left: 10px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background-color: #fff7e6;
-  color: #d48806;
-  font-size: 12px;
-  font-weight: 400;
-  vertical-align: middle;
 }
 
 .head-actions {

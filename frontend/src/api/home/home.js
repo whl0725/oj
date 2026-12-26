@@ -10,12 +10,6 @@ export default {
         page: page,
         page_size: pageSize
       }
-    }).then(response => {
-      console.log('API Response:', response)  // 添加调试日志
-      return response
-    }).catch(error => {
-      console.error('API Error:', error)  // 添加错误日志
-      throw error
     })
   },
 } 

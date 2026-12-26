@@ -121,7 +121,7 @@ export default {
     },
     async loadChatHistory() {
       dialogueApi.getDetails(this.aiStore.currentDialogueId).then(response => {
-        this.setMessages(response.messages)
+        this.setMessages(response.data.messages)
       }).catch(error => {
         
       })

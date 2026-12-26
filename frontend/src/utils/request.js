@@ -53,8 +53,8 @@ let requests = [];
 
 // 拦截器----获取数据之前
 instance.interceptors.response.use(
-    response => {  // 拦截器成功函数
-        return response.status == 200 ? Promise.resolve(response) : Promise.reject(response)
+    response => {
+        return response.data
     },
     async error => {  // 拦截器失败函数
         const { response, config } = error;
@@ -74,7 +74,7 @@ instance.interceptors.response.use(
                     const res = await axios.post(baseURL + '/utils/token/refresh/', {
                         refresh_token: refresh_token
                     });
-                    const new_access_token = res.data.access_token;
+                    const new_access_token = res.data.data.access_token;
                     // 更新缓存
                     store.set_access_token(new_access_token);
                     // 更新localStorage

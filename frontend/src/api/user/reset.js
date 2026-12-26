@@ -7,11 +7,6 @@ export default {
             data: { 
                 "email": email
             }
-        }).then(response => {
-            console.log(response.data)
-            return response;
-        }).catch(error => {
-            return error;
         });
     },
     resetPassword(data) {
@@ -19,10 +14,6 @@ export default {
             url: '/utils/reset-password/',
             method: 'post',
             data: data
-        }).then(response => {
-            return response;
-        }).catch(error => {
-            return error;
         });
     }
 } 

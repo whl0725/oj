@@ -7,15 +7,15 @@
     </div>
     
     <!-- 编译错误信息 -->
-    <div v-if="resultData.result && resultData.result.compile_error" class="error-container">
+    <div v-if="resultDetails && resultDetails.compile_error" class="error-container">
       <div class="section-title">编译错误</div>
-      <pre class="error-message">{{ resultData.result.compile_error }}</pre>
+      <pre class="error-message">{{ resultDetails.compile_error }}</pre>
     </div>
     
     <!-- 运行时错误信息 -->
-    <div v-if="resultData.result && resultData.result.runtime_error" class="error-container">
+    <div v-if="resultDetails && resultDetails.runtime_error" class="error-container">
       <div class="section-title">运行时错误</div>
-      <pre class="error-message">{{ resultData.result.runtime_error }}</pre>
+      <pre class="error-message">{{ resultDetails.runtime_error }}</pre>
     </div>  
 
     <!-- 提交的代码 -->
@@ -51,8 +51,13 @@ export default {
     }
   },
   computed: {
+    resultDetails() {
+      const data = this.resultData.data
+      if (!data) return {}
+      return data.result || data
+    },
     highlightedCode() {
-      const sourceCode = this.resultData.src || this.code || '';
+      const sourceCode = this.resultData.data?.src || this.code || '';
       try {
         // 根据language属性选择正确的语言
         const lang = this.getHighlightLanguage();

@@ -187,7 +187,7 @@ const routes = [
         // 预获取题目数据
         const response = await problem_api.getProblemDetails(to.params.id);
         // 将数据附加到路由上
-        to.params.problemData = response.data.data || {};
+        to.params.problemData = response.data || {};
         next();
       } catch (error) {
         console.error('获取题目数据失败:', error);

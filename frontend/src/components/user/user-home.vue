@@ -153,7 +153,7 @@ const getUserInfo = async () => {
         create_time: data.create_time || ''
       };
     } else {
-      console.error('获取用户信息失败:', response.message);
+      console.error('获取用户信息失败:', response.msg);
     }
   } catch (error) {
     console.error('获取用户信息出错:', error);

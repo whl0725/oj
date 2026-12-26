@@ -2,21 +2,23 @@ import request from '@/utils/request'
 
 /**
  * 后台公告管理接口
- * 约定返回格式：{ code: 0, data: {...}, message: 'success' }
  */
 export default {
   // 获取全部公告（包含不可见的），分页
-  getAnnouncements(params) {
+  getAnnouncements(page, size) {
     return request({
-      url: '/home/admin/announcements/',
+      url: '/manage/announcement/',
       method: 'get',
-      params
+      params: { 
+        page,
+        size
+      }
     })
-  },
+  } ,
   // 新增公告
   createAnnouncement(data) {
     return request({
-      url: '/home/admin/announcement/',
+      url: '/manage/announcement/',
       method: 'post',
       data
     })

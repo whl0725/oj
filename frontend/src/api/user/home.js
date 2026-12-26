@@ -5,10 +5,6 @@ export default {
             url: '/user/info/',
             method: 'post',
             data: {id: id}
-        }).then(response => {
-            return response.data;
-        }).catch(error => {
-            return error;
         });
     }
 } 

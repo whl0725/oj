@@ -23,13 +23,13 @@
 
             <div v-else-if="runResult">
                 <div v-if="runResult.code == 200" class="result-header">
-                  <span class="status-text">{{ runResult.msg[0].output || '运行完成' }}</span>
+                  <span class="status-text">{{ runResult.data[0].output || '运行完成' }}</span>
                 </div>
                 
                 <!-- 编译错误信息 -->
                 <div v-if="runResult.code == 400 "class="error-container">
                     <div class="section-title">编译错误</div>
-                    <pre>{{ runResult.msg.details }}</pre>
+                    <pre>{{ runResult.data.details }}</pre>
                 </div>
                 
                 <!-- 运行时错误信息

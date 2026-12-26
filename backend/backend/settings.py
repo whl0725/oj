@@ -1,11 +1,12 @@
 import os
 from pathlib import Path
 from datetime import timedelta
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
+load_dotenv(BASE_DIR / '.env')
 
 REDIS_HOST = os.environ['REDIS_HOST']
 REDIS_PORT = int(os.environ['REDIS_PORT'])
@@ -54,6 +55,7 @@ LOCAL_APPS = [
     'competition',# 比赛的目录
     'judger',# 判题服务的目录
     'AI',# AI的目录
+    'management', # 前端后台目录
 ]
 INSTALLED_APPS =  LOCAL_APPS + VENDOR_APPS
 

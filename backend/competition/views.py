@@ -13,7 +13,11 @@ class PasswordAPI(APIView):
     def post(self,request):
         password = request.data.get("password")
         
-        return Response("ok")
+        return Response({
+            "code": 200,
+            "msg": "success",
+            "data": "ok"
+        })
 
 
 class CompetitionAPI(APIView):
@@ -36,9 +40,11 @@ class CompetitionAPI(APIView):
         serializer = CompetitionSerializer(competitions, many=True)
         return Response({
             'code': 0,
-            'data': serializer.data,
-            'total': total,
-            'message': 'success'
+            'data': {
+                'contests': serializer.data,
+                'total': total,
+            },
+            'msg': 'success'
         })
 
 
@@ -51,7 +57,11 @@ class DescriptionAPI(APIView):
         user_id = description.data[0]['created_by']
         user = User.objects.get(id=user_id)
         description.data[0]['created_by'] = user.username
-        return Response(description.data)
+        return Response({
+            'code': 200,
+            'msg': 'success',
+            'data': description.data,
+        })
 
 
 
@@ -62,9 +72,17 @@ class PasswordAPI(APIView):
         id = request.data.get("id")
         password= Competition.objects.filter(id=id).get().password
         if(data == password):
-            return Response("ok")
+            return Response({
+                "code": 200,
+                "msg": "success",
+                "data": "ok"
+            })
         else:
-            return Response("no")
+            return Response({
+                'code': 401,
+                'msg': 'no',
+                'data': None,
+            }, status=status.HTTP_401_UNAUTHORIZED)
 
 
 
@@ -81,7 +99,7 @@ class AnnouncementAPI(APIView):
             "data": {
                 "announcements": serializer.data
             },
-            "message": "success"
+            "msg": "success"
         })
 
 
@@ -108,18 +126,20 @@ class ProblemListAPI(APIView):
             return Response({
                 'code': 0,
                 'data': problems_data,
-                'message': 'success'
+                'msg': 'success'
             })
             
         except Competition.DoesNotExist:
             return Response({
                 'code': 1,
-                'message': '比赛不存在'
+                'msg': '比赛不存在',
+                'data': None,
             }, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
             return Response({
                 'code': 1,
-                'message': str(e)
+                'msg': str(e),
+                'data': None,
             }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 
@@ -177,4 +197,8 @@ class SubmissionListAPI(APIView):
                 # 计算通过率
                 #submission['acRate'] = round(cp.accepted_number / cp.submission_number * 100, 2) if cp.submission_number > 0 else 0.00
 
-        return Response(serializer_data)
+        return Response({
+            'code': 200,
+            'msg': 'success',
+            'data': serializer_data,
+        })

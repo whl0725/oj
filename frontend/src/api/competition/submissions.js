@@ -7,10 +7,6 @@ export default {
             data: {
                 id:id
             }
-        }).then(response => {
-            return response.data;
-        }).catch(error => {
-            return error;
         });
     }
 } 

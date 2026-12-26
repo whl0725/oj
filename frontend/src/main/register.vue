@@ -114,8 +114,8 @@ export default {
     },
     refreshCaptcha() {
         register_api.Captcha().then(res=>{
-          this.captchaUrl=res.image_base64
-          this.form.hashkey=res.hashkey
+          this.captchaUrl=res.data.image_base64
+          this.form.hashkey=res.data.hashkey
         }).catch(err=>{
             
         })
@@ -127,7 +127,7 @@ export default {
     },
     submitForm(){
       register_api.submitregisterform(this.form).then(res=>{
-        this.userimg=res.avatar
+        this.userimg=res.data.avatar
         this.dialogVisible = false
 
         this.$emit('register-success', this.userimg)

@@ -70,9 +70,9 @@ export default {
 		async fetchAnnouncements() {
 			try {
 				const response = await homeApi.getAnnouncements(this.currentPage, this.pageSize)
-				if (response.data.code === 0) {
-					this.announcements = response.data.data.announcements
-					this.total = response.data.data.total
+				if (response.code === 0) {
+					this.announcements = response.data.announcements
+					this.total = response.data.total
 					console.log(this.announcements)
 				}
 			} catch (error) {

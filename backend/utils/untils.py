@@ -1,5 +1,5 @@
 from backend import settings
-from problem.models import ProblemTest, Problem
+from problem.models import Problem
 import logging
 import json
 import os
@@ -43,11 +43,10 @@ def judge_run_test(run_test):
     ]
     return test
 
-def judge_test(problem_id):
-    """获取问题的测试用例"""
+def judge_test(problem):
+    """获取题目的测试用例"""
     try:
-        # 首先尝试从数据库获取测试用例
-        test_data = ProblemTest.objects.filter(id=problem_id).first().test
+        test_data = problem.test_data.test
         # 验证每个测试用例是否有input和output字段
         valid_test_data = []
         for i, test in enumerate(test_data):
@@ -57,14 +56,14 @@ def judge_test(problem_id):
             valid_test_data.append(test)
 
         if not valid_test_data:
-            logger.error(f"问题ID {problem_id} 没有有效的测试用例")
+            logger.error(f"问题ID {problem._id} 没有有效的测试用例")
             return []
 
-        logger.info(f"成功获取问题ID {problem_id} 的 {len(valid_test_data)} 个测试用例")
+        logger.info(f"成功获取问题ID {problem._id} 的 {len(valid_test_data)} 个测试用例")
         return valid_test_data
 
     except Exception as e:
-        logger.error(f"获取问题ID {problem_id} 的测试用例失败: {str(e)}")
+        logger.error(f"获取问题ID {problem._id} 的测试用例失败: {str(e)}")
         return []
 
 def judgment(response):
@@ -206,7 +205,7 @@ def process_judge_async(code,problem_id, language, problem_obj,user, submit,judg
         'max_memory': int(problem_obj.memory_limit[language])*1024*1024 ,
         "src": code,
         'language': language,
-        'test': judge_test(problem_obj.test_id),
+        'test': judge_test(problem_obj),
         'test_display': 1,
     }
     if problem.Stack_memory_limit:

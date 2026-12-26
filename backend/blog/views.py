@@ -28,7 +28,11 @@ class BlogViewSet(viewsets.ModelViewSet):
         # 保存修改后的Blog对象
         blog.save()
         # 返回新的点赞数
-        return Response({'likes': blog.likes})
+        return Response({
+            'code': 200,
+            'msg': 'success',
+            'data': {'likes': blog.likes},
+        })
     
     @action(detail=True, methods=['get'])
     def view(self, request, pk=None):
@@ -39,4 +43,8 @@ class BlogViewSet(viewsets.ModelViewSet):
         # 保存修改后的Blog对象
         blog.save()
         # 返回新的浏览次数
-        return Response({'views': blog.views})
+        return Response({
+            'code': 200,
+            'msg': 'success',
+            'data': {'views': blog.views},
+        })

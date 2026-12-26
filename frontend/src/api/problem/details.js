@@ -12,13 +12,6 @@ export default {
                 user_id: username || localStorage.getItem('user_id'),
                 competition_id: competitionId
             }
-        }).then(response => {
-            // 直接返回完整响应，保留所有判题数据
-            return response;
-        }).catch(error => {
-            console.error('提交错误:', error);
-            // 返回标准格式的错误对象
-            return { data: { msg: '提交失败，请稍后重试' } };
         });
     },
  
@@ -26,11 +19,6 @@ export default {
         return request({
             url: `/problem/details/?problem_id=${problemId}`,
             method: 'get'
-        }).then(response => {
-            return response.data;
-        }).catch(error => {
-            console.error('获取题目详情失败:', error);
-            return { data: { msg: '获取题目详情失败' } };
         });
     },
     // 获取提交结果
@@ -41,17 +29,6 @@ export default {
             data: {
               "submit_id": submissionId
             }
-        }).then(response => {
-            return response;
-        }).catch(error => {
-            console.error('获取判题结果失败:', error);
-            return { 
-                data: { 
-                    code: 500,
-                    msg: '获取判题结果失败', 
-                    data: { status: '获取结果出错' } 
-                } 
-            };
         });
     },
     // 运行代码
@@ -66,14 +43,6 @@ export default {
                 user_id: username || localStorage.getItem('user_id'),
                 test: test_case
             }
-        }).then(response => {
-            // 直接返回完整响应，保留所有判题数据
-            console.log(response)
-            return response;
-        }).catch(error => {
-            console.error('提交错误:', error);
-            // 返回标准格式的错误对象
-            return { data: { msg: '提交失败，请稍后重试' } };
         });
     },
     getRunResult(runId){
@@ -84,11 +53,6 @@ export default {
             data: {
                 run_id: runId
             }
-        }).then(response => {
-            return response;
-        }).catch(error => {
-            console.error('获取运行结果失败:', error);
-            return { data: { msg: '获取运行结果失败' } };
         });
     }
 } 

@@ -83,7 +83,7 @@ class UploadAdapter {
             data: formData
           })
             .then((res) => {
-              const url = res.data && res.data.url
+              const url = res && res.url
               if (!url) {
                 reject('图片上传失败：未返回图片地址')
                 return

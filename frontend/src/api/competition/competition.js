@@ -8,11 +8,6 @@ export default {
                 page: page,
                 page_size: pageSize
             }
-        }).then(response => {
-            console.log(response.data)
-            return response;
-        }).catch(error => {
-            return error;
         });
     }
 } 

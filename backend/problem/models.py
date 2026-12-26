@@ -30,7 +30,13 @@ class ProblemTag(models.Model):
 
 
 class ProblemTest(models.Model):
-    problem = models.CharField(max_length=255, null=True, blank=True, default='default_problem')  # 允许为空并设置默认值
+    problem = models.OneToOneField(
+        'Problem',
+        on_delete=models.CASCADE,
+        related_name='test_data',
+        null=True,
+        blank=True,
+    )  # 暂时允许为空，以保留尚未关联题目的历史测试数据
     test = JSONField()  # 测试用例，存储为JSON格式
     class Meta:
         db_table = "problem_test"
@@ -64,20 +70,13 @@ class Problem(models.Model):
 
     last_update_time = models.DateTimeField(null=True,blank=True)  # 最后更新时间，可以为空
 
-    created_by = models.ForeignKey(User, on_delete=models.CASCADE)  # 创建者的外键，级联删除
+    created_by = models.ForeignKey(User, on_delete=models.PROTECT)  # 创建者，防止删除用户时连带删除题目
     # ms
     time_limit = JSONField()  # 时间限制，单位为毫秒
     # MB
     memory_limit = JSONField()   # 内存限制，单位为MB
 
     Stack_memory_limit = models.IntegerField(null=True,blank=True)  # 栈内存限制，单位为MB
-
-    test = models.ForeignKey(
-        ProblemTest, 
-        null=False, 
-        on_delete=models.CASCADE,
-        related_name='related_problems'  # 添加 related_name 解决命名冲突
-    )  # 关联到ProblemTest模型的外键
 
     template = RichTextJSONField(null=True,blank=True)  # 模板，支持富文本
 
@@ -118,8 +117,8 @@ class Problem(models.Model):
 
 
 class Run(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE)  # 运行者的外键，级联删除
-    problem = models.ForeignKey(Problem, on_delete=models.CASCADE)  # 关联到Problem模型的外键，级联删除
+    user = models.ForeignKey(User, on_delete=models.PROTECT)  # 运行者，保留运行历史
+    problem = models.ForeignKey(Problem, on_delete=models.PROTECT)  # 关联题目，保留运行历史
     code = models.TextField()  # 提交的代码
     language = models.CharField(max_length=50)  # 提交使用的编程语言
     submit_time = models.DateTimeField(auto_now_add=True)  # 提交时间，自动设置为当前时间

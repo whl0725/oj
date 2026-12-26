@@ -90,7 +90,7 @@ export default {
     submissions_api.GetSubmissions(this.competitionId).then(res => {
       console.log(res)
 
-      this.submissions = res
+      this.submissions = res.data
     })
   }
 }

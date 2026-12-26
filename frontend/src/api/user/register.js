@@ -1,19 +1,10 @@
 import axios from "../../utils/request.js"
 const register_api = {
     submitregisterform(from) {
-        return axios.post("/user/register/", from).then(res => {
-            console.log(res)
-            return res.data
-        }).catch(err => {
-            console.log(err)
-        })
+        return axios.post("/user/register/", from)
     },
     Captcha(){
-        return axios.get("/utils/captcha/").then(res => {
-            return res.data
-        }).catch(err => {
-            
-        })
+        return axios.get("/utils/captcha/")
     }
 }
 

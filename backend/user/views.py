@@ -21,7 +21,11 @@ class UserView(APIView):
     def get(self,request):
         content = User.objects.all()
         serializers= UserSerializer(content, many=True)
-        return Response(serializers.data)
+        return Response({
+            'code': 200,
+            'msg': 'success',
+            'data': serializers.data
+        })
 
     def post(self,request):
         obj = UserSerializer(data=request.data)
@@ -33,11 +37,23 @@ class UserView(APIView):
                     'password':request.data['password'],
                     'user_img':"/static/1,json.jpg",
                 }
-                return Response(user_data)
+                return Response({
+                    'code': 200,
+                    'msg': 'success',
+                    'data': user_data
+                })
             else:
-                return Response(obj.errors, status=status.HTTP_400_BAD_REQUEST)
+                return Response({
+                    'code': 400,
+                    'msg': 'error',
+                    'data': obj.errors
+                }, status=status.HTTP_400_BAD_REQUEST)
         except:
-            return Response(obj.errors, status=status.HTTP_400_BAD_REQUEST)
+            return Response({
+                'code': 400,
+                'msg': 'error',
+                'data': obj.errors
+            }, status=status.HTTP_400_BAD_REQUEST)
 
 
 class UserLoginAPI(APIView):
@@ -54,7 +70,11 @@ class UserLoginAPI(APIView):
             user = auth.authenticate(username=data["username"], password=data["password"])
         if user:
             if not user.is_active:
-                return Response("Your account cannot be used")
+                return Response({
+                    'code': 403,
+                    'msg': 'Your account cannot be used',
+                    'data': None
+                }, status=status.HTTP_403_FORBIDDEN)
             else:
                 # 生成JWT
                 refresh = RefreshToken.for_user(user)
@@ -62,19 +82,23 @@ class UserLoginAPI(APIView):
                 avatar = userprofile.avatar
                 email = user.email
                 return Response({
-                    "id":user.id,
-                    "username": user.username,
-                    "refresh_token": str(refresh),#刷新token（长期）
-                    "access_token": str(refresh.access_token),#访问token（短期）
-                    "avatar": avatar,
-                    "email": email,
-                    "code": 200
+                    'code': 200,
+                    'msg': 'success',
+                    'data': {
+                        'id': user.id,
+                        'username': user.username,
+                        'refresh_token': str(refresh),#刷新token（长期）
+                        'access_token': str(refresh.access_token),#访问token（短期）
+                        'avatar': avatar,
+                        'email': email
+                    }
                 })
         else:
             return Response({
-                "code": 401,
-                "message":"Invalid username or password"
-            })
+                'code': 401,
+                'msg': 'Invalid username or password',
+                'data': None
+            }, status=status.HTTP_401_UNAUTHORIZED)
 
 class UserLogoutAPI(APIView):
     def post(self, request):
@@ -84,7 +108,11 @@ class UserLogoutAPI(APIView):
         :return:"Succeeded Logout"
         """
         auth.logout(request)
-        return Response("Succeeded Logout")
+        return Response({
+            'code': 200,
+            'msg': 'success',
+            'data': 'Succeeded Logout'
+        })
 
 class UserRegisterAPI(APIView):
     """
@@ -95,11 +123,23 @@ class UserRegisterAPI(APIView):
         data["username"] = data["username"].lower()
         data["email"] = data["email"]
         if not verify(data["hashkey"],data["captcha"]):
-            return Response("Invalid captcha")
+            return Response({
+                'code': 400,
+                'msg': 'Invalid captcha',
+                'data': None
+            }, status=status.HTTP_400_BAD_REQUEST)
         if User.objects.filter(username=data["username"]).exists():
-            return Response("Username already exists")
+            return Response({
+                'code': 400,
+                'msg': 'Username already exists',
+                'data': None
+            }, status=status.HTTP_400_BAD_REQUEST)
         if User.objects.filter(email=data["email"]).exists():
-            return Response("Email already exists")
+            return Response({
+                'code': 400,
+                'msg': 'Email already exists',
+                'data': None
+            }, status=status.HTTP_400_BAD_REQUEST)
         user = User.objects.create(username=data["username"], email=data["email"])
         user.set_password(data["password"])
         user.save()
@@ -108,7 +148,11 @@ class UserRegisterAPI(APIView):
             "avatar":avatar,
             "state":"Succeeded"
         }
-        return Response(data_file)
+        return Response({
+            'code': 200,
+            'msg': 'success',
+            'data': data_file
+        })
 
 class UserUpdateAPI(APIView):
     """
@@ -121,8 +165,9 @@ class UserUpdateAPI(APIView):
             user_id = request.data.get('user_id')
             if not user_id:
                 return Response({
-                    "code": 1,
-                    "message": "缺少用户ID"
+                    'code': 1,
+                    'msg': '缺少用户ID',
+                    'data': None
                 }, status=status.HTTP_400_BAD_REQUEST)
 
             # 获取用户profile
@@ -130,8 +175,9 @@ class UserUpdateAPI(APIView):
                 user_profile = UserProfile.objects.get(user_id=user_id)
             except UserProfile.DoesNotExist:
                 return Response({
-                    "code": 1,
-                    "message": "用户不存在"
+                    'code': 1,
+                    'msg': '用户不存在',
+                    'data': None
                 }, status=status.HTTP_404_NOT_FOUND)
 
             # 使用序列化器进行更新
@@ -150,9 +196,11 @@ class UserUpdateAPI(APIView):
             if not serializer.is_valid():
                 print("验证错误:", serializer.errors)  # 打印验证错误
                 return Response({
-                    "code": 1,
-                    "message": "数据验证失败",
-                    "errors": serializer.errors
+                    'code': 1,
+                    'msg': '数据验证失败',
+                    'data': {
+                        'errors': serializer.errors
+                    }
                 }, status=status.HTTP_400_BAD_REQUEST)
 
             # 验证通过后保存数据
@@ -160,16 +208,17 @@ class UserUpdateAPI(APIView):
             
             # 现在可以安全地访问 serializer.data
             return Response({
-                "code": 0,
-                "message": "更新成功",
-                "data": serializer.data
+                'code': 0,
+                'msg': '更新成功',
+                'data': serializer.data
             })
 
         except Exception as e:
             print("发生错误:", str(e))  # 打印具体错误
             return Response({
-                "code": 1,
-                "message": f"服务器错误: {str(e)}"
+                'code': 1,
+                'msg': f'服务器错误: {str(e)}',
+                'data': None
             }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 
@@ -182,7 +231,8 @@ class AvatarUploadAPI(APIView):
         if not file:
             return Response({
                 'code': 1,
-                'message': '没有上传文件'
+                'msg': '没有上传文件',
+                'data': None
             }, status=status.HTTP_400_BAD_REQUEST)
         # 确保 user/static 目录存在
         static_dir = os.path.join(settings.BASE_DIR, 'user', 'static')
@@ -204,8 +254,10 @@ class AvatarUploadAPI(APIView):
         userprofile.save()
         return Response({
             'code': 0,
-            'message': '上传成功',
-            'url': avatar_url
+            'msg': '上传成功',
+            'data': {
+                'url': avatar_url
+            }
         })
 
 
@@ -228,18 +280,20 @@ class UpdataPasswordAPI(APIView):
         # 验证必要参数
         if not all([username, old_password, new_password]):
             return Response({
-                "code": 400,
-                "message": "请提供用户名、旧密码和新密码"
-            })
+                'code': 400,
+                'msg': '请提供用户名、旧密码和新密码',
+                'data': None
+            }, status=status.HTTP_400_BAD_REQUEST)
 
         user = User.objects.get(username=username)
 
         # 验证旧密码
         if not user.check_password(old_password):
             return Response({
-                "code": 400,
-                "message": "旧密码错误"
-            })
+                'code': 400,
+                'msg': '旧密码错误',
+                'data': None
+            }, status=status.HTTP_401_UNAUTHORIZED)
 
         # 更新密码
         user.set_password(new_password)
@@ -249,10 +303,12 @@ class UpdataPasswordAPI(APIView):
         refresh = RefreshToken.for_user(user)
 
         return Response({
-            "code": 200,
-            "message": "密码更新成功",
-            "refresh_token": str(refresh),
-            "access_token": str(refresh.access_token)
+            'code': 200,
+            'msg': '密码更新成功',
+            'data': {
+                'refresh_token': str(refresh),
+                'access_token': str(refresh.access_token)
+            }
         })
 
 
@@ -275,22 +331,25 @@ class UpdataEmailAPI(APIView):
         # 验证必要参数
         if not all([username, old_password, new_email]):
             return Response({
-                "code":400,
-                "message": "请提供用户名、旧密码和新邮箱"
-            })
+                'code': 400,
+                'msg': '请提供用户名、旧密码和新邮箱',
+                'data': None
+            }, status=status.HTTP_400_BAD_REQUEST)
         user = User.objects.get(username=username)
         # 验证旧密码
         if not user.check_password(old_password):
             return Response({
-                "code": 400,
-                "message": "旧密码错误"
-            })
+                'code': 400,
+                'msg': '旧密码错误',
+                'data': None
+            }, status=status.HTTP_401_UNAUTHORIZED)
         # 更新邮箱
         user.email = new_email
         user.save()
         return Response({
-            "code": 200,
-            "message": "邮箱更新成功"
+            'code': 200,
+            'msg': '邮箱更新成功',
+            'data': None
         })
 
 
@@ -304,7 +363,11 @@ class ProflieAPI(APIView):
         id = data.get("id")
         user = User.objects.get(id=id)
 
-        return Response("User profile api")
+        return Response({
+            'code': 200,
+            'msg': 'success',
+            'data': 'User profile api'
+        })
 
 
 class UserSubmissionsAPI(APIView):
@@ -343,7 +406,7 @@ class UserSubmissionsAPI(APIView):
                 'current_page': page,  # 当前页
                 'page_size': page_size  # 每页大小
             },
-            'message': 'success'
+            'msg': 'success'
         })
 
 class UserInfoAPI(APIView):
@@ -371,17 +434,19 @@ class UserInfoAPI(APIView):
                     'mood': user_profile.mood,
                     'language': user_profile.language
                 },
-                'message': 'success'
+                'msg': 'success'
             })
             
         except User.DoesNotExist:
             return Response({
                 'code': 1,
-                'message': '用户不存在'
+                'msg': '用户不存在',
+                'data': None
             }, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
             print(e)
             return Response({
                 'code': 1,
-                'message': f'获取用户信息失败: {str(e)}'
+                'msg': f'获取用户信息失败: {str(e)}',
+                'data': None
             }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)

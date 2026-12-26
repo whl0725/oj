@@ -71,8 +71,8 @@ export default {
     onBeforeMount(() => {
       api.getProblemList(route.params.id)
         .then(response => {
-          console.log(response.data)
-          problemlist.value = response.data.data
+          console.log(response)
+          problemlist.value = response.data
         })
         .catch(err => {
           console.log(err)

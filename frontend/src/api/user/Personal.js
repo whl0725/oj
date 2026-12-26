@@ -11,12 +11,6 @@ const personal_api = {
             mood: userInfo.mood,
             blog: userInfo.blog,
             github: userInfo.github,
-        }).then(res => {
-            console.log(res.data)
-            return res.data
-        }).catch(err => {
-            console.log(err)
-            throw err
         })
     },
     // 添加上传头像的方法
@@ -28,11 +22,6 @@ const personal_api = {
             headers: {
                 'Content-Type': 'multipart/form-data'
             }
-        }).then(res => {
-            return res.data
-        }).catch(err => {
-            console.log(err)
-            throw err
         })
     }
 }
