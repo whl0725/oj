@@ -19,6 +19,7 @@ from django.urls import re_path,path,include
 from django.conf import settings
 from django.conf.urls.static import static
 from django.views.static import serve
+from management.views import CKEditorUploadImageView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -31,6 +32,7 @@ urlpatterns = [
     path('judger/',include('judger.urls')),
     path('competition/', include('competition.urls')),
     path('ai/', include('AI.urls')),
+    path('ckeditor5/image_upload/', CKEditorUploadImageView.as_view()),
     path('ckeditor5/', include('django_ckeditor_5.urls')),
     # 开发和生产环境都可用的媒体文件服务
     re_path(r'^media/(?P<path>.*)$', serve, {

@@ -8,12 +8,12 @@
           <use xlink:href="#icon-home"></use>
         </svg> home
       </el-menu-item>
-      <!-- <el-menu-item index="/learn">
+      <el-menu-item index="/learn">
         <svg class="icon">
           <use xlink:href="#icon-Learn"></use>
         </svg>
         Learn
-      </el-menu-item> -->
+      </el-menu-item>
       <el-menu-item index="/competition">
         <svg class="icon">
           <use xlink:href="#icon-bisai"></use>

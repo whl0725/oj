@@ -7,6 +7,7 @@ from captcha.image import ImageCaptcha  # 确保导入路径正确
 import os  # 导入 os 模块以处理文件路径
 import base64  # 导入 base64 模块以处理图像数据
 from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework import status
 from django.core.mail import send_mail
 from django.contrib.auth import get_user_model
@@ -78,8 +79,21 @@ class TokenRefreshAPI(APIView):
     def post(self, request):
 
         refresh_token = request.data.get('refresh_token')
-        # 使用refresh_token获取新的token
-        refresh = RefreshToken(refresh_token)
+        if not refresh_token:
+            return Response({
+                'code': 401,
+                'msg': 'refresh_token 不能为空',
+                'data': None
+            }, status=status.HTTP_401_UNAUTHORIZED)
+        try:
+            # 使用refresh_token获取新的token
+            refresh = RefreshToken(refresh_token)
+        except TokenError:
+            return Response({
+                'code': 401,
+                'msg': 'refresh_token 已过期或无效',
+                'data': None
+            }, status=status.HTTP_401_UNAUTHORIZED)
         new_access_token = str(refresh.access_token)
         new_refresh_token = str(refresh)
 

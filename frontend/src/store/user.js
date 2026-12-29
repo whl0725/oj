@@ -10,7 +10,14 @@ export const useStore = defineStore("user", {
             id: "",
             refresh_token: "",
             access_token: "",
-        }
+        },
+        // 后台模块权限：由 /user/permissions/ 接口返回
+        permissions: {
+            is_super_admin: false,
+            is_admin: false,
+            modules: []
+        },
+        permissionLoaded: false
     }),
     
     actions: {
@@ -42,6 +49,29 @@ export const useStore = defineStore("user", {
             this.user.email = ''
             this.user.refresh_token = ''
             this.user.access_token = ''
+            this.resetPermissions()
+        },
+        setPermissions(data) {
+            this.permissions = {
+                is_super_admin: !!data?.is_super_admin,
+                is_admin: !!data?.is_admin,
+                modules: data?.modules || []
+            }
+            this.permissionLoaded = true
+        },
+        resetPermissions() {
+            this.permissions = {
+                is_super_admin: false,
+                is_admin: false,
+                modules: []
+            }
+            this.permissionLoaded = false
+        },
+        hasPerm(module, action) {
+            if (this.permissions.is_super_admin) return true
+            const item = this.permissions.modules.find(p => p.module === module)
+            if (!item) return false
+            return !!item[action]
         },
         set_refresh_token(refresh_token){
             this.user.refresh_token = refresh_token

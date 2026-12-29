@@ -15,6 +15,7 @@ import os
 from django.conf import settings
 from competition.models import Submit
 from django.core.paginator import Paginator
+from user.permissions import MODULE_LABELS, get_module_permissions
 
 class UserView(APIView):
 
@@ -408,6 +409,38 @@ class UserSubmissionsAPI(APIView):
             },
             'msg': 'success'
         })
+
+class UserPermissionsAPI(APIView):
+    """当前登录用户的后台模块权限，供前端渲染菜单与按钮"""
+
+    def get(self, request):
+        user = request.user
+        if not user.is_authenticated:
+            return Response({
+                'code': 401,
+                'msg': '请先登录',
+                'data': None
+            }, status=status.HTTP_401_UNAUTHORIZED)
+        permissions = get_module_permissions(user)
+        return Response({
+            'code': 0,
+            'msg': 'success',
+            'data': {
+                'is_super_admin': user.is_super_admin(),
+                'is_admin': user.is_admin_role(),
+                'modules': [
+                    {
+                        'module': module,
+                        'label': label,
+                        'view': permissions[module]['view'],
+                        'edit': permissions[module]['edit'],
+                        'delete': permissions[module]['delete'],
+                    }
+                    for module, label in MODULE_LABELS
+                ],
+            }
+        })
+
 
 class UserInfoAPI(APIView):
 

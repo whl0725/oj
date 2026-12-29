@@ -1,34 +1,38 @@
 <template>
   <div class="announcement-admin">
     <div class="page-head">
-      <div>
-        <h2 class="page-title">公告管理</h2>
-        <p class="page-desc">管理首页公告，支持新建、编辑、删除，以及控制公告在前台是否可见。</p>
+      <div class="head-search">
+        <el-input
+          v-model="keyword"
+          class="search-input"
+          placeholder="搜索公告标题"
+          clearable
+          @keyup.enter="handleSearch"
+          @clear="handleSearch"
+        />
+        <el-button class="toolbar-btn" @click="handleSearch">搜索</el-button>
       </div>
-      <div class="head-actions">
-        <el-button :loading="loading" @click="fetchList">刷新</el-button>
-        <el-button type="primary" @click="openCreate">新建公告</el-button>
-      </div>
+      <el-button v-if="canEdit" type="primary" class="toolbar-btn" @click="openCreate">新建公告</el-button>
     </div>
 
     <div class="card">
       <el-table v-loading="loading" :data="list" empty-text="暂无公告" style="width: 100%">
-        <el-table-column prop="title" label="标题" min-width="240" show-overflow-tooltip>
+        <el-table-column prop="title" label="标题" min-width="220" align="left" header-align="center" show-overflow-tooltip>
           <template #default="{ row }">
             <span class="title-cell">{{ row.title }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="创建者" width="140">
+        <el-table-column label="创建者" width="140" align="center">
           <template #default="{ row }">
             {{ row.created_by?.username || '-' }}
           </template>
         </el-table-column>
-        <el-table-column label="创建时间" width="170">
+        <el-table-column label="创建时间" min-width="180" align="center">
           <template #default="{ row }">
             {{ formatDate(row.create_time) }}
           </template>
         </el-table-column>
-        <el-table-column label="最后更新" width="170">
+        <el-table-column label="最后更新" min-width="180" align="center">
           <template #default="{ row }">
             {{ formatDate(row.last_update_time) }}
           </template>
@@ -38,14 +42,15 @@
             <el-switch
               :model-value="row.visible"
               :loading="row.toggling"
+              :disabled="!canEdit"
               @change="(value) => toggleVisible(row, value)"
             />
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="150" align="right">
+        <el-table-column label="操作" width="190" align="center">
           <template #default="{ row }">
-            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
-            <el-button link type="danger" @click="removeAnnouncement(row)">删除</el-button>
+            <el-button v-if="canEdit" class="action-btn action-edit" @click="openEdit(row)">编辑</el-button>
+            <el-button v-if="canDelete" class="action-btn action-delete" @click="removeAnnouncement(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -61,77 +66,33 @@
         />
       </div>
     </div>
-
-    <el-dialog
-      v-model="dialogVisible"
-      :title="editingId ? '编辑公告' : '新建公告'"
-      width="920px"
-      top="6vh"
-      destroy-on-close
-      :close-on-click-modal="false"
-    >
-      <el-form ref="formRef" :model="form" :rules="rules" label-width="72px">
-        <el-form-item label="标题" prop="title">
-          <el-input v-model="form.title" maxlength="120" show-word-limit placeholder="请输入公告标题" />
-        </el-form-item>
-        <el-form-item label="可见">
-          <el-switch v-model="form.visible" />
-          <span class="form-tip">关闭后该公告不会在前台首页展示</span>
-        </el-form-item>
-        <el-form-item label="内容" prop="content">
-          <RichEditor v-model="form.content" />
-        </el-form-item>
-      </el-form>
-
-      <template #footer>
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="saving" @click="submit">保存</el-button>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
 <script>
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { useStore } from '@/store/user'
 import announcementApi from '@/admin/api/announcement'
-import RichEditor from '@/admin/components/RichEditor.vue'
 import { formatDate } from '@/utils/format.js'
 
 export default {
   name: 'AdminAnnouncements',
-  components: { RichEditor },
+  computed: {
+    canEdit() {
+      return useStore().hasPerm('announcement', 'edit')
+    },
+    canDelete() {
+      return useStore().hasPerm('announcement', 'delete')
+    }
+  },
   data() {
     return {
       list: [],
       total: 0,
       page: 1,
       pageSize: 10,
-      loading: false,
-      dialogVisible: false,
-      saving: false,
-      editingId: null,
-      form: {
-        title: '',
-        content: '',
-        visible: true
-      },
-      rules: {
-        title: [{ required: true, message: '请输入公告标题', trigger: 'blur' }],
-        content: [
-          {
-            validator: (rule, value, callback) => {
-              const text = (value || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '').trim()
-              const hasImage = /<img[^>]*>/i.test(value || '')
-              if (!text && !hasImage) {
-                callback(new Error('请输入公告内容'))
-                return
-              }
-              callback()
-            },
-            trigger: 'change'
-          }
-        ]
-      }
+      keyword: '',
+      loading: false
     }
   },
   mounted() {
@@ -143,7 +104,7 @@ export default {
     async fetchList() {
       this.loading = true
       try {
-        const res = await announcementApi.getAnnouncements(this.page, this.pageSize)
+        const res = await announcementApi.getAnnouncements(this.page, this.pageSize, this.keyword.trim())
         if (res.code !== 200) {
           ElMessage.error(res.msg || '公告列表加载失败')
           return
@@ -158,61 +119,22 @@ export default {
       }
     },
 
+    handleSearch() {
+      this.page = 1
+      this.fetchList()
+    },
+
     handlePageChange(current) {
       this.page = current
       this.fetchList()
     },
 
-    resetForm() {
-      this.editingId = null
-      this.form.title = ''
-      this.form.content = ''
-      this.form.visible = true
-      this.$refs.formRef && this.$refs.formRef.clearValidate()
-    },
-
     openCreate() {
-      this.resetForm()
-      this.dialogVisible = true
+      this.$router.push('/admin/home/announcements/create')
     },
 
     openEdit(row) {
-      this.editingId = row.id
-      this.form.title = row.title
-      this.form.content = row.content || ''
-      this.form.visible = row.visible
-      this.dialogVisible = true
-    },
-
-    async submit() {
-      const formRef = this.$refs.formRef
-      if (!formRef) return
-      await formRef.validate(async (valid) => {
-        if (!valid) return
-        this.saving = true
-        try {
-          const payload = {
-            title: this.form.title,
-            content: this.form.content,
-            visible: this.form.visible
-          }
-          const res = this.editingId
-            ? await announcementApi.updateAnnouncement({ id: this.editingId, ...payload })
-            : await announcementApi.createAnnouncement(payload)
-          const result = res || {}
-          if (result.code !== 0) {
-            ElMessage.error(result.message || '保存失败')
-            return
-          }
-          ElMessage.success(this.editingId ? '公告已更新' : '公告已创建')
-          this.dialogVisible = false
-          this.fetchList()
-        } catch (error) {
-          ElMessage.error('保存失败，请检查后端接口是否已实现')
-        } finally {
-          this.saving = false
-        }
-      })
+      this.$router.push(`/admin/home/announcements/edit/${row.id}`)
     },
 
     async toggleVisible(row, value) {
@@ -224,7 +146,7 @@ export default {
         const result = res || {}
         if (result.code !== 0) {
           row.visible = previous
-          ElMessage.error(result.message || '状态更新失败')
+          ElMessage.error(result.msg || result.message || '状态更新失败')
           return
         }
         ElMessage.success(value ? '已设为可见' : '已设为不可见')
@@ -251,7 +173,7 @@ export default {
         const res = await announcementApi.deleteAnnouncement(row.id)
         const result = res || {}
         if (result.code !== 0) {
-          ElMessage.error(result.message || '删除失败')
+          ElMessage.error(result.msg || result.message || '删除失败')
           return
         }
         ElMessage.success('公告已删除')
@@ -270,31 +192,33 @@ export default {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
 }
 
 .page-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
-.page-title {
-  margin: 0 0 6px;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.page-desc {
-  margin: 0;
-  font-size: 13px;
-  color: #8a919e;
-}
-
-.head-actions {
+.head-search {
   display: flex;
+  align-items: center;
   gap: 10px;
   flex-shrink: 0;
+}
+
+.search-input {
+  width: 260px;
+}
+
+.toolbar-btn {
+  height: 40px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 8px;
 }
 
 .card {
@@ -302,11 +226,11 @@ export default {
   border: 1px solid #eef0f5;
   border-radius: 12px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-  padding: 8px 18px 16px;
+  padding: 8px 0 16px;
 }
 
 .title-cell {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: #1f2430;
 }
@@ -317,19 +241,50 @@ export default {
   padding-top: 16px;
 }
 
-.form-tip {
-  margin-left: 10px;
-  font-size: 12px;
-  color: #9aa1ac;
-}
-
 :deep(.el-table th.el-table__cell) {
   background-color: #fafbfd;
   color: #6b7280;
   font-weight: 500;
+  font-size: 15px;
 }
 
 :deep(.el-table) {
   --el-table-border-color: #f0f2f6;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.action-btn {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.action-btn + .action-btn {
+  margin-left: 8px;
+}
+
+.action-edit {
+  color: #fff;
+  background-color: #2f6bff;
+}
+
+.action-edit:hover {
+  color: #fff;
+  background-color: #1f57e6;
+}
+
+.action-delete {
+  color: #fff;
+  background-color: #ef4444;
+}
+
+.action-delete:hover {
+  color: #fff;
+  background-color: #dc2626;
 }
 </style>

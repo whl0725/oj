@@ -27,6 +27,7 @@ class ProblemTag(models.Model):
     class Meta:
         # 定义模型的元数据
         db_table = "problem_tag"
+        ordering = ['id']
 
 
 class ProblemTest(models.Model):

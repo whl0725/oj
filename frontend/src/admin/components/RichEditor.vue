@@ -49,7 +49,7 @@ import {
   Undo
 } from 'ckeditor5'
 import 'ckeditor5/ckeditor5.css'
-import 'ckeditor5/translations/zh-cn.js'
+import translations from 'ckeditor5/translations/zh-cn.js'
 import request from '@/utils/request'
 
 // 后端返回的图片地址是 /media/xxx 这种相对路径，编辑时需要补全域名才能预览
@@ -109,6 +109,7 @@ function UploadAdapterPlugin(editor) {
 const createEditorConfig = () => ({
   licenseKey: 'GPL',
   language: 'zh-cn',
+  translations: [translations],
   placeholder: '请输入公告内容…',
   plugins: [
     Essentials,
@@ -223,5 +224,29 @@ export default {
 
 .rich-editor :deep(.ck.ck-editor__main > .ck-editor__editable) {
   background-color: #fff;
+}
+
+/* 源码模式：让代码区域可滚动 */
+.rich-editor :deep(.ck-source-editing-area) {
+  display: flex;
+  flex-direction: column;
+  max-height: 520px;
+  overflow: hidden;
+}
+
+.rich-editor :deep(.ck-source-editing-area::after) {
+  display: none;
+}
+
+.rich-editor :deep(.ck-source-editing-area textarea) {
+  position: static;
+  flex: 1;
+  width: 100%;
+  height: auto;
+  min-height: 320px;
+  max-height: 520px;
+  overflow-y: auto;
+  resize: none;
+  box-sizing: border-box;
 }
 </style>

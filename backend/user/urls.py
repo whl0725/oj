@@ -6,7 +6,8 @@ from .views import (UserView, UserLoginAPI,
                     UserLogoutAPI, UserRegisterAPI,
                     UserUpdateAPI, AvatarUploadAPI,
                     UpdataEmailAPI,UpdataPasswordAPI,
-                    ProflieAPI,UserSubmissionsAPI,UserInfoAPI)
+                    ProflieAPI,UserSubmissionsAPI,UserInfoAPI,
+                    UserPermissionsAPI)
 
 urlpatterns = [
     path('login/',UserLoginAPI.as_view()),
@@ -20,4 +21,5 @@ urlpatterns = [
     path('profile/',ProflieAPI.as_view()),
     path('submitions/',UserSubmissionsAPI.as_view()),
     path('info/',UserInfoAPI.as_view()),
+    path('permissions/',UserPermissionsAPI.as_view()),
 ]

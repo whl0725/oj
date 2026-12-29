@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Register from '../main/register.vue'
 import problem_api from '@/api/problem/details'
 import competition_problem_api from '@/api/competition/problem'
+import permission_api from '@/admin/api/permission'
 import { useCompetitionStore } from '@/store/competition'
 import { useStore } from '@/store/user'  // 修改为 useStore
 import { ElMessage } from 'element-plus'
@@ -17,6 +18,38 @@ const checkAuth = (to, from, next) => {
     // 已登录，允许访问
     next()
   }
+}
+
+// 后台权限守卫：无查看权限不允许进入页面，超管专属页面额外校验
+const checkAdminAuth = async (to, from, next) => {
+  const userStore = useStore()
+  if (!userStore.user.isLoggedIn) {
+    ElMessage.warning('请先登录！')
+    next({ path: '/' })
+    return
+  }
+  if (!userStore.permissionLoaded) {
+    try {
+      const res = await permission_api.getMyPermissions()
+      if (res && res.code === 0) {
+        userStore.setPermissions(res.data)
+      }
+    } catch (error) {
+      ElMessage.error('权限信息获取失败')
+    }
+  }
+  const module = to.meta.module
+  if (module && !userStore.hasPerm(module, 'view')) {
+    ElMessage.error('没有该模块的查看权限')
+    next(false)
+    return
+  }
+  if (to.meta.superOnly && !userStore.permissions.is_super_admin) {
+    ElMessage.error('仅超级管理员可访问')
+    next(false)
+    return
+  }
+  next()
 }
 
 const frontendRoutes = [
@@ -47,7 +80,6 @@ const frontendRoutes = [
   },
   {
     path: '/match/:id',
-    name: 'match',
     component: () => import('@/components/competition/home.vue'),
     props: true,
     children:[
@@ -153,6 +185,7 @@ const adminRoutes = [
   {
     path: '/admin',
     component: () => import('@/admin/layout.vue'),
+    beforeEnter: checkAdminAuth,
     children: [
       {
         path: '',
@@ -164,7 +197,61 @@ const adminRoutes = [
         path: 'home/announcements',
         name: 'admin-announcements',
         component: () => import('@/admin/home/announcements.vue'),
-        meta: { title: '公告管理' }
+        meta: { title: '公告管理', module: 'announcement' }
+      },
+      {
+        path: 'home/announcements/create',
+        name: 'admin-announcement-create',
+        component: () => import('@/admin/home/announcementEdit.vue'),
+        meta: { title: '新建公告', module: 'announcement' }
+      },
+      {
+        path: 'home/announcements/edit/:id',
+        name: 'admin-announcement-edit',
+        component: () => import('@/admin/home/announcementEdit.vue'),
+        meta: { title: '编辑公告', module: 'announcement' }
+      },
+      {
+        path: 'problems',
+        name: 'admin-problems',
+        component: () => import('@/admin/problem/problems.vue'),
+        meta: { title: '题目列表', module: 'problem' }
+      },
+      {
+        path: 'problems/create',
+        name: 'admin-problem-create',
+        component: () => import('@/admin/problem/problemEdit.vue'),
+        meta: { title: '新建题目', module: 'problem' }
+      },
+      {
+        path: 'problems/edit/:id',
+        name: 'admin-problem-edit',
+        component: () => import('@/admin/problem/problemEdit.vue'),
+        meta: { title: '编辑题目', module: 'problem' }
+      },
+      {
+        path: 'problem/tags',
+        name: 'admin-problem-tags',
+        component: () => import('@/admin/problem/tags.vue'),
+        meta: { title: '标签列表', module: 'problem' }
+      },
+      {
+        path: 'problem/testcases',
+        name: 'admin-problem-testcases',
+        component: () => import('@/admin/problem/testcases.vue'),
+        meta: { title: '用例列表', module: 'problem' }
+      },
+      {
+        path: 'users',
+        name: 'admin-users',
+        component: () => import('@/admin/user/users.vue'),
+        meta: { title: '用户列表', module: 'user' }
+      },
+      {
+        path: 'permissions',
+        name: 'admin-permissions',
+        component: () => import('@/admin/system/permissions.vue'),
+        meta: { title: '权限列表', superOnly: true }
       }
     ]
   },

@@ -14,6 +14,16 @@ class ProblemPermission(object):
     Part = "Part"
     ALL = "All"
 
+# 后台模块标识
+class AdminModule(object):
+    ANNOUNCEMENT = "announcement"
+    COMPETITION = "competition"
+    PROBLEM = "problem"
+    USER = "user"
+    JUDGER = "judger"
+    AI_CONFIG = "ai_config"
+    SYSTEM_CONFIG = "system_config"
+
 #定义了一个管理模型
 class UserManager(models.Manager):
     use_in_migrations = True
@@ -127,3 +137,15 @@ class UserProfile(models.Model):
 
     class Meta:
         db_table = "user_profile"
+
+# 管理员模块权限：一个管理员在一个模块上拥有查看/编辑/删除三种权限
+class AdminPermission(models.Model):
+    user = models.ForeignKey(User, on_delete=models.PROTECT, related_name="module_permissions")
+    module = models.CharField(max_length=32)
+    can_view = models.BooleanField(default=False)
+    can_edit = models.BooleanField(default=False)
+    can_delete = models.BooleanField(default=False)
+
+    class Meta:
+        db_table = "admin_permission"
+        unique_together = ("user", "module")
