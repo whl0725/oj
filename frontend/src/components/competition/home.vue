@@ -1,7 +1,7 @@
 <template>
   <div class="view-container">
     <div class="contest-container">
-      <div class="contest-main">
+      <div class="contest-main" :class="{ 'rankings-transparent': isTransparentRoute }">
         <router-view @password-verified="updatePasswordStatus"></router-view>
       </div>
       <el-menu 
@@ -37,13 +37,14 @@
           <el-icon><List /></el-icon>
           <span>Submissions</span>
         </el-menu-item>
-        <!-- <el-menu-item 
+        <el-menu-item 
+          v-if="showRankMenu"
           :index="`/match/${route.params.id}/rank`"
           :disabled="isPasswordProtected && !isPasswordCorrect"
           @click="handleMenuClick($event, 'rank')">
           <el-icon><TrendCharts /></el-icon>
           <span>Rankings</span>
-        </el-menu-item> -->
+        </el-menu-item>
       </el-menu>
     </div>  
   </div>
@@ -167,6 +168,17 @@ export default {
       updatePasswordStatus
     }
   },
+  computed: {
+    // 排行榜与提交记录页自己维护卡片，外层不再铺白底
+    isTransparentRoute() {
+      const path = this.$route.path
+      return path.endsWith('/rank') || path.endsWith('/submission')
+    },
+    // 比赛设置为不展示排名时隐藏 Rankings 菜单
+    showRankMenu() {
+      return !this.contestInfo || this.contestInfo.rank_display_mode !== 'hidden'
+    }
+  },
   methods: {
     // 如果需要在methods中添加方法
     checkAccess(path) {
@@ -204,6 +216,12 @@ export default {
   margin-right: 20px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
+
+  &.rankings-transparent {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
   
   .contest-title {
     font-size: 24px;

@@ -26,6 +26,21 @@ class Competition(models.Model):
 
     # show real time rank or cached rank
     real_time_rank = models.BooleanField()
+    # 是否在首页顶部轮播宣传
+    is_promoted = models.BooleanField(default=False)
+    # 排名展示方式：realtime 实时展示，freeze 定时封榜，hidden 不展示排名
+    RANK_DISPLAY_CHOICES = [
+        ('realtime', '实时展示排名'),
+        ('freeze', '定时封榜'),
+        ('hidden', '不展示排名'),
+    ]
+    rank_display_mode = models.CharField(
+        max_length=20,
+        choices=RANK_DISPLAY_CHOICES,
+        default='realtime',
+    )
+    # 定时封榜的截止时间，到点后排名不再变化
+    rank_freeze_time = models.DateTimeField(null=True, blank=True)
     ContestType = models.CharField(max_length=100, choices=[('0', 'Public'), ('1', 'Password Protected')],blank=True)
     password = models.TextField(null=True)
     # enum of ContestRuleType

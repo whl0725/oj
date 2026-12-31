@@ -1,5 +1,5 @@
 <template>
-	<homeSlideshow style="margin-top: 20px;"></homeSlideshow>
+	<homeSlideshow :contests="promotedCompetitions" style="margin-top: 20px;"></homeSlideshow>
 	<div class="home-container">
 		<div class="announcement-section">
 			<div v-if="!activeAnnouncementId" class="section-header">
@@ -54,6 +54,7 @@ export default {
 	data() {
 		return {
 			announcements: [],
+			promotedCompetitions: [],
 			currentPage: 1,
 			activeAnnouncementId: null,
 			total: 0,
@@ -72,6 +73,7 @@ export default {
 				const response = await homeApi.getAnnouncements(this.currentPage, this.pageSize)
 				if (response.code === 0) {
 					this.announcements = response.data.announcements
+					this.promotedCompetitions = response.data.promoted_competitions || []
 					this.total = response.data.total
 					console.log(this.announcements)
 				}

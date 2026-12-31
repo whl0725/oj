@@ -56,6 +56,7 @@ LOCAL_APPS = [
     'judger',# 判题服务的目录
     'AI',# AI的目录
     'management', # 前端后台目录
+    'note',# 留言的目录
 ]
 INSTALLED_APPS =  LOCAL_APPS + VENDOR_APPS
 

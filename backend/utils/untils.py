@@ -287,10 +287,13 @@ def process_judge_async(code,problem_id, language, problem_obj,user, submit,judg
         print(competition_id)
         if competition_id:
             if msg.get("status") == "Accepted":
-                competition = CompetitionProblem.objects.get(id=competition_id, problem_id=problem_id)
-                print(competition)
-                competition.accepted_number += 1
-                competition.save()
+                competition = CompetitionProblem.objects.filter(
+                    competition_id=competition_id,
+                    problem_id=problem_obj.id,
+                ).first()
+                if competition:
+                    competition.accepted_number += 1
+                    competition.save(update_fields=["accepted_number"])
 
         print("test完成")
     except Exception as e:

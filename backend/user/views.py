@@ -5,6 +5,7 @@ from .serializers import (UserSerializer, UserLoginSerializer,
                           UserRegisterSerializer,UserUpdateSerializer,
                           UserProfileSerializer,UserSubmissionsSerializer)
 from rest_framework import status
+from rest_framework.permissions import AllowAny
 from django.contrib import auth
 from utils.api import validate_serializer
 from django.views.decorators.csrf import csrf_exempt
@@ -58,6 +59,8 @@ class UserView(APIView):
 
 
 class UserLoginAPI(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
 
     @validate_serializer(UserLoginSerializer)
     def post(self, request, validated=None):
@@ -79,8 +82,8 @@ class UserLoginAPI(APIView):
             else:
                 # 生成JWT
                 refresh = RefreshToken.for_user(user)
-                userprofile = UserProfile.objects.get(user_id=user.id)
-                avatar = userprofile.avatar
+                userprofile = UserProfile.objects.filter(user_id=user.id).first()
+                avatar = userprofile.avatar if userprofile else '/static/default.jpg'
                 email = user.email
                 return Response({
                     'code': 200,

@@ -8,12 +8,12 @@
           <use xlink:href="#icon-home"></use>
         </svg> home
       </el-menu-item>
-      <el-menu-item index="/learn">
+      <!-- <el-menu-item index="/learn">
         <svg class="icon">
           <use xlink:href="#icon-Learn"></use>
         </svg>
         Learn
-      </el-menu-item>
+      </el-menu-item> -->
       <el-menu-item index="/competition">
         <svg class="icon">
           <use xlink:href="#icon-bisai"></use>
@@ -31,6 +31,12 @@
           <use xlink:href="#icon-chengxu"></use>
         </svg>
         AI
+      </el-menu-item>
+      <el-menu-item index="/message">
+        <svg class="icon">
+          <use xlink:href="#icon-about-o"></use>
+        </svg>
+        留言
       </el-menu-item>
       <el-sub-menu index="/about">
         <template #title>

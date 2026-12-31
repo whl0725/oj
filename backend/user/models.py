@@ -22,7 +22,7 @@ class AdminModule(object):
     USER = "user"
     JUDGER = "judger"
     AI_CONFIG = "ai_config"
-    SYSTEM_CONFIG = "system_config"
+    MESSAGE = "message"
 
 #定义了一个管理模型
 class UserManager(models.Manager):

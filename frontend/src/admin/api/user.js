@@ -12,6 +12,14 @@ export default {
       params
     })
   },
+  // 创建用户
+  createUser(data) {
+    return request({
+      url: '/manage/user/',
+      method: 'post',
+      data
+    })
+  },
   // 用户详情
   getUserDetail(id) {
     return request({

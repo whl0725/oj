@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Register from '../main/register.vue'
 import problem_api from '@/api/problem/details'
 import competition_problem_api from '@/api/competition/problem'
+import competition_match_api from '@/api/competition/match'
 import permission_api from '@/admin/api/permission'
 import { useCompetitionStore } from '@/store/competition'
 import { useStore } from '@/store/user'  // 修改为 useStore
@@ -58,11 +59,11 @@ const frontendRoutes = [
     name: 'home',
     component: () => import('@/main/home.vue'),
   },
-  {
-    path: '/learn',
-    name: 'learn',
-    component: () => import('@/main/learn.vue'),
-  },
+  // {
+  //   path: '/learn',
+  //   name: 'learn',
+  //   component: () => import('@/main/learn.vue'),
+  // },
   {
     path: '/problems',
     name: 'problems',
@@ -77,6 +78,11 @@ const frontendRoutes = [
     path: '/ai',
     name: 'ai',
     component: () => import('@/main/ai.vue')
+  },
+  {
+    path: '/message',
+    name: 'message',
+    component: () => import('@/main/message.vue')
   },
   {
     path: '/match/:id',
@@ -212,6 +218,42 @@ const adminRoutes = [
         meta: { title: '编辑公告', module: 'announcement' }
       },
       {
+        path: 'competition',
+        name: 'admin-competitions',
+        component: () => import('@/admin/competition/competitions.vue'),
+        meta: { title: '比赛列表', module: 'competition' }
+      },
+      {
+        path: 'competition/create',
+        name: 'admin-competition-create',
+        component: () => import('@/admin/competition/competitionEdit.vue'),
+        meta: { title: '新建比赛', module: 'competition' }
+      },
+      {
+        path: 'competition/edit/:id',
+        name: 'admin-competition-edit',
+        component: () => import('@/admin/competition/competitionEdit.vue'),
+        meta: { title: '编辑比赛', module: 'competition' }
+      },
+      {
+        path: 'competition/data/:id',
+        name: 'admin-competition-data',
+        component: () => import('@/admin/competition/competitionData.vue'),
+        meta: { title: '比赛数据', module: 'competition' }
+      },
+      {
+        path: 'competition/problems/:id',
+        name: 'admin-competition-problems',
+        component: () => import('@/admin/competition/competitionProblems.vue'),
+        meta: { title: '比赛题目', module: 'competition' }
+      },
+      {
+        path: 'competition/announcements/:id',
+        name: 'admin-competition-announcements',
+        component: () => import('@/admin/competition/competitionAnnouncements.vue'),
+        meta: { title: '比赛公告', module: 'competition' }
+      },
+      {
         path: 'problems',
         name: 'admin-problems',
         component: () => import('@/admin/problem/problems.vue'),
@@ -248,10 +290,34 @@ const adminRoutes = [
         meta: { title: '用户列表', module: 'user' }
       },
       {
+        path: 'users/:id',
+        name: 'admin-user-detail',
+        component: () => import('@/admin/user/userDetail.vue'),
+        meta: { title: '用户详情', module: 'user' }
+      },
+      {
         path: 'permissions',
         name: 'admin-permissions',
         component: () => import('@/admin/system/permissions.vue'),
         meta: { title: '权限列表', superOnly: true }
+      },
+      {
+        path: 'judgers',
+        name: 'admin-judgers',
+        component: () => import('@/admin/judger/judgers.vue'),
+        meta: { title: '判题机', module: 'judger' }
+      },
+      {
+        path: 'ai/config',
+        name: 'admin-ai-config',
+        component: () => import('@/admin/ai/config.vue'),
+        meta: { title: 'AI配置', module: 'ai_config' }
+      },
+      {
+        path: 'messages',
+        name: 'admin-messages',
+        component: () => import('@/admin/message/messages.vue'),
+        meta: { title: '留言模块', module: 'message' }
       }
     ]
   },
@@ -314,15 +380,33 @@ const router = createRouter({
   routes
 })
 
-// 比赛密码校验路由守卫
-router.beforeEach((to, from, next) => {
-  // 检查是否为比赛相关页面
+// 比赛密码校验路由守卫：仅密码赛需要校验，公开赛可直接访问各子页面
+router.beforeEach(async (to, from, next) => {
   if (to.path.startsWith('/match/')) {
     const matchId = to.params.id
     if (matchId) {
       const store = useCompetitionStore()
-      if (to.name !== 'overview' && !store.isAuthenticated(matchId)) {
-        next({ 
+      store.initStore()
+      let contest = store.getContest(matchId)
+      if (!contest || contest.ContestType === undefined || contest.rank_display_mode === undefined) {
+        try {
+          const response = await competition_match_api.Description(matchId)
+          const info = response?.data?.[0]
+          if (info) {
+            store.setContest({
+              ...info,
+              id: String(matchId),
+              ContestType: info.ContestType
+            })
+            contest = store.getContest(matchId)
+          }
+        } catch (error) {
+          console.error('获取比赛信息失败:', error)
+        }
+      }
+      const isPasswordProtected = contest && String(contest.ContestType) === '1'
+      if (to.name !== 'overview' && isPasswordProtected && !store.isAuthenticated(matchId)) {
+        next({
           name: 'overview',
           params: { id: matchId },
           replace: true

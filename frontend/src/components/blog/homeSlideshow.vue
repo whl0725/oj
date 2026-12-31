@@ -37,9 +37,9 @@
                 <el-icon><Timer /></el-icon>
                 {{ getDuration(contest.start_time, contest.end_time) }}
               </div>
-              <div class="info-tag type">
+              <div class="info-tag type" :class="{ 'type-oi': String(contest.rule_type) === '1' }">
                 <el-icon><Trophy /></el-icon>
-                {{ contest.rule_type }}
+                {{ String(contest.rule_type) === '0' ? 'ACM' : 'OI' }}
               </div>
             </div>
           </div>
@@ -79,29 +79,22 @@ export default {
     ArrowLeft,
     ArrowRight
   },
-  data() {
-    return {
-      contests: [
-        {
-        title: 'python期中考试',
-        start_time: '2025-1-31 08:00',
-        end_time: '2025-1-31 08:00',
-        rule_type: 'ACM',
-      },
-
-      {
-        title: '计算机协会算法比赛',
-        start_time: '2018-1-1 08:00',
-        end_time: '2018-1-1 08:00',
-        rule_type: 'ACM',
-      }
-    ]
+  props: {
+    contests: {
+      type: Array,
+      default: () => []
     }
   },
   methods: {
     formatDate,
     getDuration(start, end) {
-      return '0 hours'
+      const startTime = new Date(start).getTime()
+      const endTime = new Date(end).getTime()
+      if (Number.isNaN(startTime) || Number.isNaN(endTime) || endTime <= startTime) {
+        return '0 hours'
+      }
+      const hours = (endTime - startTime) / 3600000
+      return `${Number.isInteger(hours) ? hours : hours.toFixed(1)} hours`
     },
     goContest() {
       this.$router.push('/competition')
@@ -179,6 +172,10 @@ export default {
 
 .type {
   background-color: #f7ba2a;
+}
+
+.type-oi {
+  background-color: #722ed1;
 }
 
 :deep(.el-carousel__container) {

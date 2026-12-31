@@ -23,6 +23,21 @@ const isPublicPath = (url) => {
     return path === '/home' || path.startsWith('/home/') || path.startsWith('/home?');
 }
 
+// 登录/注册/刷新 token 等鉴权接口不需要携带 token，也不应触发过期刷新流程
+const isAuthFreePath = (url) => {
+    if (!url) return false;
+    let path = url;
+    if (baseURL && path.startsWith(baseURL)) {
+        path = path.slice(baseURL.length);
+    }
+    return [
+        '/user/login/',
+        '/user/register/',
+        '/user/update_password/',
+        '/utils/token/refresh/'
+    ].some(p => path === p || path.startsWith(p + '?'));
+}
+
 // 从 store / localStorage 读取 token
 const readTokens = () => {
     let accessToken = '';
@@ -117,7 +132,11 @@ const refreshAccessToken = () => {
 // 2.1.请求拦截：发请求前检查 token，已过期则先刷新，避免必然出现的 401
 instance.interceptors.request.use(
     async config => {
-        if (isPublicPath(config.url)) {
+        if (isPublicPath(config.url) || isAuthFreePath(config.url)) {
+            if (config.headers) {
+                delete config.headers.Authorization;
+                delete config.headers.authorization;
+            }
             return config;
         }
         let { accessToken, refreshToken } = readTokens();
@@ -153,7 +172,7 @@ instance.interceptors.response.use(
     },
     async error => {  // 拦截器失败函数
         const { response, config } = error;
-        if (response && response.status === 401 && config && !config._retried) {
+        if (response && response.status === 401 && config && !config._retried && !isAuthFreePath(config.url)) {
             // access_token 失效，刷新后重试原请求
             try {
                 const new_access_token = await refreshAccessToken();

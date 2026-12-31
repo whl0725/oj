@@ -10,9 +10,10 @@ import time
 import pickle
 from django.core.cache import cache
 from django.db import transaction
+from django.db.models import F
 from huey.contrib.djhuey import task, on_startup, on_shutdown, db_task
 from .models import JudgeServer
-from competition.models import Submit
+from competition.models import Submit, CompetitionProblem
 from .constants import JUDGE_SERVER_CACHE_KEY, JUDGE_SERVER_CACHE_TTL, JUDGE_QUEUE_KEY
 from utils.untils import prepare_for_json, judgment
 from django.conf import settings
@@ -196,6 +197,11 @@ def process_judge_task(task_data):
                     submit_redis.delete(submit_cache_key)
                 if msg["status"] == "Accepted":
                     submit.problem.accept()  # 增加通过次数
+                    if submit.competition_id:
+                        CompetitionProblem.objects.filter(
+                            competition_id=submit.competition_id,
+                            problem_id=submit.problem_id,
+                        ).update(accepted_number=F("accepted_number") + 1)
                 submit.problem.summit()
                 submit.problem.save()
 

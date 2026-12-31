@@ -1,5 +1,9 @@
+from django.utils import timezone
 from rest_framework import serializers
+from AI.models import KnowledgeBase
+from competition.models import Competition, CompetitionProblem
 from home.models import Announcement
+from judger.models import JudgeServer
 from problem.models import Problem, ProblemTag
 from user.models import User, UserProfile
 
@@ -21,12 +25,14 @@ class AnnouncementAdminViewAPI(serializers.ModelSerializer):
 class UserAdminListSerializer(serializers.ModelSerializer):
     accepted_number = serializers.SerializerMethodField()
     submission_number = serializers.SerializerMethodField()
+    avatar = serializers.SerializerMethodField()
 
     class Meta:
         model = User
         fields = [
             'id',
             'username',
+            'avatar',
             'email',
             'admin_type',
             'is_disabled',
@@ -50,6 +56,10 @@ class UserAdminListSerializer(serializers.ModelSerializer):
     def get_submission_number(self, obj):
         profile = self._get_profile(obj)
         return profile.submission_number if profile else 0
+
+    def get_avatar(self, obj):
+        profile = self._get_profile(obj)
+        return profile.avatar if profile else ''
 
 
 class UserAdminDetailSerializer(serializers.ModelSerializer):
@@ -136,6 +146,182 @@ class UserAdminDetailSerializer(serializers.ModelSerializer):
         profile = self._get_profile(obj)
         return profile.mood if profile else ''
 
+
+
+class JudgeServerAdminSerializer(serializers.ModelSerializer):
+    address = serializers.SerializerMethodField()
+    status = serializers.SerializerMethodField()
+    status_text = serializers.SerializerMethodField()
+    is_alive = serializers.SerializerMethodField()
+
+    class Meta:
+        model = JudgeServer
+        fields = [
+            'id',
+            'server_name',
+            'server_ip',
+            'server_port',
+            'address',
+            'server_status',
+            'status',
+            'status_text',
+            'is_alive',
+            'is_disabled',
+            'server_token',
+            'server_create_time',
+            'server_HeartTime',
+        ]
+
+    def _effective_status(self, obj):
+        if obj.is_disabled:
+            return 'disabled'
+        if not obj.is_alive():
+            return '2'
+        return obj.server_status if obj.server_status in ('0', '1') else '2'
+
+    def get_address(self, obj):
+        return f"{obj.server_ip}:{obj.server_port}"
+
+    def get_status(self, obj):
+        return self._effective_status(obj)
+
+    def get_status_text(self, obj):
+        return {
+            'disabled': '已禁用',
+            '0': '空闲',
+            '1': '繁忙',
+            '2': '离线',
+        }.get(self._effective_status(obj), '离线')
+
+    def get_is_alive(self, obj):
+        return obj.is_alive()
+
+
+class CompetitionAdminListSerializer(serializers.ModelSerializer):
+    created_by = AnnouncementCreatorSerializer(read_only=True)
+    contest_type = serializers.CharField(source='ContestType', read_only=True)
+    rule_text = serializers.SerializerMethodField()
+    status = serializers.SerializerMethodField()
+    status_text = serializers.SerializerMethodField()
+    problem_count = serializers.SerializerMethodField()
+    submission_count = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Competition
+        fields = [
+            'id',
+            'title',
+            'rule_type',
+            'rule_text',
+            'contest_type',
+            'start_time',
+            'end_time',
+            'create_time',
+            'last_update_time',
+            'visible',
+            'is_promoted',
+            'created_by',
+            'problem_count',
+            'submission_count',
+            'status',
+            'status_text',
+        ]
+
+    def get_rule_text(self, obj):
+        return 'ACM' if str(obj.rule_type) == '0' else 'OI'
+
+    def _status(self, obj):
+        now = timezone.now()
+        if now < obj.start_time:
+            return 'upcoming'
+        if now > obj.end_time:
+            return 'ended'
+        return 'underway'
+
+    def get_status(self, obj):
+        return self._status(obj)
+
+    def get_status_text(self, obj):
+        return {
+            'upcoming': '未开始',
+            'underway': '进行中',
+            'ended': '已结束',
+        }.get(self._status(obj), '未开始')
+
+    def get_problem_count(self, obj):
+        return obj.competitionproblem_set.count()
+
+    def get_submission_count(self, obj):
+        return obj.submit_set.count()
+
+
+class CompetitionAdminDetailSerializer(CompetitionAdminListSerializer):
+    class Meta(CompetitionAdminListSerializer.Meta):
+        fields = CompetitionAdminListSerializer.Meta.fields + [
+            'description',
+            'password',
+            'real_time_rank',
+            'rank_display_mode',
+            'rank_freeze_time',
+        ]
+
+
+class CompetitionProblemAdminSerializer(serializers.ModelSerializer):
+    problem_display_id = serializers.CharField(source='problem._id', read_only=True)
+    problem_title = serializers.CharField(source='problem.title', read_only=True)
+    title = serializers.SerializerMethodField()
+
+    class Meta:
+        model = CompetitionProblem
+        fields = [
+            'id',
+            'problem_id',
+            'problem_display_id',
+            'problem_title',
+            'alias',
+            'title',
+            'score',
+            'submission_number',
+            'accepted_number',
+        ]
+
+    def get_title(self, obj):
+        alias = (obj.alias or '').strip()
+        return alias or obj.problem.title
+
+
+class CompetitionAnnouncementAdminSerializer(serializers.ModelSerializer):
+    created_by = AnnouncementCreatorSerializer(read_only=True)
+
+    class Meta:
+        model = Announcement
+        fields = [
+            'id',
+            'title',
+            'create_time',
+            'last_update_time',
+            'visible',
+            'created_by',
+        ]
+
+
+class KnowledgeBaseAdminSerializer(serializers.ModelSerializer):
+    chat_count = serializers.SerializerMethodField()
+
+    class Meta:
+        model = KnowledgeBase
+        fields = [
+            'id',
+            'name',
+            'description',
+            'ip',
+            'api_key',
+            'is_active',
+            'chat_count',
+        ]
+
+    def get_chat_count(self, obj):
+        return obj.aichatsession_set.count()
 
 
 class ProblemsSerializer(serializers.ModelSerializer):

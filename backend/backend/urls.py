@@ -32,6 +32,7 @@ urlpatterns = [
     path('judger/',include('judger.urls')),
     path('competition/', include('competition.urls')),
     path('ai/', include('AI.urls')),
+    path('note/', include('note.urls')),
     path('ckeditor5/image_upload/', CKEditorUploadImageView.as_view()),
     path('ckeditor5/', include('django_ckeditor_5.urls')),
     # 开发和生产环境都可用的媒体文件服务

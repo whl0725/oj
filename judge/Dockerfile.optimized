@@ -1,0 +1,106 @@
+# syntax=docker/dockerfile:1
+
+# ========== 构建阶段：只负责生成精简的 Python 虚拟环境 ==========
+FROM ubuntu:24.04 AS builder
+
+ENV VIRTUAL_ENV=/opt/venv
+WORKDIR /opt/judge
+
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        python3 python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt ./
+# 运行阶段不需要 pip / setuptools，安装完成后立刻删除，避免带入最终镜像
+RUN python3 -m venv "$VIRTUAL_ENV" \
+    && python -m pip install --no-cache-dir -r requirements.txt gunicorn==23.0.0 \
+    && python -m pip check \
+    && rm -rf /opt/venv/bin/pip* /opt/venv/lib/python*/site-packages/pip* /opt/venv/lib/python*/site-packages/setuptools* \
+    && find /opt/venv -type d -name '__pycache__' -prune -exec rm -rf {} +
+
+# ========== 运行阶段：只保留判题运行时真正需要的组件 ==========
+FROM ubuntu:24.04 AS runtime
+
+ENV JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
+    VIRTUAL_ENV=/opt/venv \
+    PATH="/opt/venv/bin:${PATH}" \
+    LANG=en_US.UTF-8 \
+    LANGUAGE=en_US:en \
+    LC_ALL=en_US.UTF-8 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+# 判题机需要在运行期编译各语言提交，编译器必须保留；
+# 但可删除 JDK 的 jmods/src.zip、Go 的测试文件与文档、apt 缓存等无用内容。
+# 所有安装与清理放在同一 RUN 中，避免被删除的文件残留在下层镜像里。
+# 中间三步依次为：删除 JDK 无用组件（jmods 仅 jlink 使用）、删除 Go 测试与文档、
+# 精简文档/翻译/包缓存，最后只预热常用 Go 标准库的编译缓存（运行期 GOCACHE=/tmp）。
+RUN test "$(dpkg --print-architecture)" = amd64 \
+    && apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        ca-certificates libseccomp2 locales \
+        gcc g++ libc6-dev libstdc++6 \
+        golang-go \
+        openjdk-21-jdk-headless \
+        python3 \
+    && locale-gen en_US.UTF-8 \
+    && rm -rf "$JAVA_HOME/jmods" "$JAVA_HOME/lib/src.zip" "$JAVA_HOME/man" \
+    && find /usr/lib/go-*/src -name '*_test.go' -delete \
+    && find /usr/lib/go-*/src -type d -name testdata -prune -exec rm -rf {} + \
+    && rm -rf /usr/lib/go-*/doc /usr/lib/go-*/test \
+    && rm -rf /usr/share/doc/* /usr/share/man/* /usr/share/info/* /usr/share/locale/* \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/* /var/log/* /tmp/* \
+    && GOCACHE=/tmp GOMAXPROCS=1 /usr/bin/go build \
+        bytes container/heap container/list errors fmt io bufio math maps os \
+        slices sort strconv strings sync time unicode/utf8
+
+WORKDIR /opt/judge
+
+# 直接复用构建阶段生成的 venv，无需在运行阶段携带 python3-venv / pip
+COPY --from=builder /opt/venv /opt/venv
+COPY --chmod=0777 judger.so /root/judger.so
+COPY _judge/*.py ./_judge/
+COPY app.py Client.py compiler.py service.py until.py ./
+
+# Require a correct answer through the real judge for every supported language.
+RUN <<'CHECK'
+set -eu
+python - <<'PY'
+from app import judge_Test
+
+programs = {
+    "c": """#include <stdio.h>
+int main(void) { int a, b; if (scanf("%d%d", &a, &b) != 2) return 1; printf("%d", a+b); }
+""",
+    "cpp": """#include <iostream>
+int main() { int a, b; std::cin >> a >> b; std::cout << a+b; }
+""",
+    "go": """package main
+import "fmt"
+func main() { var a, b int; fmt.Scan(&a, &b); fmt.Println(a+b) }
+""",
+    "java": """import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.println(in.nextInt() + in.nextInt());
+    }
+}
+""",
+    "python": "print(sum(map(int, input().split())))",
+}
+for language, source in programs.items():
+    result = judge_Test(source, 3000, 256 * 1024 * 1024, language,
+                        [{"input": "17 25\n", "output": "42"}], test_display=True)
+    if result.get("accepted_count") != 1:
+        raise SystemExit(f"{language} judge check failed: {result}")
+    print(f"{language}: Accepted")
+PY
+rm -rf log compile
+CHECK
+
+EXPOSE 4399
+# Compiler.compile changes the process working directory. Serialize requests per worker.
+CMD ["gunicorn", "--bind", "0.0.0.0:4399", "--workers", "1", "--worker-class", "sync", "--timeout", "300", "app:app"]

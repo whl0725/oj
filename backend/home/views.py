@@ -2,7 +2,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from .models import Announcement
-from .serializers import AnnouncementSerializer, HomePageSerializer
+from .serializers import AnnouncementSerializer, HomePageSerializer, PromotedCompetitionSerializer
+from competition.models import Competition
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
 # Create your views here.
@@ -31,11 +32,18 @@ class HomePageAPI(APIView):
             
             # 使用序列化器处理数据
             serializer = HomePageSerializer(current_page.object_list, many=True)
-            
+
+            # 首页顶部轮播：仅展示可见且开启宣传的比赛
+            promoted = Competition.objects.filter(
+                visible=True, is_promoted=True
+            ).order_by('-start_time', '-id')
+            promoted_serializer = PromotedCompetitionSerializer(promoted, many=True)
+
             return Response({
                 "code": 0,
                 "data": {
                     "announcements": serializer.data,
+                    "promoted_competitions": promoted_serializer.data,
                     "total": paginator.count,
                     "total_pages": paginator.num_pages,
                     "current_page": int(page)

@@ -1,12 +1,11 @@
 <template>
-	<homeSlideshow style="margin-top: 20px;"></homeSlideshow>
 	<div>
 		<div>
 			<div v-if="!activeAnnouncementId" class="section-header">
 				<div>Competition Announcements</div>
 				<el-button type="primary" size="small" @click="refresh">刷新</el-button>
 			</div>
-			<div v-if="!activeAnnouncementId" class="announcement-list">
+			<div v-if="!activeAnnouncementId" v-loading="loading" class="announcement-list">
 				<div v-for="announcement in announcements" :key="announcement.id" class="announcement-item" @click="toggleAnnouncement(announcement.id)">
 					<div class="announcement-header">
 						<div class="header-left">{{ announcement.title }}</div>
@@ -16,6 +15,7 @@
 						</div>
 					</div>
 				</div>
+				<el-empty v-if="!loading && announcements.length === 0" description="暂无比赛公告" />
 			</div>
 			<div v-else>
 				<Announcement 
@@ -29,8 +29,9 @@
 			<div class="pagination" v-if="!activeAnnouncementId">
 				<el-pagination
 					background
-					layout="prev, pager, next"
-					:total="10"
+					layout="total, prev, pager, next"
+					:total="total"
+					:page-size="pageSize"
 					:current-page="currentPage"
 					@current-change="handlePageChange"
 				/>
@@ -53,6 +54,9 @@ export default {
 		announcements: [],
 		activeAnnouncementId: null,
 		currentPage: 1,
+		pageSize: 5,
+		total: 0,
+		loading: false,
 		}
 	},
 	computed: {
@@ -63,23 +67,37 @@ export default {
 	methods: {
 		formatDate,
 		async fetchAnnouncements() {
+			this.loading = true
 			try {
-				const response = await announcementsApi.GetAnnouncements(this.$route.params.id)
+				const response = await announcementsApi.GetAnnouncements(this.$route.params.id, {
+					page: this.currentPage,
+					page_size: this.pageSize
+				})
 				if (response.code === 0) {
-					console.log(response)
-					this.announcements = response.data.announcements
+					const data = response.data || {}
+					this.announcements = data.announcements || []
+					this.total = data.total || 0
+					if (data.current_page) this.currentPage = data.current_page
+				} else {
+					this.announcements = []
+					this.total = 0
 				}
 			} catch (error) {
 				console.error('Error fetching announcements:', error)
+				this.announcements = []
+				this.total = 0
+			} finally {
+				this.loading = false
 			}
 		},
 		handlePageChange(page) {
 			this.currentPage = page
 			this.activeAnnouncementId = null
+			this.fetchAnnouncements()
 		},
 		refresh() {
-			this.fetchAnnouncements()
 			this.activeAnnouncementId = null
+			this.fetchAnnouncements()
 		},
 		toggleAnnouncement(id) {
 			this.activeAnnouncementId = id
@@ -266,10 +284,5 @@ export default {
 	padding: 20px;
 	display: flex;
 	justify-content: center;
-}
-
-:deep(.home-slideshow) {
-	width: 90%;
-	margin: 0 auto 30px;
 }
 </style> 

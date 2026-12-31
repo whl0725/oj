@@ -107,6 +107,9 @@ export default {
           store.set_refresh_token(res.data.refresh_token)
           store.set_access_token(res.data.access_token)
           store.setEmail(res.data.email)
+          store.user.isLoggedIn = true
+          // 登录时不加载后台权限，进入后台时再由路由守卫按需加载
+          store.resetPermissions()
           // 发送登录成功事件
           this.$emit('login-success', {
             username: res.data.username,

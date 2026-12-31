@@ -58,12 +58,13 @@ import { ref, onBeforeMount } from 'vue'
 import { Search } from '@element-plus/icons-vue'
 import api from '@/api/competition/problem'
 import { ElMessage } from 'element-plus'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 export default {
   name: 'ProblemList',
   setup() {
     const route = useRoute()
+    const router = useRouter()
     // 响应式数据
     const problemlist = ref([])
     
@@ -82,8 +83,13 @@ export default {
     
     // 处理题目点击
     const handleProblemClick = (row) => {
-      const routeUrl = `/competition/problemslist/${route.params.id}/problem/${row.id}`
-      window.open(routeUrl, '_blank')
+      router.push({
+        name: 'CompetitionProblemDetails',
+        params: {
+          competition_id: route.params.id,
+          problem_id: row.id
+        }
+      })
     }
 
     return {

@@ -3,8 +3,7 @@
     <!-- 侧边栏 -->
     <aside class="sidebar">
       <div class="sidebar-logo">
-        <div class="logo-icon">A</div>
-        <span class="logo-text">Art Design Pro</span>
+        <span class="logo-text">WHLOJ</span>
       </div>
 
       <nav class="sidebar-menu">
@@ -52,7 +51,18 @@
         </div>
 
         <div class="topbar-right">
-          <el-avatar :size="32" class="topbar-avatar">A</el-avatar>
+          <el-dropdown trigger="hover" @command="handleUserCommand">
+            <div class="topbar-user">
+              <el-avatar :size="34" :src="avatarFailed ? '' : avatarUrl" class="topbar-avatar" @error="handleAvatarError">
+                {{ avatarText }}
+              </el-avatar>
+            </div>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="logout">退出管理</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
         </div>
       </header>
 
@@ -87,7 +97,7 @@
 </template>
 
 <script>
-import { ElMessageBox } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { ArrowDown, Grid } from '@element-plus/icons-vue'
 import { useStore } from '@/store/user'
 
@@ -110,7 +120,7 @@ const loadVisitedTags = () => {
 const MAIN_MENUS = [
   { label: '仪表盘', to: '/admin' },
   { label: '首页', to: '/admin/home/announcements', module: 'announcement' },
-  { label: '比赛中心', module: 'competition' },
+  { label: '比赛中心', to: '/admin/competition', module: 'competition' },
   {
     label: '题目中心',
     children: [
@@ -130,9 +140,9 @@ const SECONDARY_MENUS = [
     ]
   },
   { label: '自学习模块' },
-  { label: '判题机', module: 'judger' },
-  { label: 'AI配置', module: 'ai_config' },
-  { label: '系统配置', module: 'system_config' }
+  { label: '判题机', to: '/admin/judgers', module: 'judger' },
+  { label: 'AI配置', to: '/admin/ai/config', module: 'ai_config' },
+  { label: '留言模块', to: '/admin/messages', module: 'message' }
 ]
 
 const ALL_MENUS = [...MAIN_MENUS, ...SECONDARY_MENUS]
@@ -147,7 +157,8 @@ export default {
     return {
       activeMenu: '仪表盘',
       openMenus: ['首页'],
-      visitedTags: loadVisitedTags()
+      visitedTags: loadVisitedTags(),
+      avatarFailed: false
     }
   },
   computed: {
@@ -156,6 +167,16 @@ export default {
     },
     userStore() {
       return useStore()
+    },
+    avatarUrl() {
+      const avatar = this.userStore.user.avatar || ''
+      if (!avatar) return ''
+      if (/^https?:\/\//.test(avatar)) return avatar
+      return `http://localhost:8000${avatar}`
+    },
+    avatarText() {
+      const name = this.userStore.user.username || '管'
+      return name.charAt(0).toUpperCase()
     },
     mainMenus() {
       return MAIN_MENUS
@@ -237,6 +258,20 @@ export default {
     handleChildClick(child) {
       this.activeMenu = child.label
       if (child.to) this.$router.push(child.to)
+    },
+    handleAvatarError() {
+      this.avatarFailed = true
+    },
+    handleUserCommand(command) {
+      if (command !== 'logout') return
+      this.userStore.logout()
+      localStorage.removeItem('user')
+      this.$router.push('/')
+      ElMessage({
+        message: '已退出管理',
+        type: 'success',
+        duration: 2000
+      })
     },
     saveVisitedTags() {
       localStorage.setItem(VISITED_TAGS_KEY, JSON.stringify(this.visitedTags))
@@ -339,11 +374,12 @@ export default {
 }
 
 .sidebar-logo {
-  height: 64px;
+  height: 60px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 20px;
+  justify-content: center;
+  padding: 24px 20px 0;
+  box-sizing: border-box;
   flex-shrink: 0;
 }
 
@@ -361,9 +397,9 @@ export default {
 }
 
 .logo-text {
-  font-size: 18px;
+  font-size: 23px;
   font-weight: 600;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.5px;
 }
 
 .sidebar-menu {
@@ -447,7 +483,7 @@ export default {
 }
 
 .menu-list--top {
-  margin-top: 18px;
+  margin-top: 22px;
 }
 
 .menu-list--secondary {
@@ -607,10 +643,18 @@ export default {
   gap: 8px;
 }
 
+.topbar-user {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
 .topbar-avatar {
   margin-left: 6px;
   background-color: #4f7cff;
-  font-size: 13px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 /* ---------------- 内容区 ---------------- */

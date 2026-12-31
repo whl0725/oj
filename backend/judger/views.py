@@ -155,6 +155,24 @@ class SubmitResultAPI(APIView):
     code - 400 参数不完整
     code
     """
+    @staticmethod
+    def _format_result(status_text, source_code, result_data):
+        status_value = status_text or ''
+        normalized = status_value.lower()
+        if normalized == 'accepted':
+            return 200, 'Accepted', {'src': source_code}
+        if normalized == 'wrong answer':
+            return 202, 'Wrong Answer', {'src': source_code, 'result': result_data}
+        if 'time limit' in normalized:
+            return 203, 'Time Limit Exceeded', {'src': source_code, 'result': result_data}
+        if 'compile' in normalized:
+            return 204, 'CompileError', {'result': result_data, 'src': source_code}
+        if 'runtime' in normalized:
+            return 205, 'Runtime Error', {'src': source_code, 'result': result_data}
+        if 'memory limit' in normalized:
+            return 205, 'Memory Limit Exceeded', {'src': source_code, 'result': result_data}
+        return 205, status_value or 'Judge Error', {'src': source_code, 'result': result_data}
+
     def post(self, request):
         data = request.data
         submit_id = data.get('submit_id')
@@ -169,85 +187,53 @@ class SubmitResultAPI(APIView):
         # 从Redis缓存中获取提交结果
         cache_key = f"{RESULT_CACHE_PREFIX}{submit_id}"
         cached_result = result_redis.get(cache_key)
-        cached_result = json.loads(cached_result)
         if cached_result:
-            if cached_result["status"] == "队列中" or cached_result["status"] == "处理中":
+            try:
+                cached_result = json.loads(cached_result)
+            except Exception:
+                cached_result = None
+        if cached_result:
+            cached_status = cached_result.get("status")
+            if cached_status in ("队列中", "处理中"):
                 return Response({
                     'code': 201,
                     'msg': 'await',
                     'data': None,
                 })
-            if cached_result["status"] == "Wrong Answer":
-                return Response({
-                    'code': 202,
-                    'msg': 'Wrong Answer',
-                    'data': {'src': cached_result["code"]},
-                })
-            if cached_result["status"] == "Time Limit Exceeded":
-                return Response({
-                    'code': 203,
-                    'msg': 'Time Limit Exceeded',
-                    'data': {'src': cached_result["code"]},
-                })
-            if cached_result["status"] == "CompileError":
-                return Response({
-                    'code': 204,
-                    'msg': 'CompileError',
-                    'data': {
-                        'result': cached_result["result"],
-                        'src': cached_result["code"],
-                    },
-                })
-            if cached_result["status"] == "Accepted":
-                return Response({
-                    'code': 200,
-                    'msg': 'Accepted',
-                    'data': {'src': cached_result["code"]},
-                })
+            status_code, msg, result_payload = self._format_result(
+                cached_status,
+                cached_result.get("code"),
+                cached_result.get("result"),
+            )
             return Response({
-                'code': 201,
-                'msg': 'await',
-                'data': cached_result,
+                'code': status_code,
+                'msg': msg,
+                'data': result_payload,
             })
+
         # 缓存不存在或已过期，从数据库获取
-        submit = Submit.objects.get(id=submit_id)
-        if submit.status == "队列中" or submit.status == "队列中":
+        submit = Submit.objects.filter(id=submit_id).first()
+        if submit is None:
+            return Response({
+                'code': 404,
+                'msg': '提交记录不存在',
+                'data': None,
+            }, status=status.HTTP_404_NOT_FOUND)
+        if submit.status in ("队列中", "处理中"):
             return Response({
                 'code': 201,
                 'msg': 'await',
                 'data': None,
             })
-        elif submit.status == "Wrong Answer":
-            return Response({
-                'code': 202,
-                'msg': 'Wrong Answer',
-                'data': {'src': submit.code},
-            })
-        elif submit.status == "Time Limit Exceeded":
-            return Response({
-                'code': 203,
-                'msg': 'Time Limit Exceeded',
-                'data': {'src': submit.code},
-            })
-        elif submit.status == "CompileError":
-            return Response({
-                'code': 204,
-                'msg': 'CompileError',
-                'data': {
-                    'result': submit.result,
-                    'src': submit.code,
-                },
-            })
-        if submit.status == "Accepted":
-            return Response({
-                'code': 200,
-                'msg': 'Accepted',
-                'data': {'src': submit.code},
-            })
+        status_code, msg, result_payload = self._format_result(
+            submit.status,
+            submit.code,
+            submit.result,
+        )
         return Response({
-            'code': 201,
-            'msg': 'await',
-            'data': None,
+            'code': status_code,
+            'msg': msg,
+            'data': result_payload,
         })
 
 

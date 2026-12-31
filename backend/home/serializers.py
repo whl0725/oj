@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import Announcement
+from competition.models import Competition
 from blog.models import Blog
 from user.serializers import UserProfileSerializer
 
@@ -23,3 +24,9 @@ class AnnouncementSerializer(serializers.ModelSerializer):
     class Meta:
         model = Announcement
         fields = ['content']
+
+
+class PromotedCompetitionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Competition
+        fields = ['id', 'title', 'start_time', 'end_time', 'rule_type']
