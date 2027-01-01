@@ -1,0 +1,15 @@
+{
+  "n_users": 260,
+  "n_problems": 1500,
+  "n_tags": 12,
+  "vec_dim": 512,
+  "emb_dim": 64,
+  "user_vec_shape": [
+    260,
+    64
+  ],
+  "problem_vec_shape": [
+    1500,
+    64
+  ]
+}

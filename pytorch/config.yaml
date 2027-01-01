@@ -1,0 +1,53 @@
+project:
+  seed: 42
+  root: .
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  samples_dir: data/samples
+  hf_code_contests: deepmind/code_contests
+  cf_api: https://codeforces.com/api
+  fetch_users: 1000
+  request_interval: 2.0
+  rating_min: 1000
+  rating_max: 2200
+  min_description_len: 50
+  min_private_tests: 2
+
+features:
+  vec_dim: 512
+  use_sentence_transformer: false
+  sentence_model: BAAI/bge-small-zh-v1.5
+
+model:
+  emb_dim: 64
+  batch_size: 256
+  lr: 0.001
+  weight_decay: 0.00001
+  dropout: 0.2
+  epochs: 20
+  neg_per_pos: 3
+  recall_top_k: 200
+  checkpoint: models/checkpoints/two_tower.pt
+  user_vec: models/checkpoints/user_vec.npy
+  problem_vec: models/checkpoints/problem_vec.npy
+  metrics: models/checkpoints/metrics.json
+
+service:
+  host: 0.0.0.0
+  port: 8001
+  default_size: 10
+  max_size: 50
+  cursor_ver: 1
+  seen_ttl_seconds: 604800
+  result_ttl_seconds: 1800
+  redis_url: ""
+  tag_quota_ratio: 0.3
+  mmr_lambda: 0.7
+  explore_ratio: 0.15
+
+mock:
+  problems: 1500
+  users: 260
+  submissions_per_user: [20, 80]

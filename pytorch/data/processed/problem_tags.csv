@@ -1,0 +1,3068 @@
+problem_id,tag
+0,greedy
+0,dp
+0,strings
+1,graph
+2,brute force
+3,number theory
+4,sortings
+4,greedy
+4,implementation
+5,dp
+5,brute force
+6,graph
+7,sortings
+8,dp
+8,sortings
+8,graph
+9,number theory
+9,sortings
+9,data structures
+10,trees
+11,strings
+11,dp
+11,math
+12,data structures
+12,binary search
+12,strings
+13,graph
+14,greedy
+14,brute force
+15,greedy
+15,binary search
+16,implementation
+16,strings
+17,brute force
+18,sortings
+18,greedy
+19,greedy
+19,sortings
+20,number theory
+20,implementation
+21,implementation
+21,graph
+22,greedy
+22,dp
+22,graph
+23,greedy
+23,graph
+24,data structures
+25,trees
+25,number theory
+26,math
+26,binary search
+27,graph
+27,number theory
+28,brute force
+28,number theory
+29,greedy
+29,implementation
+29,math
+30,brute force
+30,graph
+30,math
+31,data structures
+31,strings
+32,brute force
+32,sortings
+32,graph
+33,binary search
+33,dp
+33,graph
+34,binary search
+35,strings
+35,greedy
+36,implementation
+37,binary search
+37,graph
+37,trees
+38,number theory
+38,trees
+39,strings
+40,graph
+41,sortings
+41,brute force
+41,strings
+42,implementation
+42,data structures
+42,brute force
+43,binary search
+43,graph
+44,sortings
+45,greedy
+45,dp
+46,math
+47,math
+47,number theory
+47,data structures
+48,greedy
+48,data structures
+48,number theory
+49,trees
+49,sortings
+49,strings
+50,dp
+50,number theory
+50,greedy
+51,sortings
+51,strings
+51,binary search
+52,strings
+53,math
+53,trees
+54,brute force
+55,strings
+55,sortings
+55,math
+56,greedy
+56,number theory
+56,strings
+57,sortings
+57,implementation
+57,graph
+58,binary search
+59,sortings
+60,dp
+60,implementation
+60,binary search
+61,dp
+61,greedy
+62,strings
+62,graph
+63,graph
+64,greedy
+64,brute force
+64,trees
+65,sortings
+66,math
+67,trees
+67,sortings
+67,math
+68,sortings
+68,implementation
+69,graph
+69,sortings
+70,brute force
+70,graph
+70,strings
+71,number theory
+71,brute force
+72,trees
+72,sortings
+73,greedy
+73,graph
+74,greedy
+75,dp
+75,implementation
+76,graph
+76,implementation
+76,brute force
+77,greedy
+78,number theory
+78,dp
+78,graph
+79,dp
+80,greedy
+80,sortings
+81,strings
+82,trees
+82,graph
+82,sortings
+83,brute force
+84,implementation
+84,trees
+84,graph
+85,data structures
+85,graph
+86,greedy
+87,data structures
+87,binary search
+87,brute force
+88,trees
+88,dp
+89,number theory
+89,brute force
+89,greedy
+90,data structures
+91,binary search
+91,greedy
+91,graph
+92,graph
+93,trees
+93,math
+93,data structures
+94,strings
+95,graph
+95,greedy
+96,sortings
+96,greedy
+97,number theory
+98,dp
+98,greedy
+98,graph
+99,data structures
+100,trees
+100,graph
+101,dp
+101,math
+102,dp
+102,data structures
+103,trees
+103,strings
+104,brute force
+104,sortings
+105,brute force
+105,trees
+105,math
+106,strings
+107,dp
+108,brute force
+108,sortings
+108,dp
+109,binary search
+109,dp
+109,number theory
+110,trees
+110,sortings
+110,number theory
+111,dp
+112,greedy
+112,math
+112,brute force
+113,greedy
+113,number theory
+113,graph
+114,greedy
+114,implementation
+115,implementation
+116,dp
+116,implementation
+116,greedy
+117,number theory
+117,implementation
+118,sortings
+118,binary search
+118,strings
+119,number theory
+120,binary search
+120,graph
+120,strings
+121,math
+121,number theory
+122,strings
+122,trees
+122,binary search
+123,dp
+124,implementation
+124,brute force
+125,greedy
+126,graph
+126,sortings
+126,strings
+127,binary search
+128,graph
+129,strings
+129,math
+130,sortings
+130,strings
+131,number theory
+131,sortings
+131,dp
+132,sortings
+132,strings
+132,greedy
+133,strings
+134,greedy
+135,sortings
+135,math
+135,strings
+136,implementation
+136,graph
+137,binary search
+137,graph
+137,strings
+138,trees
+138,strings
+138,dp
+139,number theory
+140,strings
+140,dp
+141,binary search
+142,number theory
+143,math
+143,trees
+144,brute force
+144,data structures
+144,sortings
+145,greedy
+146,brute force
+147,sortings
+148,binary search
+149,sortings
+149,math
+149,data structures
+150,dp
+151,binary search
+151,dp
+152,graph
+152,number theory
+153,number theory
+154,binary search
+155,data structures
+155,implementation
+155,math
+156,math
+157,data structures
+158,math
+159,binary search
+159,data structures
+159,graph
+160,math
+160,greedy
+161,dp
+161,trees
+162,graph
+163,binary search
+163,strings
+164,graph
+165,number theory
+166,data structures
+167,strings
+167,greedy
+168,binary search
+168,number theory
+169,data structures
+169,number theory
+169,sortings
+170,dp
+170,greedy
+171,math
+171,implementation
+172,dp
+172,greedy
+173,data structures
+173,binary search
+173,number theory
+174,implementation
+174,sortings
+175,data structures
+176,graph
+176,strings
+176,dp
+177,data structures
+177,dp
+177,sortings
+178,number theory
+178,brute force
+178,graph
+179,data structures
+179,greedy
+180,binary search
+180,implementation
+180,brute force
+181,greedy
+181,strings
+181,sortings
+182,number theory
+182,data structures
+183,data structures
+183,strings
+184,math
+184,graph
+184,data structures
+185,data structures
+185,number theory
+185,math
+186,implementation
+186,strings
+186,data structures
+187,dp
+187,strings
+187,number theory
+188,data structures
+189,implementation
+189,number theory
+189,binary search
+190,trees
+190,brute force
+191,graph
+191,sortings
+191,trees
+192,math
+192,number theory
+192,greedy
+193,sortings
+193,number theory
+194,implementation
+194,binary search
+194,greedy
+195,number theory
+196,graph
+196,brute force
+197,dp
+198,graph
+199,implementation
+199,greedy
+200,data structures
+200,number theory
+201,graph
+201,data structures
+201,trees
+202,graph
+202,math
+203,brute force
+203,dp
+203,greedy
+204,graph
+204,math
+205,sortings
+205,trees
+205,dp
+206,graph
+206,greedy
+206,trees
+207,trees
+208,sortings
+208,brute force
+208,implementation
+209,trees
+209,implementation
+210,sortings
+210,data structures
+210,brute force
+211,math
+211,trees
+212,strings
+212,graph
+213,strings
+213,sortings
+213,trees
+214,graph
+214,strings
+214,trees
+215,brute force
+216,graph
+216,strings
+217,binary search
+217,sortings
+218,math
+219,graph
+220,brute force
+220,math
+221,graph
+221,greedy
+221,data structures
+222,binary search
+222,sortings
+223,data structures
+223,dp
+224,data structures
+225,implementation
+225,dp
+226,data structures
+226,trees
+226,dp
+227,strings
+227,data structures
+228,sortings
+228,brute force
+229,graph
+229,trees
+229,brute force
+230,data structures
+230,trees
+231,data structures
+232,number theory
+232,brute force
+233,brute force
+233,math
+234,math
+234,implementation
+235,dp
+235,data structures
+235,implementation
+236,number theory
+236,dp
+236,greedy
+237,data structures
+237,math
+237,trees
+238,dp
+239,data structures
+239,binary search
+240,trees
+241,binary search
+241,data structures
+242,data structures
+242,strings
+243,trees
+244,brute force
+245,dp
+245,binary search
+245,graph
+246,greedy
+246,number theory
+246,dp
+247,graph
+248,dp
+249,math
+249,graph
+249,brute force
+250,number theory
+250,greedy
+251,graph
+251,trees
+251,strings
+252,math
+252,implementation
+253,brute force
+253,greedy
+253,math
+254,greedy
+254,implementation
+255,strings
+256,number theory
+256,data structures
+256,brute force
+257,graph
+257,greedy
+257,implementation
+258,number theory
+258,graph
+258,greedy
+259,strings
+259,number theory
+259,implementation
+260,implementation
+261,binary search
+262,data structures
+262,number theory
+262,binary search
+263,sortings
+264,binary search
+264,dp
+264,data structures
+265,greedy
+265,data structures
+266,number theory
+266,trees
+267,math
+267,data structures
+267,brute force
+268,sortings
+268,number theory
+268,strings
+269,sortings
+269,trees
+269,number theory
+270,brute force
+270,implementation
+271,binary search
+271,graph
+272,strings
+273,graph
+273,trees
+274,implementation
+274,number theory
+274,data structures
+275,dp
+275,trees
+276,math
+276,trees
+277,binary search
+278,binary search
+278,strings
+279,brute force
+279,strings
+279,sortings
+280,sortings
+281,greedy
+282,brute force
+283,trees
+283,sortings
+284,brute force
+285,number theory
+285,trees
+286,dp
+286,greedy
+287,graph
+287,data structures
+288,graph
+288,strings
+288,implementation
+289,trees
+289,sortings
+290,binary search
+290,data structures
+290,sortings
+291,binary search
+291,trees
+292,strings
+292,brute force
+293,greedy
+294,graph
+294,binary search
+294,greedy
+295,sortings
+295,math
+295,graph
+296,brute force
+297,strings
+297,implementation
+298,implementation
+298,strings
+298,greedy
+299,strings
+300,binary search
+301,strings
+302,brute force
+303,math
+303,strings
+303,dp
+304,sortings
+305,brute force
+305,math
+306,trees
+306,greedy
+306,dp
+307,strings
+307,trees
+307,number theory
+308,binary search
+308,math
+309,strings
+310,greedy
+310,brute force
+311,trees
+311,greedy
+312,number theory
+312,brute force
+312,dp
+313,math
+314,strings
+314,greedy
+314,graph
+315,sortings
+316,implementation
+316,brute force
+317,graph
+317,sortings
+317,data structures
+318,trees
+318,strings
+319,data structures
+319,strings
+319,implementation
+320,dp
+320,implementation
+320,greedy
+321,number theory
+322,strings
+323,greedy
+323,math
+323,graph
+324,sortings
+325,math
+326,data structures
+327,brute force
+327,implementation
+328,strings
+328,dp
+329,strings
+330,strings
+330,trees
+330,greedy
+331,graph
+331,strings
+331,implementation
+332,graph
+332,data structures
+332,greedy
+333,graph
+333,number theory
+333,math
+334,math
+334,greedy
+335,math
+336,implementation
+336,brute force
+337,trees
+337,greedy
+338,brute force
+338,strings
+339,data structures
+339,strings
+339,sortings
+340,trees
+340,brute force
+340,greedy
+341,dp
+341,data structures
+341,binary search
+342,strings
+342,dp
+342,greedy
+343,number theory
+344,implementation
+344,dp
+344,strings
+345,dp
+345,math
+345,trees
+346,number theory
+346,trees
+346,strings
+347,implementation
+348,number theory
+348,trees
+349,trees
+350,data structures
+350,binary search
+351,number theory
+351,greedy
+352,binary search
+353,brute force
+353,trees
+354,number theory
+354,data structures
+355,dp
+355,trees
+355,greedy
+356,strings
+356,binary search
+357,data structures
+358,dp
+358,number theory
+358,sortings
+359,data structures
+359,dp
+360,sortings
+361,implementation
+361,trees
+362,trees
+362,dp
+362,graph
+363,sortings
+363,math
+364,trees
+364,brute force
+365,dp
+366,implementation
+366,graph
+366,math
+367,sortings
+367,dp
+368,data structures
+368,greedy
+368,graph
+369,trees
+370,number theory
+371,trees
+372,strings
+372,sortings
+372,brute force
+373,trees
+373,brute force
+374,trees
+375,math
+375,data structures
+375,graph
+376,sortings
+376,math
+376,greedy
+377,data structures
+377,binary search
+378,strings
+378,dp
+378,brute force
+379,strings
+379,implementation
+379,number theory
+380,trees
+380,math
+380,brute force
+381,trees
+381,binary search
+381,number theory
+382,sortings
+382,data structures
+382,trees
+383,graph
+383,brute force
+384,data structures
+384,graph
+384,brute force
+385,binary search
+386,trees
+386,data structures
+386,number theory
+387,number theory
+387,math
+387,trees
+388,math
+389,implementation
+389,binary search
+389,greedy
+390,greedy
+390,sortings
+391,dp
+391,math
+392,number theory
+392,math
+393,trees
+394,binary search
+394,implementation
+395,data structures
+395,number theory
+395,greedy
+396,number theory
+396,sortings
+397,binary search
+397,number theory
+398,trees
+398,sortings
+398,dp
+399,greedy
+399,graph
+399,strings
+400,brute force
+401,data structures
+402,number theory
+403,greedy
+403,trees
+403,math
+404,strings
+404,dp
+404,number theory
+405,dp
+405,strings
+406,binary search
+406,data structures
+407,graph
+408,data structures
+408,implementation
+408,math
+409,math
+410,implementation
+411,implementation
+411,number theory
+412,trees
+413,math
+413,graph
+413,trees
+414,strings
+414,trees
+414,brute force
+415,dp
+415,trees
+415,strings
+416,sortings
+416,math
+416,greedy
+417,binary search
+417,implementation
+418,number theory
+418,data structures
+419,strings
+419,trees
+419,brute force
+420,data structures
+421,greedy
+421,graph
+422,implementation
+422,binary search
+423,strings
+423,brute force
+423,dp
+424,data structures
+424,strings
+424,dp
+425,number theory
+425,dp
+425,implementation
+426,trees
+426,strings
+426,graph
+427,binary search
+427,graph
+427,number theory
+428,strings
+428,number theory
+428,math
+429,greedy
+429,number theory
+429,dp
+430,trees
+430,dp
+431,binary search
+431,math
+431,greedy
+432,binary search
+432,data structures
+433,graph
+434,sortings
+435,sortings
+435,brute force
+436,math
+436,strings
+437,strings
+437,binary search
+438,trees
+439,math
+440,number theory
+441,number theory
+441,data structures
+441,sortings
+442,greedy
+442,data structures
+443,strings
+444,greedy
+444,trees
+444,binary search
+445,brute force
+445,number theory
+445,strings
+446,data structures
+446,number theory
+446,binary search
+447,number theory
+448,trees
+449,implementation
+450,binary search
+450,implementation
+450,graph
+451,greedy
+451,number theory
+451,trees
+452,strings
+452,number theory
+452,data structures
+453,math
+454,dp
+455,trees
+455,greedy
+456,graph
+457,math
+457,data structures
+457,trees
+458,number theory
+458,sortings
+459,implementation
+459,math
+460,number theory
+460,greedy
+461,implementation
+461,data structures
+462,dp
+462,binary search
+463,trees
+464,graph
+464,binary search
+465,number theory
+466,sortings
+466,number theory
+467,dp
+467,data structures
+468,graph
+468,greedy
+469,greedy
+469,number theory
+470,number theory
+471,implementation
+471,dp
+471,number theory
+472,graph
+472,math
+473,graph
+473,greedy
+473,sortings
+474,implementation
+475,graph
+476,math
+476,implementation
+477,strings
+478,math
+479,strings
+479,math
+479,greedy
+480,dp
+480,math
+480,brute force
+481,graph
+481,implementation
+482,dp
+482,math
+483,dp
+483,math
+484,data structures
+484,sortings
+484,greedy
+485,greedy
+485,trees
+485,number theory
+486,sortings
+486,implementation
+487,trees
+488,graph
+488,implementation
+488,dp
+489,number theory
+489,sortings
+489,strings
+490,number theory
+490,dp
+491,trees
+492,data structures
+492,number theory
+493,trees
+494,trees
+494,greedy
+494,number theory
+495,implementation
+495,math
+496,math
+497,implementation
+497,number theory
+498,sortings
+498,binary search
+498,data structures
+499,sortings
+499,strings
+499,trees
+500,implementation
+500,data structures
+500,greedy
+501,greedy
+501,number theory
+501,sortings
+502,graph
+502,data structures
+502,trees
+503,data structures
+504,trees
+504,data structures
+505,brute force
+505,greedy
+506,data structures
+506,binary search
+507,strings
+507,binary search
+507,math
+508,trees
+508,greedy
+508,number theory
+509,greedy
+510,greedy
+510,binary search
+511,sortings
+512,implementation
+513,sortings
+513,binary search
+513,greedy
+514,binary search
+514,number theory
+515,brute force
+515,dp
+516,implementation
+516,strings
+517,greedy
+517,implementation
+518,graph
+518,math
+518,trees
+519,greedy
+520,sortings
+520,binary search
+521,strings
+522,graph
+522,data structures
+522,sortings
+523,implementation
+523,number theory
+523,sortings
+524,implementation
+525,brute force
+525,strings
+525,dp
+526,strings
+527,strings
+527,binary search
+527,number theory
+528,math
+529,implementation
+530,data structures
+530,greedy
+530,math
+531,number theory
+531,dp
+531,greedy
+532,sortings
+532,graph
+532,data structures
+533,trees
+533,binary search
+534,binary search
+535,brute force
+535,binary search
+536,implementation
+536,greedy
+536,dp
+537,math
+538,dp
+538,number theory
+538,greedy
+539,trees
+539,number theory
+540,trees
+540,implementation
+541,data structures
+541,strings
+542,sortings
+543,binary search
+544,greedy
+544,strings
+545,number theory
+545,implementation
+545,trees
+546,number theory
+546,strings
+546,dp
+547,data structures
+548,dp
+548,brute force
+548,graph
+549,graph
+549,math
+550,strings
+550,binary search
+551,dp
+552,brute force
+552,data structures
+553,math
+554,sortings
+554,graph
+555,sortings
+555,number theory
+555,binary search
+556,data structures
+557,dp
+557,data structures
+557,brute force
+558,greedy
+558,binary search
+559,data structures
+559,implementation
+559,brute force
+560,number theory
+560,data structures
+560,strings
+561,data structures
+562,binary search
+563,implementation
+564,brute force
+564,binary search
+565,data structures
+566,graph
+567,implementation
+567,data structures
+568,greedy
+568,data structures
+568,strings
+569,binary search
+569,graph
+569,brute force
+570,greedy
+571,number theory
+571,greedy
+571,sortings
+572,graph
+572,binary search
+572,number theory
+573,number theory
+573,math
+573,graph
+574,math
+575,graph
+575,math
+576,math
+576,number theory
+576,greedy
+577,number theory
+578,trees
+578,implementation
+579,trees
+579,number theory
+579,implementation
+580,number theory
+580,implementation
+580,binary search
+581,binary search
+581,math
+581,trees
+582,trees
+583,number theory
+583,strings
+584,implementation
+584,dp
+585,sortings
+585,greedy
+586,trees
+586,brute force
+587,dp
+588,strings
+588,greedy
+589,greedy
+589,implementation
+589,number theory
+590,data structures
+590,trees
+590,implementation
+591,brute force
+591,dp
+591,trees
+592,number theory
+592,graph
+592,binary search
+593,trees
+593,sortings
+593,math
+594,trees
+595,binary search
+596,greedy
+596,sortings
+596,math
+597,graph
+598,trees
+598,brute force
+598,sortings
+599,implementation
+599,math
+599,binary search
+600,strings
+600,data structures
+601,binary search
+601,number theory
+602,dp
+602,number theory
+602,binary search
+603,binary search
+604,sortings
+605,data structures
+605,strings
+605,number theory
+606,number theory
+606,implementation
+606,math
+607,greedy
+607,implementation
+608,math
+608,binary search
+608,strings
+609,brute force
+609,number theory
+609,data structures
+610,implementation
+611,greedy
+611,strings
+611,sortings
+612,number theory
+612,binary search
+613,number theory
+614,brute force
+614,number theory
+614,sortings
+615,number theory
+616,data structures
+616,sortings
+616,binary search
+617,binary search
+618,math
+618,graph
+619,trees
+619,graph
+620,math
+621,greedy
+622,greedy
+622,sortings
+623,brute force
+623,sortings
+623,dp
+624,binary search
+624,implementation
+624,math
+625,data structures
+625,math
+625,number theory
+626,brute force
+627,math
+627,trees
+627,dp
+628,binary search
+628,number theory
+629,graph
+629,trees
+629,implementation
+630,brute force
+630,trees
+631,sortings
+632,strings
+633,graph
+633,binary search
+634,implementation
+634,trees
+634,number theory
+635,data structures
+635,sortings
+636,data structures
+636,math
+636,graph
+637,math
+637,strings
+637,dp
+638,trees
+638,binary search
+638,sortings
+639,brute force
+640,greedy
+640,strings
+640,brute force
+641,strings
+642,sortings
+642,math
+643,greedy
+643,graph
+644,binary search
+644,dp
+645,dp
+645,data structures
+646,binary search
+646,graph
+646,data structures
+647,binary search
+648,dp
+649,greedy
+649,number theory
+650,math
+650,brute force
+651,strings
+652,brute force
+652,math
+653,trees
+653,brute force
+653,implementation
+654,greedy
+655,strings
+656,math
+657,brute force
+657,implementation
+657,sortings
+658,greedy
+658,strings
+659,strings
+660,dp
+661,data structures
+662,implementation
+662,trees
+662,greedy
+663,trees
+664,sortings
+664,dp
+664,brute force
+665,graph
+665,math
+665,strings
+666,dp
+666,implementation
+667,graph
+667,implementation
+668,math
+668,number theory
+669,greedy
+669,sortings
+669,binary search
+670,sortings
+671,sortings
+671,brute force
+671,number theory
+672,data structures
+673,dp
+673,number theory
+674,binary search
+674,strings
+675,dp
+675,binary search
+675,greedy
+676,graph
+676,number theory
+677,greedy
+677,implementation
+677,binary search
+678,dp
+679,sortings
+679,binary search
+680,math
+680,number theory
+680,trees
+681,trees
+681,number theory
+681,math
+682,greedy
+683,trees
+683,dp
+683,strings
+684,dp
+685,dp
+686,strings
+686,sortings
+687,sortings
+687,trees
+688,dp
+688,number theory
+689,strings
+690,dp
+690,number theory
+691,strings
+691,greedy
+692,data structures
+692,brute force
+693,trees
+693,data structures
+693,binary search
+694,trees
+695,trees
+695,binary search
+695,sortings
+696,greedy
+696,data structures
+697,data structures
+698,math
+698,sortings
+698,strings
+699,greedy
+699,brute force
+700,number theory
+700,strings
+701,trees
+701,implementation
+702,data structures
+702,math
+702,trees
+703,trees
+703,dp
+704,binary search
+704,implementation
+704,data structures
+705,number theory
+705,dp
+706,number theory
+707,data structures
+707,binary search
+707,sortings
+708,number theory
+708,math
+708,dp
+709,implementation
+710,trees
+710,dp
+710,math
+711,graph
+712,binary search
+712,brute force
+712,data structures
+713,dp
+713,implementation
+713,math
+714,trees
+714,binary search
+714,number theory
+715,greedy
+715,implementation
+716,sortings
+717,data structures
+717,binary search
+718,strings
+718,graph
+718,greedy
+719,brute force
+720,trees
+721,data structures
+721,sortings
+721,greedy
+722,strings
+722,trees
+723,implementation
+724,brute force
+724,trees
+725,greedy
+726,greedy
+727,math
+727,trees
+728,number theory
+729,number theory
+729,binary search
+730,greedy
+730,sortings
+730,number theory
+731,strings
+731,math
+732,brute force
+732,number theory
+732,math
+733,sortings
+733,graph
+734,graph
+735,graph
+736,dp
+736,binary search
+737,implementation
+737,binary search
+737,trees
+738,math
+738,implementation
+738,greedy
+739,strings
+740,brute force
+740,trees
+741,data structures
+741,brute force
+741,implementation
+742,math
+743,number theory
+743,greedy
+744,trees
+744,number theory
+745,binary search
+745,math
+745,sortings
+746,implementation
+746,math
+746,number theory
+747,sortings
+747,dp
+748,sortings
+749,strings
+750,math
+751,brute force
+751,graph
+752,sortings
+752,strings
+753,strings
+754,number theory
+755,strings
+755,math
+755,brute force
+756,sortings
+756,greedy
+756,brute force
+757,math
+757,implementation
+757,number theory
+758,math
+759,implementation
+759,brute force
+759,binary search
+760,dp
+760,brute force
+760,greedy
+761,number theory
+762,strings
+762,number theory
+762,graph
+763,data structures
+763,implementation
+763,dp
+764,number theory
+764,sortings
+765,number theory
+765,strings
+766,graph
+766,number theory
+767,strings
+767,trees
+768,brute force
+769,math
+770,data structures
+770,trees
+771,graph
+771,binary search
+772,math
+772,binary search
+772,number theory
+773,binary search
+773,data structures
+773,math
+774,sortings
+774,brute force
+775,binary search
+776,trees
+777,strings
+778,graph
+778,math
+779,dp
+780,data structures
+780,implementation
+781,graph
+781,math
+782,implementation
+782,binary search
+783,math
+784,sortings
+784,trees
+785,strings
+785,trees
+786,greedy
+787,sortings
+787,trees
+788,graph
+789,binary search
+789,dp
+789,number theory
+790,trees
+790,implementation
+791,number theory
+791,trees
+791,strings
+792,dp
+792,greedy
+792,data structures
+793,strings
+794,binary search
+794,data structures
+794,brute force
+795,data structures
+796,implementation
+797,graph
+797,binary search
+797,sortings
+798,greedy
+798,data structures
+799,trees
+799,sortings
+799,strings
+800,number theory
+800,implementation
+800,greedy
+801,greedy
+802,binary search
+802,brute force
+803,binary search
+803,math
+803,graph
+804,sortings
+804,data structures
+804,brute force
+805,dp
+806,math
+807,binary search
+807,trees
+807,sortings
+808,math
+808,implementation
+809,math
+809,binary search
+809,implementation
+810,math
+810,data structures
+811,brute force
+811,strings
+811,implementation
+812,sortings
+812,brute force
+813,trees
+813,implementation
+813,strings
+814,dp
+814,binary search
+815,number theory
+815,greedy
+816,implementation
+816,strings
+817,brute force
+817,number theory
+817,dp
+818,trees
+818,strings
+818,implementation
+819,graph
+819,dp
+819,implementation
+820,math
+820,sortings
+821,brute force
+821,implementation
+821,data structures
+822,number theory
+823,dp
+824,brute force
+824,greedy
+824,graph
+825,trees
+826,data structures
+826,math
+827,brute force
+827,graph
+828,sortings
+828,implementation
+829,brute force
+829,dp
+830,math
+830,sortings
+830,graph
+831,binary search
+831,number theory
+831,trees
+832,data structures
+832,binary search
+832,math
+833,sortings
+833,binary search
+834,binary search
+834,number theory
+834,strings
+835,trees
+835,graph
+835,number theory
+836,sortings
+836,strings
+837,strings
+838,brute force
+838,graph
+839,brute force
+839,trees
+839,binary search
+840,binary search
+840,sortings
+841,strings
+841,brute force
+841,greedy
+842,number theory
+842,sortings
+842,data structures
+843,binary search
+843,math
+844,dp
+844,strings
+845,greedy
+845,binary search
+845,trees
+846,strings
+846,trees
+846,graph
+847,sortings
+848,sortings
+848,strings
+849,greedy
+850,brute force
+850,implementation
+850,graph
+851,dp
+852,sortings
+852,graph
+852,number theory
+853,greedy
+854,binary search
+854,trees
+855,number theory
+856,dp
+857,math
+857,data structures
+857,trees
+858,number theory
+858,graph
+859,binary search
+859,strings
+860,dp
+860,greedy
+860,implementation
+861,sortings
+862,brute force
+862,dp
+862,math
+863,math
+863,dp
+864,trees
+864,math
+865,strings
+865,dp
+865,number theory
+866,implementation
+866,brute force
+867,binary search
+868,trees
+868,number theory
+869,sortings
+869,trees
+869,math
+870,trees
+870,strings
+870,graph
+871,binary search
+872,brute force
+873,number theory
+873,strings
+874,math
+874,dp
+874,binary search
+875,implementation
+875,number theory
+876,math
+877,number theory
+877,data structures
+877,brute force
+878,binary search
+878,greedy
+878,data structures
+879,greedy
+879,math
+879,number theory
+880,binary search
+880,graph
+881,strings
+882,graph
+882,trees
+883,binary search
+883,strings
+884,brute force
+884,implementation
+884,dp
+885,number theory
+885,binary search
+886,graph
+886,dp
+886,greedy
+887,strings
+887,math
+888,number theory
+888,sortings
+889,strings
+889,greedy
+889,brute force
+890,implementation
+890,graph
+891,math
+892,math
+892,trees
+893,implementation
+893,binary search
+893,data structures
+894,sortings
+894,trees
+894,brute force
+895,graph
+895,brute force
+895,implementation
+896,sortings
+897,sortings
+897,binary search
+898,implementation
+899,dp
+900,sortings
+900,graph
+900,implementation
+901,math
+901,brute force
+901,binary search
+902,trees
+902,greedy
+902,graph
+903,implementation
+903,trees
+903,greedy
+904,trees
+904,dp
+904,brute force
+905,sortings
+906,trees
+906,implementation
+907,sortings
+908,number theory
+908,strings
+909,dp
+909,data structures
+909,strings
+910,brute force
+911,implementation
+912,dp
+913,binary search
+913,greedy
+914,dp
+914,greedy
+914,trees
+915,strings
+916,math
+916,brute force
+917,brute force
+917,number theory
+917,data structures
+918,data structures
+918,trees
+919,data structures
+919,greedy
+920,number theory
+920,sortings
+920,math
+921,binary search
+921,greedy
+921,math
+922,data structures
+922,sortings
+922,math
+923,graph
+923,dp
+923,number theory
+924,trees
+924,number theory
+925,sortings
+925,data structures
+925,brute force
+926,graph
+926,brute force
+927,binary search
+927,math
+928,graph
+928,greedy
+929,number theory
+930,implementation
+930,dp
+931,graph
+932,greedy
+933,dp
+933,trees
+933,implementation
+934,brute force
+934,dp
+934,graph
+935,dp
+935,data structures
+935,trees
+936,sortings
+937,dp
+938,sortings
+939,graph
+939,implementation
+940,implementation
+940,brute force
+941,binary search
+941,graph
+941,strings
+942,number theory
+943,graph
+943,data structures
+943,strings
+944,dp
+944,sortings
+945,brute force
+945,math
+945,data structures
+946,trees
+946,dp
+946,binary search
+947,number theory
+947,data structures
+947,sortings
+948,brute force
+948,data structures
+949,math
+949,strings
+950,math
+950,sortings
+951,graph
+951,brute force
+952,brute force
+952,math
+953,dp
+953,sortings
+954,data structures
+954,sortings
+955,math
+955,data structures
+955,graph
+956,graph
+956,binary search
+957,greedy
+957,trees
+957,binary search
+958,sortings
+959,graph
+959,dp
+959,strings
+960,number theory
+960,implementation
+961,dp
+961,greedy
+961,graph
+962,brute force
+962,number theory
+962,sortings
+963,trees
+964,binary search
+965,dp
+965,graph
+966,brute force
+967,brute force
+968,graph
+968,implementation
+969,graph
+969,data structures
+969,brute force
+970,binary search
+970,strings
+970,data structures
+971,sortings
+971,number theory
+972,strings
+972,brute force
+973,sortings
+973,trees
+974,greedy
+974,trees
+975,graph
+975,binary search
+976,data structures
+976,dp
+977,graph
+977,math
+977,dp
+978,sortings
+978,implementation
+979,brute force
+979,data structures
+979,strings
+980,graph
+981,graph
+981,data structures
+982,graph
+982,trees
+982,sortings
+983,number theory
+983,binary search
+983,strings
+984,brute force
+984,number theory
+985,trees
+985,brute force
+985,math
+986,binary search
+986,math
+986,number theory
+987,sortings
+987,trees
+987,math
+988,number theory
+988,dp
+988,sortings
+989,greedy
+990,dp
+990,brute force
+990,data structures
+991,number theory
+992,greedy
+993,math
+993,dp
+993,graph
+994,trees
+994,binary search
+994,dp
+995,number theory
+995,brute force
+995,implementation
+996,number theory
+996,trees
+997,dp
+998,sortings
+998,data structures
+998,dp
+999,sortings
+1000,strings
+1000,sortings
+1000,brute force
+1001,sortings
+1002,number theory
+1002,data structures
+1002,math
+1003,greedy
+1004,math
+1004,graph
+1004,number theory
+1005,sortings
+1005,strings
+1005,binary search
+1006,data structures
+1006,greedy
+1007,data structures
+1007,trees
+1008,graph
+1008,brute force
+1008,strings
+1009,greedy
+1009,number theory
+1009,dp
+1010,data structures
+1011,data structures
+1011,sortings
+1012,dp
+1012,number theory
+1013,brute force
+1014,greedy
+1015,data structures
+1015,number theory
+1016,implementation
+1016,greedy
+1017,dp
+1017,graph
+1017,number theory
+1018,implementation
+1018,trees
+1018,strings
+1019,greedy
+1020,strings
+1020,sortings
+1020,implementation
+1021,dp
+1021,math
+1021,binary search
+1022,graph
+1023,math
+1023,data structures
+1023,greedy
+1024,math
+1024,implementation
+1025,implementation
+1026,number theory
+1026,sortings
+1027,data structures
+1027,math
+1028,brute force
+1028,greedy
+1028,sortings
+1029,binary search
+1029,dp
+1029,greedy
+1030,graph
+1030,greedy
+1031,implementation
+1031,brute force
+1032,data structures
+1032,binary search
+1032,dp
+1033,strings
+1033,trees
+1033,number theory
+1034,binary search
+1035,data structures
+1035,brute force
+1035,math
+1036,implementation
+1036,number theory
+1036,data structures
+1037,implementation
+1038,graph
+1038,greedy
+1039,strings
+1040,data structures
+1041,number theory
+1041,math
+1041,data structures
+1042,binary search
+1042,greedy
+1043,dp
+1044,trees
+1044,binary search
+1045,greedy
+1045,math
+1046,math
+1047,trees
+1047,sortings
+1048,sortings
+1048,data structures
+1048,greedy
+1049,greedy
+1050,sortings
+1050,greedy
+1051,implementation
+1051,binary search
+1051,data structures
+1052,strings
+1053,data structures
+1053,greedy
+1054,sortings
+1054,graph
+1054,implementation
+1055,math
+1055,number theory
+1055,data structures
+1056,math
+1057,strings
+1057,brute force
+1058,math
+1058,greedy
+1059,data structures
+1060,data structures
+1060,strings
+1061,greedy
+1061,binary search
+1062,graph
+1062,number theory
+1063,implementation
+1063,brute force
+1064,trees
+1065,math
+1066,dp
+1066,data structures
+1067,implementation
+1067,data structures
+1068,trees
+1068,binary search
+1069,number theory
+1069,implementation
+1070,strings
+1071,implementation
+1071,graph
+1072,binary search
+1072,math
+1073,binary search
+1073,strings
+1074,brute force
+1074,number theory
+1074,trees
+1075,graph
+1075,binary search
+1075,data structures
+1076,data structures
+1076,binary search
+1077,implementation
+1078,implementation
+1079,math
+1079,number theory
+1079,sortings
+1080,brute force
+1081,brute force
+1081,graph
+1082,strings
+1082,greedy
+1083,number theory
+1083,trees
+1084,number theory
+1085,graph
+1085,strings
+1086,math
+1086,data structures
+1086,number theory
+1087,trees
+1088,trees
+1088,implementation
+1088,data structures
+1089,sortings
+1089,data structures
+1089,brute force
+1090,binary search
+1091,sortings
+1091,implementation
+1091,greedy
+1092,graph
+1093,number theory
+1093,binary search
+1093,math
+1094,implementation
+1094,dp
+1094,brute force
+1095,number theory
+1095,brute force
+1095,data structures
+1096,data structures
+1096,greedy
+1097,greedy
+1098,graph
+1098,sortings
+1099,sortings
+1099,brute force
+1099,implementation
+1100,implementation
+1100,graph
+1100,trees
+1101,data structures
+1101,trees
+1102,implementation
+1102,sortings
+1102,math
+1103,dp
+1103,trees
+1104,strings
+1105,greedy
+1105,brute force
+1106,math
+1106,binary search
+1106,strings
+1107,trees
+1107,graph
+1108,trees
+1108,binary search
+1108,brute force
+1109,trees
+1110,brute force
+1110,trees
+1110,binary search
+1111,strings
+1112,brute force
+1113,dp
+1114,number theory
+1114,greedy
+1115,math
+1115,graph
+1115,sortings
+1116,sortings
+1117,binary search
+1118,data structures
+1118,trees
+1118,graph
+1119,number theory
+1119,math
+1120,number theory
+1121,data structures
+1121,brute force
+1121,dp
+1122,implementation
+1122,graph
+1122,trees
+1123,data structures
+1123,brute force
+1123,dp
+1124,graph
+1124,brute force
+1124,strings
+1125,greedy
+1125,implementation
+1125,brute force
+1126,math
+1126,binary search
+1126,number theory
+1127,trees
+1128,strings
+1129,trees
+1129,sortings
+1129,binary search
+1130,data structures
+1130,implementation
+1130,brute force
+1131,greedy
+1131,binary search
+1131,number theory
+1132,implementation
+1132,math
+1133,brute force
+1133,strings
+1133,implementation
+1134,greedy
+1134,number theory
+1134,math
+1135,greedy
+1135,graph
+1136,greedy
+1136,math
+1137,brute force
+1137,math
+1138,data structures
+1138,brute force
+1138,implementation
+1139,implementation
+1140,data structures
+1140,math
+1141,number theory
+1141,sortings
+1142,number theory
+1142,math
+1142,sortings
+1143,trees
+1144,math
+1144,brute force
+1145,trees
+1145,implementation
+1146,binary search
+1147,trees
+1148,graph
+1149,sortings
+1149,brute force
+1150,trees
+1150,data structures
+1150,brute force
+1151,brute force
+1151,trees
+1152,math
+1152,greedy
+1153,dp
+1153,graph
+1153,strings
+1154,strings
+1155,sortings
+1156,math
+1156,trees
+1157,brute force
+1157,trees
+1157,sortings
+1158,greedy
+1158,implementation
+1158,brute force
+1159,sortings
+1159,binary search
+1160,dp
+1160,trees
+1160,sortings
+1161,data structures
+1162,brute force
+1163,graph
+1163,strings
+1163,dp
+1164,strings
+1164,binary search
+1165,trees
+1166,graph
+1167,brute force
+1168,brute force
+1168,binary search
+1168,implementation
+1169,data structures
+1169,math
+1169,implementation
+1170,graph
+1171,dp
+1172,binary search
+1172,sortings
+1172,strings
+1173,sortings
+1173,math
+1173,binary search
+1174,strings
+1174,brute force
+1174,implementation
+1175,sortings
+1175,number theory
+1176,math
+1177,dp
+1177,strings
+1178,math
+1178,brute force
+1178,graph
+1179,brute force
+1180,graph
+1180,number theory
+1181,trees
+1181,math
+1182,number theory
+1182,strings
+1182,data structures
+1183,trees
+1183,greedy
+1184,greedy
+1184,data structures
+1184,sortings
+1185,strings
+1185,binary search
+1185,trees
+1186,binary search
+1186,implementation
+1187,brute force
+1188,brute force
+1189,number theory
+1189,brute force
+1190,binary search
+1190,greedy
+1190,sortings
+1191,graph
+1191,data structures
+1192,trees
+1193,binary search
+1193,strings
+1194,sortings
+1194,implementation
+1195,implementation
+1196,binary search
+1196,number theory
+1197,dp
+1198,number theory
+1199,dp
+1199,greedy
+1200,trees
+1201,dp
+1201,data structures
+1202,brute force
+1203,number theory
+1204,math
+1204,strings
+1205,number theory
+1206,strings
+1206,greedy
+1207,number theory
+1207,brute force
+1208,dp
+1209,number theory
+1209,strings
+1210,brute force
+1210,graph
+1210,data structures
+1211,greedy
+1211,brute force
+1211,dp
+1212,trees
+1213,math
+1214,graph
+1214,sortings
+1214,trees
+1215,dp
+1216,binary search
+1216,greedy
+1216,data structures
+1217,math
+1217,trees
+1217,greedy
+1218,data structures
+1219,brute force
+1220,greedy
+1221,binary search
+1221,strings
+1222,data structures
+1223,number theory
+1224,math
+1224,greedy
+1224,sortings
+1225,dp
+1225,implementation
+1225,math
+1226,binary search
+1226,graph
+1227,brute force
+1227,math
+1227,data structures
+1228,number theory
+1228,trees
+1228,graph
+1229,greedy
+1230,greedy
+1231,brute force
+1231,data structures
+1231,binary search
+1232,binary search
+1232,math
+1233,strings
+1234,greedy
+1234,graph
+1234,sortings
+1235,implementation
+1235,brute force
+1235,strings
+1236,dp
+1236,number theory
+1236,strings
+1237,sortings
+1238,sortings
+1238,graph
+1238,data structures
+1239,number theory
+1239,dp
+1240,trees
+1241,greedy
+1241,graph
+1242,number theory
+1242,implementation
+1243,sortings
+1244,binary search
+1245,math
+1245,data structures
+1246,data structures
+1246,binary search
+1246,sortings
+1247,math
+1247,trees
+1247,greedy
+1248,implementation
+1249,dp
+1250,graph
+1250,dp
+1251,data structures
+1252,strings
+1252,number theory
+1252,sortings
+1253,data structures
+1253,brute force
+1254,number theory
+1255,sortings
+1255,implementation
+1255,math
+1256,greedy
+1256,strings
+1257,sortings
+1258,math
+1259,binary search
+1259,data structures
+1259,implementation
+1260,number theory
+1260,brute force
+1260,greedy
+1261,brute force
+1261,data structures
+1262,graph
+1262,dp
+1262,brute force
+1263,data structures
+1264,trees
+1265,implementation
+1265,dp
+1265,strings
+1266,brute force
+1266,number theory
+1266,math
+1267,dp
+1268,math
+1268,dp
+1268,brute force
+1269,binary search
+1269,sortings
+1270,brute force
+1270,strings
+1270,math
+1271,math
+1271,strings
+1272,greedy
+1272,dp
+1272,binary search
+1273,strings
+1273,sortings
+1274,strings
+1275,implementation
+1275,number theory
+1275,greedy
+1276,trees
+1276,sortings
+1277,dp
+1277,trees
+1278,math
+1278,binary search
+1278,brute force
+1279,greedy
+1279,implementation
+1280,brute force
+1280,greedy
+1280,graph
+1281,sortings
+1281,dp
+1281,number theory
+1282,graph
+1283,trees
+1284,data structures
+1284,math
+1285,dp
+1286,brute force
+1286,number theory
+1286,data structures
+1287,binary search
+1288,data structures
+1289,binary search
+1289,strings
+1289,greedy
+1290,binary search
+1290,greedy
+1290,sortings
+1291,dp
+1291,math
+1291,graph
+1292,dp
+1292,data structures
+1292,greedy
+1293,strings
+1293,brute force
+1294,greedy
+1294,sortings
+1295,dp
+1295,binary search
+1296,strings
+1297,strings
+1297,implementation
+1297,graph
+1298,binary search
+1298,implementation
+1299,graph
+1299,sortings
+1300,math
+1301,data structures
+1302,graph
+1303,binary search
+1303,number theory
+1303,dp
+1304,dp
+1304,number theory
+1305,brute force
+1305,strings
+1306,graph
+1307,graph
+1307,data structures
+1307,trees
+1308,math
+1309,strings
+1309,greedy
+1309,dp
+1310,sortings
+1311,brute force
+1311,binary search
+1312,brute force
+1312,greedy
+1313,greedy
+1313,sortings
+1313,math
+1314,data structures
+1314,greedy
+1314,implementation
+1315,dp
+1315,data structures
+1315,math
+1316,strings
+1317,binary search
+1317,data structures
+1318,brute force
+1318,binary search
+1318,number theory
+1319,strings
+1319,graph
+1320,graph
+1321,implementation
+1322,math
+1323,math
+1324,trees
+1324,binary search
+1325,greedy
+1325,sortings
+1326,graph
+1326,trees
+1327,trees
+1327,strings
+1328,greedy
+1329,number theory
+1330,brute force
+1330,implementation
+1331,graph
+1332,math
+1332,greedy
+1333,graph
+1333,binary search
+1333,data structures
+1334,dp
+1334,number theory
+1334,strings
+1335,math
+1335,dp
+1336,trees
+1336,sortings
+1337,sortings
+1337,graph
+1337,greedy
+1338,greedy
+1338,math
+1339,dp
+1340,graph
+1341,graph
+1342,binary search
+1342,number theory
+1343,number theory
+1343,greedy
+1343,implementation
+1344,strings
+1344,greedy
+1344,dp
+1345,graph
+1346,trees
+1346,math
+1346,greedy
+1347,greedy
+1347,dp
+1348,dp
+1348,math
+1349,data structures
+1349,brute force
+1349,trees
+1350,data structures
+1351,data structures
+1351,math
+1351,binary search
+1352,math
+1353,strings
+1353,trees
+1354,dp
+1355,implementation
+1355,brute force
+1355,graph
+1356,strings
+1356,trees
+1356,data structures
+1357,trees
+1357,dp
+1357,greedy
+1358,data structures
+1358,math
+1359,graph
+1359,number theory
+1360,graph
+1360,number theory
+1360,sortings
+1361,data structures
+1362,binary search
+1362,trees
+1362,sortings
+1363,binary search
+1363,implementation
+1364,binary search
+1364,data structures
+1364,strings
+1365,dp
+1366,implementation
+1366,graph
+1367,strings
+1368,trees
+1369,binary search
+1369,implementation
+1369,graph
+1370,greedy
+1371,number theory
+1372,strings
+1373,brute force
+1373,dp
+1373,graph
+1374,data structures
+1374,binary search
+1374,math
+1375,graph
+1376,binary search
+1376,brute force
+1376,implementation
+1377,brute force
+1378,binary search
+1378,implementation
+1378,number theory
+1379,implementation
+1380,trees
+1381,strings
+1381,math
+1381,trees
+1382,greedy
+1383,graph
+1384,graph
+1384,dp
+1384,sortings
+1385,dp
+1385,binary search
+1386,graph
+1386,math
+1386,binary search
+1387,math
+1387,binary search
+1387,dp
+1388,math
+1389,brute force
+1389,math
+1389,greedy
+1390,binary search
+1390,greedy
+1390,brute force
+1391,number theory
+1391,data structures
+1391,implementation
+1392,binary search
+1393,binary search
+1393,math
+1394,brute force
+1395,number theory
+1395,trees
+1396,binary search
+1396,math
+1396,sortings
+1397,implementation
+1397,binary search
+1397,graph
+1398,implementation
+1398,math
+1398,data structures
+1399,brute force
+1399,strings
+1400,math
+1401,dp
+1401,implementation
+1401,data structures
+1402,dp
+1402,math
+1402,implementation
+1403,implementation
+1403,graph
+1404,implementation
+1404,greedy
+1404,trees
+1405,binary search
+1406,greedy
+1406,graph
+1406,binary search
+1407,math
+1407,number theory
+1408,brute force
+1409,number theory
+1409,binary search
+1409,trees
+1410,strings
+1411,graph
+1412,greedy
+1412,binary search
+1412,strings
+1413,brute force
+1414,dp
+1415,trees
+1415,data structures
+1416,data structures
+1417,data structures
+1417,binary search
+1418,data structures
+1418,greedy
+1418,trees
+1419,number theory
+1419,brute force
+1419,graph
+1420,trees
+1421,dp
+1422,dp
+1422,binary search
+1423,greedy
+1423,brute force
+1424,math
+1424,data structures
+1425,brute force
+1426,sortings
+1427,binary search
+1428,implementation
+1428,trees
+1428,dp
+1429,number theory
+1429,math
+1430,data structures
+1430,math
+1430,dp
+1431,binary search
+1432,graph
+1433,brute force
+1433,sortings
+1434,brute force
+1434,sortings
+1434,strings
+1435,strings
+1435,brute force
+1435,graph
+1436,dp
+1437,implementation
+1437,sortings
+1438,math
+1438,dp
+1439,dp
+1439,data structures
+1440,strings
+1441,number theory
+1441,implementation
+1441,trees
+1442,greedy
+1443,graph
+1444,number theory
+1445,greedy
+1445,trees
+1446,strings
+1447,trees
+1447,brute force
+1448,strings
+1448,greedy
+1448,sortings
+1449,math
+1449,binary search
+1450,binary search
+1450,math
+1451,dp
+1451,strings
+1452,trees
+1452,strings
+1453,strings
+1454,dp
+1454,math
+1454,greedy
+1455,number theory
+1456,sortings
+1456,data structures
+1457,graph
+1457,sortings
+1457,dp
+1458,sortings
+1458,data structures
+1459,number theory
+1459,trees
+1459,implementation
+1460,trees
+1461,greedy
+1461,data structures
+1462,dp
+1462,sortings
+1462,implementation
+1463,implementation
+1463,number theory
+1463,brute force
+1464,greedy
+1465,math
+1465,brute force
+1466,graph
+1467,dp
+1468,greedy
+1468,number theory
+1469,graph
+1469,number theory
+1470,implementation
+1471,binary search
+1471,greedy
+1472,data structures
+1473,data structures
+1473,sortings
+1473,binary search
+1474,sortings
+1474,trees
+1475,brute force
+1476,implementation
+1476,sortings
+1476,data structures
+1477,data structures
+1478,math
+1479,implementation
+1479,brute force
+1479,greedy
+1480,implementation
+1481,strings
+1482,binary search
+1482,data structures
+1482,strings
+1483,number theory
+1483,trees
+1484,implementation
+1484,trees
+1484,dp
+1485,strings
+1486,math
+1486,implementation
+1487,number theory
+1487,data structures
+1487,dp
+1488,binary search
+1488,graph
+1489,brute force
+1490,strings
+1490,binary search
+1491,binary search
+1492,strings
+1492,brute force
+1493,brute force
+1493,number theory
+1494,graph
+1495,strings
+1496,trees
+1496,binary search
+1496,strings
+1497,data structures
+1497,implementation
+1497,greedy
+1498,trees
+1499,data structures

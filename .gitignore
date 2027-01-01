@@ -6,3 +6,7 @@ frontend/.vscode
 judge/test
 .idea
 .vscode
+pytorch/.venv/
+pytorch/.idea/
+pytorch/.vscode/
+pytorch/**/__pycache__/

@@ -1,0 +1,14 @@
+torch>=2.0
+numpy
+pandas
+scikit-learn
+requests
+flask
+flask-cors
+pyyaml
+tqdm
+# 可选：安装后可使用 BAAI/bge-small-zh-v1.5 编码题干，未安装时自动回退到本地哈希向量
+# sentence-transformers
+# datasets
+# 可选：配置 redis_url 后启用 Redis 缓存，未安装时自动回退到内存缓存
+# redis
