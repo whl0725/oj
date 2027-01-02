@@ -27,8 +27,20 @@
 </template>
 
 <script>
-import hljs from 'highlight.js';
+import hljs from 'highlight.js/lib/core';
+import cpp from 'highlight.js/lib/languages/cpp';
+import c from 'highlight.js/lib/languages/c';
+import java from 'highlight.js/lib/languages/java';
+import python from 'highlight.js/lib/languages/python';
+import javascript from 'highlight.js/lib/languages/javascript';
 import 'highlight.js/styles/atom-one-dark.css'; // 导入一个深色主题
+
+// 只注册 OJ 支持的语言，避免把 highlight.js 全部语言打进包里
+hljs.registerLanguage('cpp', cpp);
+hljs.registerLanguage('c', c);
+hljs.registerLanguage('java', java);
+hljs.registerLanguage('python', python);
+hljs.registerLanguage('javascript', javascript);
 
 export default {
   name: 'SubmitResult',

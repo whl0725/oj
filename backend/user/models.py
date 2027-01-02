@@ -23,6 +23,7 @@ class AdminModule(object):
     JUDGER = "judger"
     AI_CONFIG = "ai_config"
     MESSAGE = "message"
+    SELF_LEARNING = "self_learning"
 
 #定义了一个管理模型
 class UserManager(models.Manager):

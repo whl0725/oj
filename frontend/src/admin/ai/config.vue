@@ -41,6 +41,9 @@
         <el-table-column label="接口地址" min-width="240" align="center" show-overflow-tooltip>
           <template #default="{ row }">{{ row.ip || '-' }}</template>
         </el-table-column>
+        <el-table-column label="应用 ID" min-width="180" align="center" show-overflow-tooltip>
+          <template #default="{ row }">{{ row.app_id || '-' }}</template>
+        </el-table-column>
         <el-table-column label="API Key" min-width="200" align="center" show-overflow-tooltip>
           <template #default="{ row }">{{ row.api_key || '-' }}</template>
         </el-table-column>
@@ -95,10 +98,13 @@
           <el-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入配置描述" />
         </el-form-item>
         <el-form-item label="接口地址" required>
-          <el-input v-model="form.ip" placeholder="例如 http://host:3000/api/v1/chat/completions" maxlength="100" />
+          <el-input v-model="form.ip" placeholder="例如 http://host:3000/api/v2/chat/completions" maxlength="200" />
+        </el-form-item>
+        <el-form-item label="应用 ID">
+          <el-input v-model="form.app_id" placeholder="FastGPT 应用 URL 中的 appId（新版接口需要）" maxlength="100" />
         </el-form-item>
         <el-form-item label="API Key" required>
-          <el-input v-model="form.api_key" placeholder="请输入知识库 API Key" maxlength="100" />
+          <el-input v-model="form.api_key" placeholder="请输入应用 API Key 或个人密钥" maxlength="100" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -119,6 +125,7 @@ const EMPTY_FORM = {
   name: '',
   description: '',
   ip: '',
+  app_id: '',
   api_key: ''
 }
 
@@ -199,6 +206,7 @@ export default {
         name: row.name || '',
         description: row.description || '',
         ip: row.ip || '',
+        app_id: row.app_id || '',
         api_key: row.api_key || ''
       }
       this.dialogVisible = true
@@ -228,6 +236,7 @@ export default {
         name,
         description: (this.form.description || '').trim(),
         ip,
+        app_id: (this.form.app_id || '').trim(),
         api_key: apiKey
       }
       this.saving = true

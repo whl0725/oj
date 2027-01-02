@@ -1389,6 +1389,11 @@ class AIConfigAdminAPIView(APIView):
             if not (ip.startswith("http://") or ip.startswith("https://")):
                 return None, "接口地址必须以 http:// 或 https:// 开头"
             values["ip"] = ip
+        if "app_id" in data:
+            app_id = (data.get("app_id") or "").strip()
+            if len(app_id) > 100:
+                return None, "应用 ID 不能超过 100 个字符"
+            values["app_id"] = app_id or None
         if instance is None or "api_key" in data:
             api_key = (data.get("api_key") or "").strip()
             if not api_key:
@@ -1470,6 +1475,7 @@ class AIConfigAdminAPIView(APIView):
             description=values.get("description"),
             ip=values["ip"],
             api_key=values["api_key"],
+            app_id=values.get("app_id"),
             is_active=values.get("is_active", True),
         )
         return Response({

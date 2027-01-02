@@ -7,7 +7,7 @@ export default {
         method: 'get'
     })
    },
-   getProblemList(page = 1, pageSize = 10, difficulty = '', keyword = '') {
+   getProblemList(page = 1, pageSize = 10, difficulty = '', keyword = '', mode = 'traditional') {
        return request({
            url: '/problem/list',
            method: 'get',
@@ -15,7 +15,8 @@ export default {
                page,
                page_size: pageSize,
                difficulty,
-               keyword
+               keyword,
+               mode
            }
        })
    },

@@ -56,7 +56,8 @@ def create_app(cfg: dict | None = None) -> Flask:
     cfg = cfg or load_config()
     app = Flask(__name__)
     try:
-        app.json.ensure_ascii = False
+        # 使用 ASCII 转义的 JSON，避免 Windows PowerShell 等客户端按错误编码解析中文
+        app.json.ensure_ascii = True
     except Exception:
         pass
     try:
@@ -66,12 +67,32 @@ def create_app(cfg: dict | None = None) -> Flask:
     except Exception:
         pass
 
-    store = DataStore(cfg, ROOT)
-    cache = CacheBackend(cfg["service"])
+    state = {
+        "store": DataStore(cfg, ROOT),
+        "cache": CacheBackend(cfg["service"]),
+    }
     rng = random.Random(int(cfg["project"].get("seed", 42)))
+
+    @app.route("/reload", methods=["POST"])
+    def reload_service():
+        """重新训练完成后热加载新的模型向量与元数据"""
+        state["store"] = DataStore(cfg, ROOT)
+        state["cache"] = CacheBackend(cfg["service"])
+        store_now = state["store"]
+        return jsonify(
+            {
+                "status": "ok",
+                "reloaded": True,
+                "model_loaded": store_now.available,
+                "n_users": store_now.n_users,
+                "n_problems": store_now.n_problems,
+            }
+        )
 
     @app.route("/health", methods=["GET"])
     def health():
+        store = state["store"]
+        cache = state["cache"]
         return jsonify(
             {
                 "status": "ok",
@@ -85,6 +106,8 @@ def create_app(cfg: dict | None = None) -> Flask:
 
     @app.route("/recommend", methods=["GET"])
     def recommend():
+        store = state["store"]
+        cache = state["cache"]
         if not store.available:
             return (
                 jsonify({"code": 503, "msg": store.error, "items": [], "next_cursor": None}),

@@ -318,6 +318,12 @@ const adminRoutes = [
         name: 'admin-messages',
         component: () => import('@/admin/message/messages.vue'),
         meta: { title: '留言模块', module: 'message' }
+      },
+      {
+        path: 'self-learning',
+        name: 'admin-self-learning',
+        component: () => import('@/admin/selfLearning/index.vue'),
+        meta: { title: '自学习模块', module: 'self_learning' }
       }
     ]
   },

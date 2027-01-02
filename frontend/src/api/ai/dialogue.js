@@ -34,7 +34,8 @@ export default {
 
     async sendStreamMessage(content, userId, kb_id, chat_id) {
         console.log('Sending message with chat_id:', chat_id) // 添加日志
-        const response = await fetch('http://localhost:8000/ai/', {
+        const baseURL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
+        const response = await fetch(`${baseURL}/ai/`, {
             method: 'POST',
             headers: {
                 'Accept': 'text/event-stream',

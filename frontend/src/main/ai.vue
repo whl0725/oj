@@ -7,25 +7,19 @@
           <div class="left-section">
             <h3>AI 助手</h3>
           </div>
-          <el-button 
-            type="primary" 
-            size="default" 
-            @click="createNewChat"
-            :icon="Plus"
-            class="new-chat-btn"
-          >
-            新建对话
-          </el-button>
+          <button class="new-chat-btn" @click="createNewChat">
+            <el-icon><Plus /></el-icon>
+            <span>新建对话</span>
+          </button>
         </div>
       </div>
       <div class="chat-list">
-        <div class="group-title">最近十条</div>
+        <div class="group-title">最近对话</div>
         <div
           v-for="chat in chatList.slice(0, 10)"
           :key="chat.id"
           class="chat-item"
           :title="chat.title"
-          style="border-width: 4px !important;"
           @click="openChat(chat.chat_id)"
         >
           {{ chat.title}}
@@ -116,9 +110,104 @@ export default {
   .sidebar-header {
     padding: 24px 8px 0;
   }
-  
+
   .group-title {
     margin: 18px 0 8px 24px;
   }
+}
+
+/* ============ Art Design AI 页面布局 ============ */
+.ai-page-container {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  width: 1400px;
+  max-width: calc(100% - 48px);
+  height: 800px;
+  max-height: calc(100vh - 110px);
+  min-height: 600px;
+  margin: 24px auto 0;
+  box-sizing: border-box;
+}
+
+.ai-page-container .sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  height: 100%;
+  margin-right: 0;
+  background: #fff;
+  border: 1px solid #f0f1f3;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ai-page-container .sidebar .sidebar-header {
+  padding: 16px 14px 10px;
+  border-bottom: 1px solid #f5f6f8;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 !important;
+
+  .left-section {
+    h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      color: #1f2329;
+    }
+  }
+}
+
+.new-chat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2f6fed;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.new-chat-btn:hover {
+  background: #235bd0;
+}
+
+.ai-page-container .sidebar .group-title {
+  margin: 16px 16px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #9aa0aa;
+}
+
+.ai-page-container .sidebar .chat-item {
+  margin: 0 10px 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1f2329;
+  background: transparent;
+  border: none;
+  transition: background 0.2s;
+}
+
+.ai-page-container .sidebar .chat-item:hover {
+  background: #f4f5f7;
+  color: #1f2329;
 }
 </style>

@@ -2,6 +2,12 @@
 from django.urls import path
 
 from note.views import NoteAdminAPIView
+from management.self_learning import (
+    SelfLearningOverviewAPIView,
+    SelfLearningExtraAPIView,
+    SelfLearningTrainAPIView,
+    SelfLearningStatusAPIView,
+)
 from management.views import (AnnouncementAdminViewAPI, AdminListAPIView,
                               AdminPermissionAPIView,ProblemTestAPIView,
                               ProBlemsTagsAPIView, ProBlems,
@@ -40,4 +46,8 @@ urlpatterns = [
     path('ai/<int:kb_id>/', AIConfigAdminAPIView.as_view()),
     path('message/', NoteAdminAPIView.as_view()),
     path('message/<int:note_id>/', NoteAdminAPIView.as_view()),
+    path('self-learning/', SelfLearningOverviewAPIView.as_view()),
+    path('self-learning/extra/', SelfLearningExtraAPIView.as_view()),
+    path('self-learning/train/', SelfLearningTrainAPIView.as_view()),
+    path('self-learning/status/', SelfLearningStatusAPIView.as_view()),
 ]

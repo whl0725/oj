@@ -139,7 +139,7 @@ const SECONDARY_MENUS = [
       { label: '权限列表', to: '/admin/permissions', superOnly: true }
     ]
   },
-  { label: '自学习模块' },
+  { label: '自学习模块', to: '/admin/self-learning', module: 'self_learning' },
   { label: '判题机', to: '/admin/judgers', module: 'judger' },
   { label: 'AI配置', to: '/admin/ai/config', module: 'ai_config' },
   { label: '留言模块', to: '/admin/messages', module: 'message' }

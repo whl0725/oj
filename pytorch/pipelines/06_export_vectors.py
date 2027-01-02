@@ -1,6 +1,7 @@
 """阶段三：导出用户向量与题目向量，供线上服务召回使用"""
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -16,9 +17,28 @@ from utils import load_config, save_json  # noqa: E402
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--processed-dir", default=None)
+    parser.add_argument("--checkpoint", default=None)
+    parser.add_argument("--user-vec", default=None)
+    parser.add_argument("--problem-vec", default=None)
+    parser.add_argument("--meta", default=None)
+    args = parser.parse_args()
+
+    def _path(value, default):
+        path = Path(value) if value else ROOT / default
+        if not path.is_absolute():
+            path = ROOT / path
+        return path
+
     cfg = load_config()
-    processed_dir = ROOT / cfg["data"]["processed_dir"]
-    checkpoint_path = ROOT / cfg["model"]["checkpoint"]
+    processed_dir = _path(args.processed_dir, cfg["data"]["processed_dir"])
+    checkpoint_path = _path(args.checkpoint, cfg["model"]["checkpoint"])
+    user_vec_path = _path(args.user_vec, cfg["model"]["user_vec"])
+    problem_vec_path = _path(args.problem_vec, cfg["model"]["problem_vec"])
+    meta_path = _path(args.meta, "models/checkpoints/model_meta.json")
+    for p in [user_vec_path.parent, problem_vec_path.parent, meta_path.parent]:
+        p.mkdir(parents=True, exist_ok=True)
     if not checkpoint_path.exists():
         raise FileNotFoundError("缺少模型 checkpoint，请先运行 pipelines/05_train.py")
 
@@ -51,8 +71,6 @@ def main() -> None:
             torch.from_numpy(diff_array),
         ).cpu().numpy().astype(np.float32)
 
-    user_vec_path = ROOT / cfg["model"]["user_vec"]
-    problem_vec_path = ROOT / cfg["model"]["problem_vec"]
     np.save(user_vec_path, user_vecs)
     np.save(problem_vec_path, problem_vecs)
 
@@ -66,7 +84,7 @@ def main() -> None:
             "user_vec_shape": list(user_vecs.shape),
             "problem_vec_shape": list(problem_vecs.shape),
         },
-        "models/checkpoints/model_meta.json",
+        meta_path,
     )
     print(f"[06] user_vec.npy: {user_vecs.shape} -> {user_vec_path}")
     print(f"[06] problem_vec.npy: {problem_vecs.shape} -> {problem_vec_path}")

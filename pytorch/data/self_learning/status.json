@@ -1,0 +1,172 @@
+{
+  "state": "success",
+  "job_id": "eb53b1950b25",
+  "sources": [
+    "db",
+    "extra",
+    "test"
+  ],
+  "started_at": "2027-01-01T12:36:55.249525+00:00",
+  "started_ts": 1798807015.2495258,
+  "finished_at": "2027-01-01T12:37:52.649839+00:00",
+  "progress": 100,
+  "message": "模型重新训练完成并已更新",
+  "logs": [
+    "数据库导出：1520 道题 / 13609 条交互",
+    "数据源 db: 新增 13609 条交互，跳过/重复 0 条",
+    "数据源 extra: 新增 1 条交互，跳过/重复 0 条",
+    "数据源 test: 新增 12755 条交互，跳过/重复 0 条",
+    "==> 生成题目特征与训练样本: D:\\oj\\pytorch\\.venv\\Scripts\\python.exe D:\\oj\\pytorch\\pipelines\\04_build_samples.py --processed-dir D:\\oj\\pytorch\\data\\self_learning\\merged --samples-dir D:\\oj\\pytorch\\data\\self_learning\\samples",
+    "[04] 题干向量: (1520, 512), 标签矩阵: (1520, 21), 难度: (1520,)",
+    "[04] 正样本用户-题目对: 6141，训练样本行: 18423",
+    "[04] 留出测试用户数: 296，每用户留出最后 2 条 AC",
+    "[04] train.csv -> D:\\oj\\pytorch\\data\\self_learning\\samples\\train.csv",
+    "==> 训练 Two-Tower 模型: D:\\oj\\pytorch\\.venv\\Scripts\\python.exe D:\\oj\\pytorch\\pipelines\\05_train.py --processed-dir D:\\oj\\pytorch\\data\\self_learning\\merged --samples-dir D:\\oj\\pytorch\\data\\self_learning\\samples --checkpoint D:\\oj\\pytorch\\models\\checkpoints\\two_tower_candidate.pt --metrics D:\\oj\\pytorch\\models\\checkpoints\\metrics_candidate.json",
+    "[05] 训练开始: users=297, problems=1520, tags=21, vec_dim=512, samples=18423, epochs=20",
+    "[05] epoch 01/20 loss=0.6631",
+    "[05] epoch 05/20 loss=0.4979",
+    "[05] epoch 10/20 loss=0.4493",
+    "[05] epoch 15/20 loss=0.4367",
+    "[05] epoch 20/20 loss=0.4307",
+    "[05] 评估结果: {",
+    "\"two_tower\": {",
+    "\"HR@10\": 0.1149,",
+    "\"NDCG@10\": 0.0752,",
+    "\"eval_users\": 296",
+    "},",
+    "\"random\": {",
+    "\"HR@10\": 0.0101,",
+    "\"NDCG@10\": 0.0037,",
+    "\"eval_users\": 296",
+    "},",
+    "\"popular\": {",
+    "\"HR@10\": 0.0,",
+    "\"NDCG@10\": 0.0,",
+    "\"eval_users\": 296",
+    "},",
+    "\"loss_history\": [",
+    "0.6631,",
+    "0.5973,",
+    "0.5533,",
+    "0.522,",
+    "0.4979,",
+    "0.4809,",
+    "0.4687,",
+    "0.4603,",
+    "0.4541,",
+    "0.4493,",
+    "0.4459,",
+    "0.4439,",
+    "0.4403,",
+    "0.4386,",
+    "0.4367,",
+    "0.4354,",
+    "0.4345,",
+    "0.4327,",
+    "0.4318,",
+    "0.4307",
+    "]",
+    "}",
+    "[05] checkpoint -> D:\\oj\\pytorch\\models\\checkpoints\\two_tower_candidate.pt",
+    "==> 导出用户/题目向量: D:\\oj\\pytorch\\.venv\\Scripts\\python.exe D:\\oj\\pytorch\\pipelines\\06_export_vectors.py --processed-dir D:\\oj\\pytorch\\data\\self_learning\\merged --checkpoint D:\\oj\\pytorch\\models\\checkpoints\\two_tower_candidate.pt --user-vec D:\\oj\\pytorch\\models\\checkpoints\\user_vec_candidate.npy --problem-vec D:\\oj\\pytorch\\models\\checkpoints\\problem_vec_candidate.npy --meta D:\\oj\\pytorch\\models\\checkpoints\\model_meta_candidate.json",
+    "[06] user_vec.npy: (297, 64) -> D:\\oj\\pytorch\\models\\checkpoints\\user_vec_candidate.npy",
+    "[06] problem_vec.npy: (1520, 64) -> D:\\oj\\pytorch\\models\\checkpoints\\problem_vec_candidate.npy",
+    "推荐服务热加载成功: 200"
+  ],
+  "metrics": {
+    "two_tower": {
+      "HR@10": 0.1149,
+      "NDCG@10": 0.0752,
+      "eval_users": 296
+    },
+    "random": {
+      "HR@10": 0.0101,
+      "NDCG@10": 0.0037,
+      "eval_users": 296
+    },
+    "popular": {
+      "HR@10": 0.0,
+      "NDCG@10": 0.0,
+      "eval_users": 296
+    },
+    "loss_history": [
+      0.6631,
+      0.5973,
+      0.5533,
+      0.522,
+      0.4979,
+      0.4809,
+      0.4687,
+      0.4603,
+      0.4541,
+      0.4493,
+      0.4459,
+      0.4439,
+      0.4403,
+      0.4386,
+      0.4367,
+      0.4354,
+      0.4345,
+      0.4327,
+      0.4318,
+      0.4307
+    ]
+  },
+  "result": {
+    "source_counts": {
+      "db": 13609,
+      "extra": 1,
+      "test": 12755
+    },
+    "skipped_counts": {
+      "db": 0,
+      "extra": 0,
+      "test": 0
+    },
+    "problem_count": 1520,
+    "user_count": 297,
+    "interaction_count": 26365,
+    "elapsed_seconds": 56.5,
+    "metrics": {
+      "two_tower": {
+        "HR@10": 0.1149,
+        "NDCG@10": 0.0752,
+        "eval_users": 296
+      },
+      "random": {
+        "HR@10": 0.0101,
+        "NDCG@10": 0.0037,
+        "eval_users": 296
+      },
+      "popular": {
+        "HR@10": 0.0,
+        "NDCG@10": 0.0,
+        "eval_users": 296
+      },
+      "loss_history": [
+        0.6631,
+        0.5973,
+        0.5533,
+        0.522,
+        0.4979,
+        0.4809,
+        0.4687,
+        0.4603,
+        0.4541,
+        0.4493,
+        0.4459,
+        0.4439,
+        0.4403,
+        0.4386,
+        0.4367,
+        0.4354,
+        0.4345,
+        0.4327,
+        0.4318,
+        0.4307
+      ]
+    }
+  },
+  "error": null,
+  "updated_at": "2027-01-01T12:37:52.649839+00:00"
+}

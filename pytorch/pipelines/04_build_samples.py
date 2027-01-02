@@ -69,11 +69,17 @@ def encode_texts(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--neg", type=int, default=None, help="每个正样本配多少负样本")
+    parser.add_argument("--processed-dir", default=None)
+    parser.add_argument("--samples-dir", default=None)
     args = parser.parse_args()
 
     cfg = load_config()
-    processed_dir = ROOT / cfg["data"]["processed_dir"]
-    samples_dir = ROOT / cfg["data"]["samples_dir"]
+    processed_dir = Path(args.processed_dir) if args.processed_dir else ROOT / cfg["data"]["processed_dir"]
+    if not processed_dir.is_absolute():
+        processed_dir = ROOT / processed_dir
+    samples_dir = Path(args.samples_dir) if args.samples_dir else ROOT / cfg["data"]["samples_dir"]
+    if not samples_dir.is_absolute():
+        samples_dir = ROOT / samples_dir
     samples_dir.mkdir(parents=True, exist_ok=True)
 
     problems = pd.read_csv(processed_dir / "problems.csv").sort_values("problem_id").reset_index(drop=True)

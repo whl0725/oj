@@ -174,7 +174,8 @@ const MODULE_META = {
   user: { desc: '用户资料与账号状态管理', icon: User },
   judger: { desc: '判题机节点与评测配置', icon: Monitor },
   ai_config: { desc: 'AI 模型与服务参数配置', icon: MagicStick },
-  message: { desc: '留言查看、置顶与删除管理', icon: ChatDotRound }
+  message: { desc: '留言查看、置顶与删除管理', icon: ChatDotRound },
+  self_learning: { desc: '深度学习数据源管理与重新训练', icon: MagicStick }
 }
 
 export default {

@@ -83,8 +83,15 @@ def rerank(
                 relevance -= 0.05
         return relevance
 
+    # 预计算候选集内部相似度矩阵，避免 MMR 循环里反复做逐对向量内积
+    filtered_ids = [pid for pid, _ in filtered]
+    filtered_vecs = problem_vecs[filtered_ids]
+    similarity_matrix = filtered_vecs @ filtered_vecs.T
+    similarity_pos = {pid: idx for idx, pid in enumerate(filtered_ids)}
+
     # MMR + 标签配额
     selected: list[int] = []
+    selected_positions: list[int] = []
     tag_counts: dict[str, int] = {}
     remaining = list(filtered)
     while len(selected) < size and remaining:
@@ -96,8 +103,9 @@ def rerank(
             if tags and all(tag_counts.get(tag, 0) >= max_per_tag for tag in tags):
                 continue
             relevance = adjusted_relevance(pid, base_score)
+            row = similarity_pos[pid]
             redundancy = max(
-                (float(problem_vecs[pid] @ problem_vecs[s]) for s in selected),
+                (float(similarity_matrix[row, pos]) for pos in selected_positions),
                 default=0.0,
             )
             score = lam * relevance - (1.0 - lam) * redundancy
@@ -108,6 +116,7 @@ def rerank(
         if best_pid is None:
             break
         selected.append(best_pid)
+        selected_positions.append(similarity_pos[best_pid])
         for tag in problems[best_pid]["tags"]:
             tag_counts[tag] = tag_counts.get(tag, 0) + 1
         remaining.pop(best_idx)

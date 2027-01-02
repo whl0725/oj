@@ -30,9 +30,13 @@
                 class="search-input"
               />
 
-              <el-button type="primary" class="reset-btn" @click="handleReset">
-                Reset
-              </el-button>
+              <el-select
+                v-model="mode"
+                class="filter-select mode-select"
+              >
+                <el-option label="传统模式" value="traditional" />
+                <el-option label="推荐模式" value="recommend" />
+              </el-select>
             </div>
           </div>
         </div>
@@ -109,6 +113,10 @@
 <style lang="less" scoped>
 
 @import '@/assets/less/problem.less';
+
+.mode-select {
+  width: 130px;
+}
 </style>
 
 <script>
@@ -157,6 +165,7 @@ export default {
     return {
       keyword: '',
       difficulty: '',
+      mode: 'traditional',
       currentPage: 1,
       pageSize: 10,
       totalProblems: 150,
@@ -171,7 +180,7 @@ export default {
 
   methods: {
     fetchProblems() {
-      api.getProblemList(this.currentPage, this.pageSize, this.difficulty, this.keyword)
+      api.getProblemList(this.currentPage, this.pageSize, this.difficulty, this.keyword, this.mode)
         .then(response => {
           if (response.code === 200) {
             const data = response.data;
@@ -193,7 +202,7 @@ export default {
         })
         .catch(err => {
           console.error(err);
-          ElMessage.error('获取题目列表失败');
+          ElMessage.error(err?.response?.data?.msg || '获取题目列表失败');
         });
     },
 
@@ -205,18 +214,17 @@ export default {
     handleProblemClick(row) {
       const routeUrl = `/problem/${row.id}`
       window.open(routeUrl, '_blank')
-    },
-
-    handleReset() {
-      this.difficulty = ''
-      this.keyword = ''
-      this.tagsEnabled = false
-      this.currentPage = 1;
-      this.fetchProblems();
     }
   },
 
   watch: {
+    mode() {
+      if (this.currentPage !== 1) {
+        this.currentPage = 1;
+      } else {
+        this.fetchProblems();
+      }
+    },
     currentPage() {
       this.fetchProblems();
     },

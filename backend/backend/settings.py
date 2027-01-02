@@ -208,6 +208,23 @@ DATABASES = {
     }
 }
 
+# 深度学习推荐服务（pytorch/service/main.py，Flask）
+RECOMMEND_SERVICE_URL = os.environ.get('RECOMMEND_SERVICE_URL', 'http://127.0.0.1:8001')
+# 训练题目写入数据库时的起始 ID 偏移：db_problem_id = RECOMMEND_PROBLEM_ID_OFFSET + 训练题目 problem_id
+RECOMMEND_PROBLEM_ID_OFFSET = int(os.environ.get('RECOMMEND_PROBLEM_ID_OFFSET', '21'))
+# 推荐模式只展示题库总量的 20%
+RECOMMEND_PROBLEM_RATIO = float(os.environ.get('RECOMMEND_PROBLEM_RATIO', '0.2'))
+# 训练数据中的用户数（当前按用户名哈希映射到训练用户）
+RECOMMEND_TRAINING_USER_COUNT = int(os.environ.get('RECOMMEND_TRAINING_USER_COUNT', '260'))
+# pytorch 推荐系统目录与训练/导出产物目录
+PYTORCH_DIR = Path(os.environ.get('PYTORCH_DIR', str(BASE_DIR.parent / 'pytorch')))
+PYTORCH_PYTHON = os.environ.get(
+    'PYTORCH_PYTHON', str(Path(PYTORCH_DIR) / '.venv' / 'Scripts' / 'python.exe')
+)
+RECOMMEND_MODEL_DIR = Path(
+    os.environ.get('RECOMMEND_MODEL_DIR', str(Path(PYTORCH_DIR) / 'models' / 'checkpoints'))
+)
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators

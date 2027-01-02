@@ -130,3 +130,27 @@ class Run(models.Model):
     class Meta:
         db_table = "Run"  # 数据库表名为"submission"
         ordering = ("submit_time",)  # 默认排序字段为创建时间
+
+
+class SelfLearningTestData(models.Model):
+    """自学习模块专用测试数据表：与 OJ 业务表隔离存放爬取的训练/测试样本"""
+
+    DATA_TYPE_CHOICES = (
+        ("problem", "题目"),
+        ("interaction", "交互记录"),
+    )
+
+    data_type = models.CharField(max_length=20, choices=DATA_TYPE_CHOICES, db_index=True)
+    problem_id = models.IntegerField(null=True, blank=True, db_index=True)
+    handle = models.CharField(max_length=150, null=True, blank=True, db_index=True)
+    verdict = models.CharField(max_length=50, null=True, blank=True)
+    timestamp = models.BigIntegerField(null=True, blank=True)
+    payload = JSONField(null=True, blank=True)
+
+    class Meta:
+        db_table = "self_learning_test_data"
+        ordering = ("id",)
+        indexes = [
+            models.Index(fields=["data_type", "problem_id"]),
+            models.Index(fields=["data_type", "handle"]),
+        ]

@@ -11,6 +11,7 @@ MODULE_LABELS = [
     (AdminModule.JUDGER, "判题机"),
     (AdminModule.AI_CONFIG, "AI配置"),
     (AdminModule.MESSAGE, "留言模块"),
+    (AdminModule.SELF_LEARNING, "自学习模块"),
 ]
 
 MODULE_LIST = [module for module, _ in MODULE_LABELS]
@@ -31,6 +32,7 @@ ROUTE_MODULE_MAP = (
     ("/manage/judger/", AdminModule.JUDGER),
     ("/manage/ai/", AdminModule.AI_CONFIG),
     ("/manage/message/", AdminModule.MESSAGE),
+    ("/manage/self-learning/", AdminModule.SELF_LEARNING),
     # 兼容公告的旧接口路径
     ("/home/admin/announcement/", AdminModule.ANNOUNCEMENT),
 )

@@ -14,10 +14,18 @@ class DataStore:
         self.cfg = cfg
         self.root = root
         processed_dir = root / cfg["data"]["processed_dir"]
-        problems_path = processed_dir / "problems.csv"
+        # 自学习重新训练后会在 models/checkpoints/service_data 写入与模型向量一致的题目/交互元数据
+        model_dir = root / "models" / "checkpoints"
+        service_data_dir = model_dir / "service_data"
+        data_dir = (
+            service_data_dir
+            if (service_data_dir / "problems.csv").exists()
+            else processed_dir
+        )
+        problems_path = data_dir / "problems.csv"
         problem_vec_path = root / cfg["model"]["problem_vec"]
         user_vec_path = root / cfg["model"]["user_vec"]
-        interactions_path = processed_dir / "interactions.csv"
+        interactions_path = data_dir / "interactions.csv"
 
         self.available = True
         self.error = ""
@@ -55,7 +63,7 @@ class DataStore:
                 "difficulty": rating_to_level(int(row.rating)),
             }
 
-        self.user_map = load_json(processed_dir / "user_map.json", default={}) or {}
+        self.user_map = load_json(data_dir / "user_map.json", default={}) or {}
         # 兼容 user_map 的 key 为字符串
         self.user_map = {str(k): int(v) for k, v in self.user_map.items()}
 

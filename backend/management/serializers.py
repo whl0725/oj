@@ -316,6 +316,7 @@ class KnowledgeBaseAdminSerializer(serializers.ModelSerializer):
             'description',
             'ip',
             'api_key',
+            'app_id',
             'is_active',
             'chat_count',
         ]

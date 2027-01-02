@@ -72,6 +72,10 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--batch-size", type=int, default=None)
     parser.add_argument("--lr", type=float, default=None)
+    parser.add_argument("--processed-dir", default=None)
+    parser.add_argument("--samples-dir", default=None)
+    parser.add_argument("--checkpoint", default=None)
+    parser.add_argument("--metrics", default=None)
     args = parser.parse_args()
 
     cfg = load_config()
@@ -79,9 +83,16 @@ def main() -> None:
     torch.manual_seed(seed)
     np.random.seed(seed)
 
-    processed_dir = ROOT / cfg["data"]["processed_dir"]
-    samples_dir = ROOT / cfg["data"]["samples_dir"]
-    checkpoint_path = ROOT / cfg["model"]["checkpoint"]
+    def _path(value, default):
+        path = Path(value) if value else ROOT / default
+        if not path.is_absolute():
+            path = ROOT / path
+        return path
+
+    processed_dir = _path(args.processed_dir, cfg["data"]["processed_dir"])
+    samples_dir = _path(args.samples_dir, cfg["data"]["samples_dir"])
+    checkpoint_path = _path(args.checkpoint, cfg["model"]["checkpoint"])
+    metrics_path = _path(args.metrics, cfg["model"]["metrics"])
     checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
 
     train_df = pd.read_csv(samples_dir / "train.csv")
@@ -206,7 +217,7 @@ def main() -> None:
         },
         checkpoint_path,
     )
-    save_json(metrics, cfg["model"]["metrics"])
+    save_json(metrics, metrics_path)
 
     print(f"[05] 评估结果: {json.dumps(metrics, ensure_ascii=False, indent=2)}")
     print(f"[05] checkpoint -> {checkpoint_path}")
